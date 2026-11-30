@@ -1,1 +1,0 @@
-import{Z as n}from"./index-BXWOewCO.js";const o=(()=>{const r={};for(const[e,t]of Object.entries(n))typeof t=="string"&&t.length<40&&/[\u0600-\u06FF]/.test(e)&&!/[a-z]/i.test(e)&&(r[t.trim().toLowerCase()]=e);return r})(),a=(r,e)=>{const t=String(r||"").trim();return!t||!e?t:o[t.toLowerCase()]||t},i=(r,e)=>r.toLocaleString(e?"ar-EG":"en-US");export{i as n,a as p};
