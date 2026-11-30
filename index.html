@@ -168,5 +168,5 @@
         }).catch(() => {});
       }
     </script>
-  </body>
+  <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){try{var u=performance.getEntriesByType('resource').map(function(x){return x.name});(r.active||navigator.serviceWorker.controller).postMessage({type:'keep',urls:u})}catch(e){}},1500)}).catch(function(){})})</script></body>
 </html>
