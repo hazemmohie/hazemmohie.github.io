@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2C2A26"/>
+      <stop offset="100%" stop-color="#1A1815"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6D5B8"/>
+      <stop offset="50%" stop-color="#C5A880"/>
+      <stop offset="100%" stop-color="#9E7D50"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-opacity="0.3"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-dasharray="8 6" stroke-opacity="0.4"/>
+  <circle cx="256" cy="256" r="142" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.6"/>
+  <g filter="url(#shadow)">
+    <!-- Elegant stylized 'D' and 'R' monogram -->
+    <path d="M190 160 H260 C310 160, 335 185, 335 225 C335 260, 310 285, 265 285 H225 V352 H190 Z M225 194 V251 H258 C282 251, 298 240, 298 222 C298 205, 282 194, 258 194 Z" fill="url(#goldGrad)"/>
+    <path d="M260 270 L330 352 H290 L230 282 Z" fill="url(#goldGrad)"/>
+  </g>
+  <text x="256" y="415" font-family="'Playfair Display', Georgia, serif" font-size="28" font-weight="600" letter-spacing="6" fill="#C5A880" text-anchor="middle">DEEP ROOTS</text>
+  <text x="256" y="445" font-family="sans-serif" font-size="14" font-weight="500" letter-spacing="4" fill="#A8A29E" text-anchor="middle">REAL ESTATE</text>
+</svg>

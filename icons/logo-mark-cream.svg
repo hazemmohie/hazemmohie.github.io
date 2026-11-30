@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 140 200 230" width="200" height="230" aria-hidden="true">
+  <!-- The Deep Roots monogram, taken from public/icons/icon.svg and reduced to one cream tone:
+       no gold gradient, no dashed ring, no dark plate, so it can sit on a photograph. -->
+  <g fill="#F6F0E5">
+    <path d="M190 160 H260 C310 160, 335 185, 335 225 C335 260, 310 285, 265 285 H225 V352 H190 Z M225 194 V251 H258 C282 251, 298 240, 298 222 C298 205, 282 194, 258 194 Z"/>
+    <path d="M260 270 L330 352 H290 L230 282 Z"/>
+  </g>
+</svg>

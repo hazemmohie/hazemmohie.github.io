@@ -1,0 +1,10 @@
+These hero photos are Sobha Realty images, taken from https://sobharealty.com/ on 2026-11-30
+(homepage banner and the "latest launch" slider). (c) Sobha Realty. Added at Hazem's request
+(he sells Sobha; relayed 2:59 voice). Converted to AVIF and WebP (960, 1600, 2400 px).
+
+sobha-city-banner (avif+webp)  https://sobharealty.com/sites/default/files/2026-10/Sobha%20city%20banner_0.jpg
+sobha-sanctuary (avif+webp)    https://sobharealty.com/sites/default/files/2026-11/desk_3_0.jpg
+sobha-central (avif+webp)      https://sobharealty.com/sites/default/files/2026-11/Sobha_Central_%28Community_Page%29_Desk.jpg
+sobha-hartland-2 (avif+webp)   https://sobharealty.com/sites/default/files/2026-11/Sobha_Hartland_2_%28Community_Page%29_Desk.jpg
+sobha-siniya (avif+webp)       https://sobharealty.com/sites/default/files/2026-11/Sobha_siniya_Desk.jpg
+(the site serves them through a webp style: /sites/default/files/styles/webp/public/<same path>.webp)
