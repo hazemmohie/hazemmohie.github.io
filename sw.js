@@ -1,7 +1,7 @@
 /* Deep Roots client site: keeps the files that never change on the visitor's device, so the next visit opens fast.
    Files with a hash in the name (assets, fonts, pictures, unit photos) are saved once and reused.
    The home page file is always asked from the internet first (so new units show up), and the saved copy is used only if the network is slow or off. */
-const BUILD = '6ce4a75e25';
+const BUILD = 'a18a058b84';
 const CACHE = 'dr-static-files';
 const FILES = /^\/(assets|fonts|hero|media|icons|flags)\//;
 self.addEventListener('install', () => self.skipWaiting());
@@ -42,15 +42,19 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (req.mode === 'navigate') {
+    // Pages open at once from the saved copy; a fresh copy is fetched in the background and used on the next visit.
+    const key = '/__page__' + url.pathname.replace(/\/$/, '');
+    const refresh = async c => {
+      const r = await fetch(url.pathname, { cache: 'no-cache' });
+      if (r && r.ok) { await c.put(key, r.clone()); if (url.pathname === '/') await c.put('/__page__', r.clone()); }
+      return r;
+    };
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
-      try {
-        const r = await Promise.race([fetch(req.url, { cache: 'no-cache' }), new Promise((_, no) => setTimeout(no, 2500))]);
-        if (r && (r.ok || r.status === 404)) c.put('/__page__', r.clone());
-        return r;
-      } catch (_) {
-        return (await c.match('/__page__')) || fetch(req);
-      }
+      const hit = await c.match(key);
+      if (hit) { e.waitUntil(refresh(c).catch(() => {})); return hit; }
+      try { return await Promise.race([refresh(c), new Promise((_, no) => setTimeout(no, 6000))]); }
+      catch (_) { return (await c.match('/__page__')) || fetch(req); }
     })());
   }
 });
