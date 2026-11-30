@@ -1,7 +1,7 @@
 /* Deep Roots client site: keeps the files that never change on the visitor's device, so the next visit opens fast.
    Files with a hash in the name (assets, fonts, pictures, unit photos) are saved once and reused.
    The home page file is always asked from the internet first (so new units show up), and the saved copy is used only if the network is slow or off. */
-const BUILD = 'a18a058b84';
+const BUILD = 'e973f6a10a';
 const CACHE = 'dr-static-files';
 const FILES = /^\/(assets|fonts|hero|media|icons|flags)\//;
 self.addEventListener('install', () => self.skipWaiting());
@@ -43,6 +43,8 @@ self.addEventListener('fetch', e => {
   }
   if (req.mode === 'navigate') {
     // Pages open at once from the saved copy; a fresh copy is fetched in the background and used on the next visit.
+    // GitHub sends /properties/CODE to /properties/CODE/ ; a saved page cannot be a redirect, so do that step here.
+    if (!url.pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(url.pathname)) { e.respondWith(Response.redirect(url.pathname + '/' + url.search, 301)); return; }
     const key = '/__page__' + url.pathname.replace(/\/$/, '');
     const refresh = async c => {
       const r = await fetch(url.pathname, { cache: 'no-cache' });
