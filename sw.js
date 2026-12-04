@@ -1,7 +1,7 @@
 /* Deep Roots client site: keeps the files that never change on the visitor's device, so the next visit opens fast.
    Files with a hash in the name (assets, fonts, pictures, unit photos) are saved once and reused.
    The home page file is always asked from the internet first (so new units show up), and the saved copy is used only if the network is slow or off. */
-const BUILD = '9331682385';
+const BUILD = 'b8468fbdc6';
 const CACHE = 'dr-static-files';
 const FILES = /^\/(assets|fonts|hero|media|icons|flags)\//;
 self.addEventListener('install', () => self.skipWaiting());
@@ -42,7 +42,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (req.mode === 'navigate') {
-    // Pages open at once from the saved copy; a fresh copy is fetched in the background and used on the next visit.
+    // Fresh first: ask the internet for the page and wait up to 3 seconds. The saved copy is used only when the network is slow, off, or answers with a server error.
     // GitHub sends /properties/CODE to /properties/CODE/ ; a saved page cannot be a redirect, so do that step here.
     if (!url.pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(url.pathname)) { e.respondWith(Response.redirect(url.pathname + '/' + url.search, 301)); return; }
     const key = '/__page__' + url.pathname.replace(/\/$/, '');
@@ -53,10 +53,16 @@ self.addEventListener('fetch', e => {
     };
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
-      const hit = await c.match(key);
-      if (hit) { e.waitUntil(refresh(c).catch(() => {})); return hit; }
-      try { return await Promise.race([refresh(c), new Promise((_, no) => setTimeout(no, 6000))]); }
-      catch (_) { return (await c.match('/__page__')) || fetch(req); }
+      const fresh = refresh(c);
+      e.waitUntil(fresh.catch(() => {}));
+      try {
+        const r = await Promise.race([fresh, new Promise((_, no) => setTimeout(() => no(new Error('slow')), 3000))]);
+        if (r && r.status < 500) return r;
+      } catch (_) {}
+      const saved = (await c.match(key)) || (await c.match('/__page__'));
+      if (saved) return saved;
+      try { const r = await fresh; if (r) return r; } catch (_) {}
+      return fetch(req);
     })());
   }
 });
