@@ -1,0 +1,1 @@
+import{ac as n}from"./index-C65-X2Hj.js";const o=(()=>{const r={};for(const[e,t]of Object.entries(n))typeof t=="string"&&t.length<40&&/[\u0600-\u06FF]/.test(e)&&!/[a-z]/i.test(e)&&(r[t.trim().toLowerCase()]=e);return r})(),a=(r,e)=>{const t=String(r||"").trim();return!t||!e?t:o[t.toLowerCase()]||t},c=(r,e)=>r.toLocaleString(e?"ar-EG":"en-US");export{c as n,a as p};
