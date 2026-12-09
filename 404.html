@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head><script src="/assets/u-5882518f84.js"></script>
+  <head><script src="/assets/p-8e72e5ab78.js"></script><script src="/assets/u-60ea6a4793.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <meta name="theme-color" content="#23211E" />
@@ -124,9 +124,9 @@
       @font-face { font-family: 'Inter'; src: url('/fonts/Inter-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
       @font-face { font-family: 'Inter'; src: url('/fonts/Inter-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
     </style>
-    <script type="module" crossorigin src="/assets/index-CDRT26Zt.js"></script>
+    <script type="module" crossorigin src="/assets/index-Fu0LKRmO.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-CYB-yf_v.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-C0cKfHU2.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Chbe8Jin.css">
   </head>
   <body>
     <div id="root"></div>
@@ -149,19 +149,9 @@
         }).catch(function() {});
       }
 
-      // Register PWA Service Worker
-      if (false) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').then((reg) => {
-            console.log('[Deep Roots PWA] Service Worker active:', reg.scope);
-            try {
-              reg.update().catch(() => {});
-            } catch (e) {}
-          }).catch((err) => {
-            console.warn('[Deep Roots PWA] Service Worker registration skipped:', err);
-          });
-        });
-      }
+      // No service worker is registered. /sw.js is a cache purger that unregisters itself, so registering it
+      // gave no PWA behaviour and only produced a console error whenever the file could not be fetched
+      // (for example while the tunnel is down). The block above still refreshes any worker already installed.
 
       // Request persistent storage for mobile devices (iOS Safari & Android Chrome)
       if (navigator.storage && navigator.storage.persist) {
