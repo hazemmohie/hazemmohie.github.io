@@ -1,7 +1,7 @@
 /* Deep Roots client site: keeps the files that never change on the visitor's device, so the next visit opens fast.
    Files with a hash in the name (assets, fonts, pictures, unit photos) are saved once and reused.
    The home page file is always asked from the internet first (so new units show up), and the saved copy is used only if the network is slow or off. */
-const BUILD = '16378b43a9';
+const BUILD = '83d1103b37';
 const CACHE = 'dr-static-files';
 const FILES = /^\/(assets|fonts|hero|media|icons|flags)\//;
 self.addEventListener('install', () => self.skipWaiting());
