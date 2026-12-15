@@ -141,7 +141,7 @@
 
   <div class="masthead">
     <h1>إدخال وحدة</h1>
-    <p>الزق إعلان المالك، ضيف صوره، راجع البيانات، واحفظها كمسودة. الصفحة دي جوه النظام وبتستخدم جلستك المفتوحة، ومفيش دخول تاني.</p>
+    <p>الزق إعلان المالك، ضيف صوره، راجع البيانات، واحفظها كمسودة. البوابة بتفتح لوحدها: تدخل مرة واحدة بحسابك من هنا، وبعدها تفضل داخلة — مش لازم النظام يكون مفتوح.</p>
   </div>
 
   <div class="rail">
@@ -153,9 +153,12 @@
   </div>
 
   <div class="card" id="noSessionCard" hidden>
-    <div class="head"><h2>الجلسة مش مفتوحة</h2></div>
-    <p class="hint">الصفحة دي بتستخدم جلستك في النظام. افتح النظام وسجّل الدخول مرة واحدة، وبعدها ارجع هنا — مفيش اسم مستخدم ولا كلمة سر في الصفحة دي.</p>
-    <div class="row"><a class="primary" href="/" style="text-decoration:none;display:inline-flex;align-items:center;padding:11px 20px;border-radius:11px">افتح النظام</a></div>
+    <div class="head"><h2>ادخل بحسابك</h2></div>
+    <p class="hint">البوابة شغالة لوحدها (Hazem, 15 Dec): دخول مرة واحدة من هنا، وبعدها تفضل داخلة على الجهاز ده — مش لازم تفتح النظام الأول ولا تسيبه مفتوح.</p>
+    <div class="field"><label for="gateUser">اسم المستخدم</label><input id="gateUser" type="text" autocomplete="username" dir="ltr" autocapitalize="none" spellcheck="false"></div>
+    <div class="field"><label for="gatePass">كلمة السر</label><input id="gatePass" type="password" autocomplete="current-password" dir="ltr"></div>
+    <div class="row"><button id="gateSignBtn" class="primary" type="button">دخول</button></div>
+    <p class="msg" id="gateMsg"></p>
   </div>
 
   <div class="card" id="notAllowedCard" hidden>
@@ -183,6 +186,8 @@
       <button class="ghost" id="parseBtn" type="button">املا من إعلان (اختياري)</button>
       <button class="ghost" id="readImageBtn" type="button">اقرأ صورة إعلان</button>
       <input id="adImage" type="file" accept="image/*" class="hidden" />
+      <button class="ghost" id="readPlanBtn" type="button">اقرأ كروكي أو ورقة وحدة</button>
+      <input id="planImage" type="file" accept="image/*" class="hidden" />
       <button class="ghost" id="pickBtn" type="button">ضيف صور</button>
       <input id="files" type="file" accept="image/*" multiple class="hidden" />
       <span class="msg" id="photoCount"></span>
@@ -191,6 +196,7 @@
     <div class="empty" id="photosEmpty">مفيش صور لسه. اضغط «ضيف صور».</div>
     <div class="msg" id="parseMsg"></div>
     <div class="note hidden" id="imageNote"></div>
+    <div class="note hidden" id="planNote"></div>
   </div>
 
   <div class="card hidden" id="reviewCard">
@@ -322,6 +328,9 @@
 
   function showNoSession() {
     hideRail();
+    // Nothing to type into before the account is known: the sign-in card is the only thing on screen.
+    var op = $('opCard');
+    if (op) op.classList.add('hidden');
     $('noSessionCard').hidden = false;
     $('notAllowedCard').hidden = true;
     $('intakeCard').classList.add('hidden');
@@ -352,9 +361,21 @@
     $('reviewCard').classList.add('hidden');
   }
 
-  // The session the system page already opened: same origin, same key, same token.
+  // The gateway keeps its own session (Hazem, 15 Dec: "الجلسة مش مفتوحة: افتح النظام الأول" on a
+  // page he opened without the system). It still uses the system session when there is one, and
+  // otherwise signs in here once and remembers it, so intake never depends on the app being open.
+  var INTAKE_TOKEN_KEY = 'deep_roots_intake_token';
+
+  function storedToken() {
+    var app = '';
+    var own = '';
+    try { app = localStorage.getItem('deep_roots_session_token') || ''; } catch (err) { app = ''; }
+    try { own = localStorage.getItem(INTAKE_TOKEN_KEY) || ''; } catch (err) { own = ''; }
+    return own || app;
+  }
+
   function boot() {
-    try { token = localStorage.getItem('deep_roots_session_token') || ''; } catch (err) { token = ''; }
+    token = storedToken();
     if (!token) { showNoSession(); return; }
     call('/api/auth/me', null, 'GET')
       .then(function (data) {
@@ -362,9 +383,12 @@
         var name = user.name || user.username || '';
         $('whoamiName').textContent = name;
         $('whoamiInitial').textContent = (name || '•').trim().charAt(0);
+        // Once the account is known the sign-in card has done its job and goes away.
+        $('noSessionCard').hidden = true;
         $('whoami').classList.remove('hidden');
         $('whoami').title = (ROLE_AR[user.role] || user.role || '') + (user.username ? ' · ' + user.username : '');
         if (!canCreateUnits(user)) { showNotAllowed(user); return; }
+        $('opCard').classList.remove('hidden');
         // The form stands on its own: it opens with the system's fields ready to type into, and
         // the ad box above it is only a shortcut that fills them (Hazem, 15 Dec).
         render();
@@ -372,8 +396,83 @@
         // The ad box belongs to the form, and the form belongs to an answered question.
         if (String(($('opValue') || {}).value || '')) $('intakeCard').classList.remove('hidden');
       })
-      .catch(function () { token = ''; showNoSession(); });
+      .catch(function () {
+        token = '';
+        try { localStorage.removeItem(INTAKE_TOKEN_KEY); } catch (err) { /* private mode */ }
+        showNoSession();
+      });
   }
+
+  // One sign-in on the gateway itself, with the same accounts the system uses. Nothing is stored
+  // but the session token, and the form keeps whatever he typed while he signs in.
+  function signIn() {
+    var user = String(($('gateUser') || {}).value || '').trim();
+    var pass = String(($('gatePass') || {}).value || '');
+    if (!user || !pass) { setMsg($('gateMsg'), 'اكتب اسم المستخدم وكلمة السر.', 'bad'); return; }
+    setMsg($('gateMsg'), 'بيدخل...', '');
+    call('/api/auth/login', { username: user, password: pass })
+      .then(function (data) {
+        var fresh = (data && (data.token || (data.data && data.data.token))) || '';
+        if (!fresh) throw new Error('مفيش جلسة في الرد');
+        try { localStorage.setItem(INTAKE_TOKEN_KEY, fresh); } catch (err) { /* private mode */ }
+        token = fresh;
+        $('gatePass').value = '';
+        setMsg($('gateMsg'), '', '');
+        boot();
+      })
+      .catch(function (err) {
+        setMsg($('gateMsg'), 'الدخول ما نجحش: ' + String((err && err.message) || '') + '.', 'bad');
+      });
+  }
+
+  $('gateSignBtn').addEventListener('click', signIn);
+  $('gatePass').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); signIn(); } });
+
+  // Reading a unit off a floor plan or a unit sheet (Hazem, 15 Dec): the picture fills the areas,
+  // the rooms, the bathrooms, the floor and the block, and every field says the words it came from.
+  // Same rule as the ad reader: only an empty field is filled, and nothing he typed is overwritten.
+  $('readPlanBtn').addEventListener('click', function () { $('planImage').click(); });
+  $('planImage').addEventListener('change', function () {
+    var file = (this.files || [])[0];
+    this.value = '';
+    if (!file) return;
+    if (!token) { setMsg($('parseMsg'), 'سجّل الدخول من الكارت اللي فوق الأول.', 'bad'); return; }
+    var note = $('planNote');
+    note.textContent = 'بيقرا الكروكي... الفورم شغال عادي، والنتيجة هتظهر لما تخلص.';
+    note.classList.remove('hidden');
+    var reader = new FileReader();
+    reader.onload = function () {
+      var data = String(reader.result || '');
+      call('/api/intake/read-plan', { image: data })
+        .then(function (res) {
+          var values = (res && res.fields) || {};
+          var filled = [];
+          var from = {};
+          ((res && res.evidence) || []).forEach(function (row) { if (row && row.field) from[row.field] = row.words; });
+          Object.keys(values).forEach(function (key) {
+            var el = $('fields').querySelector('[data-key="' + key + '"]');
+            if (!el) return;
+            if (String(el.value || '').trim()) return; // his own answer stays
+            el.value = values[key];
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+            var row = el.closest('.field');
+            var tag = row ? row.querySelector('.tag') : null;
+            if (tag) { tag.textContent = 'من الكروكي'; tag.title = from[key] || ''; }
+            filled.push((LABEL_OF[key] || key) + (from[key] ? ' («' + from[key] + '»)' : ''));
+          });
+          var lines = [];
+          lines.push(filled.length ? 'اتقرا من الكروكي: ' + filled.join('، ') + '.' : 'ما لقيتش أرقام واضحة في الصورة.');
+          ((res && res.notes) || []).forEach(function (line) { lines.push(line); });
+          note.textContent = lines.join('\n');
+          note.classList.remove('hidden');
+        })
+        .catch(function (err) {
+          note.textContent = 'قراءة الكروكي ما اشتغلتش (' + String((err && err.message) || '') + '). البيانات زي ما هي، اكتب اللي ناقص.';
+          note.classList.remove('hidden');
+        });
+    };
+    reader.readAsDataURL(file);
+  });
 
   boot();
 
@@ -521,7 +620,7 @@
     var file = (this.files || [])[0];
     this.value = '';
     if (!file) return;
-    if (!token) { setMsg($('parseMsg'), 'الجلسة مش مفتوحة: افتح النظام الأول.', 'bad'); return; }
+    if (!token) { setMsg($('parseMsg'), 'سجّل الدخول من الكارت اللي فوق الأول.', 'bad'); return; }
     var note = $('imageNote');
     note.textContent = 'بيقرا الصورة... الفورم شغال عادي، والنتيجة هتظهر لما تخلص.';
     note.classList.remove('hidden');
@@ -612,7 +711,7 @@
   $('parseBtn').addEventListener('click', function () {
     var text = $('adText').value;
     if (!text.trim()) { setMsg($('parseMsg'), 'الصندوق فاضي: الزق الإعلان الأول.', 'bad'); return; }
-    if (!token) { setMsg($('parseMsg'), 'الجلسة مش مفتوحة: افتح النظام الأول.', 'bad'); return; }
+    if (!token) { setMsg($('parseMsg'), 'سجّل الدخول من الكارت اللي فوق الأول.', 'bad'); return; }
     var btn = this;
     btn.disabled = true;
     setMsg($('parseMsg'), 'بيقرا...');
@@ -818,7 +917,7 @@
 
   function saveUnit(override) {
     var btn = $('saveBtn');
-    if (!token) { setMsg($('saveMsg'), 'الجلسة مش مفتوحة: افتح النظام الأول.', 'bad'); return; }
+    if (!token) { setMsg($('saveMsg'), 'سجّل الدخول من الكارت اللي فوق الأول.', 'bad'); return; }
     // A unit is filed once. A second click used to file the same unit again as a second draft.
     if (savedCode && !override) {
       setMsg($('saveMsg'), 'الوحدة ' + savedCode + ' اتحفظت خلاص. لو عايز تدخل وحدة تانية اعمل تحديث للصفحة.', 'ok');
@@ -932,7 +1031,7 @@
         // A dropped connection and an expired session are the two failures he will really hit, and
         // both used to read "Failed to fetch" (audit, 15 Dec).
         var reason = String((err && err.message) || '');
-        if (err && err.status === 401) reason = 'الجلسة انتهت. افتح النظام وسجّل الدخول وارجع — كل اللي كتبته لسه مكانه.';
+        if (err && err.status === 401) reason = 'الجلسة انتهت. ادخل تاني من الكارت اللي فوق — كل اللي كتبته لسه مكانه.';
         else if (!reason || /Failed to fetch|NetworkError|Load failed|fetch failed/i.test(reason)) {
           reason = 'مفيش اتصال بالسيرفر. اتأكد إن النظام شغال، وكل اللي كتبته لسه مكانه — دوس احفظ تاني بعد ما يرجع.';
         }
