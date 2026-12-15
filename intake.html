@@ -223,6 +223,7 @@
     <div class="warn hidden" id="warnings"></div>
     <div class="summary">
       <button class="primary" id="saveBtn" type="button">احفظ كمسودة</button>
+      <button class="ghost" id="sendBtn" type="button">احفظ وابعت للاعتماد</button>
       <span class="facts" id="summaryFacts"></span>
     </div>
     <div class="msg" id="saveMsg"></div>
@@ -829,7 +830,7 @@
     // 'Available', which its publish rules refuse until the unit has two real photos.
     // The ad text is never sent: the system writes the unit's description itself (Hazem, 15 Dec).
     var payload = { status: 'Pending' };
-    if (override) payload.duplicateOverride = true;
+    if (override === true) payload.duplicateOverride = true;
     // The system refuses a save without these, so the page names them before the round trip.
     // The list is the system's own gate (services/inventoryAcceptance.ts), no more and no less:
     // it accepts an area OR a compound, and only a furnished rent is exempt from bathrooms and area.
@@ -857,9 +858,16 @@
     });
     if (!placeGiven) absent.push('المنطقة أو الكمبوند');
     if (absent.length) {
-      setMsg($('saveMsg'), 'محتاج تكمل: ' + absent.join('، ') + '.', 'bad');
-      btn.disabled = false;
-      return;
+      // «احفظ كمسودة» بيحفظ الناقص (parent, 15 Dec 2026): يتخزن Pending بعلامة ناقصة وقايمة اللي ناقص،
+      // والاعتماد هو اللي بيرفض لحد ما تكتمل. الزرار التاني (الحفظ العادي) لسه بيمنع.
+      if (override === 'draft') {
+        payload.draftIncomplete = true;
+        payload.missingFields = absent;
+      } else {
+        setMsg($('saveMsg'), 'محتاج تكمل: ' + absent.join('، ') + '.', 'bad');
+        btn.disabled = false;
+        return;
+      }
     }
     // A number field is a number. Stripping the non-digits turned "abc" into 0 and "-500" into
     // 500, so a unit was saved with a price nobody typed (audit, 15 Dec).
@@ -961,7 +969,9 @@
     b.addEventListener('click', function () { setOperation(b.dataset.op); });
   });
 
-  $('saveBtn').addEventListener('click', function () { saveUnit(false); });
+  // «احفظ كمسودة» بيحفظ الناقص كمان؛ «احفظ وابعت للاعتماد» بيمنع الناقص زي الأول (parent, 15 Dec 2026).
+  $('saveBtn').addEventListener('click', function () { saveUnit('draft'); });
+  $('sendBtn').addEventListener('click', function () { saveUnit(false); });
 
   function toBase64(file) {
     return new Promise(function (resolve, reject) {
