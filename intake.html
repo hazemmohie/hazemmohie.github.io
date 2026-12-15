@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>إدخال وحدة</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f3f0e9; --card: #fffefb; --ink: #1f1c19; --ink-2: #56514a; --ink-3: #8a8378;
+    --line: #e5e0d6; --line-2: #d6cfc2; --accent: #1f1c19; --ok: #1c6b45; --bad: #9d2a20;
+    --chip: #efeae1; --gold: #b08a4a;
+  }
+  * { -webkit-tap-highlight-color: transparent; }
+  html, body { background: var(--paper); }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, sans-serif; color: var(--ink); font-size: 15px; line-height: 1.6; }
+  .shell { max-width: 1000px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* First-party top bar: the page is part of the system, so it wears the system's header
+     and the session it already has. No second sign-in. */
+  .topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 0 10px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .brand { font-family: Georgia, serif; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+  .topbar .spacer { flex: 1; }
+  .who { display: inline-flex; align-items: center; gap: 9px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 6px; font-size: 12.5px; color: var(--ink-2); }
+  .who .avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--chip); color: var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 11px; }
+  .who b { color: var(--ink); font-weight: 600; }
+  .topbar a.link { font-size: 12.5px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-2); padding-bottom: 1px; }
+  .topbar a.link:hover { color: var(--ink); }
+
+  .masthead h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 30px; line-height: 1.15; margin: 6px 0 8px; letter-spacing: -.4px; }
+  .masthead p { margin: 0 0 18px; color: var(--ink-2); font-size: 14px; max-width: 62ch; }
+
+  .rail { display: flex; align-items: center; gap: 0; margin: 0 0 22px; flex-wrap: wrap; }
+  .rail .stop { display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--ink-3); }
+  .rail .stop b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); color: var(--ink-3); font-size: 11px; font-weight: 700; border: 1px solid var(--line-2); }
+  .rail .stop.on { color: var(--ink); }
+  .rail .stop.on b { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .rail .stop.done b { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .rail .bar { width: 34px; height: 1px; background: var(--line-2); margin: 0 10px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(31,28,25,.05), 0 12px 28px -22px rgba(31,28,25,.35); }
+  .card .head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+  .card h2 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: -.1px; }
+  .card .hint { color: var(--ink-3); font-size: 12.5px; margin: 2px 0 16px; line-height: 1.65; }
+  .pill { font-size: 11.5px; background: var(--chip); color: var(--ink-2); border-radius: 999px; padding: 2px 9px; }
+  .pill.ok { background: #e7f2ec; color: var(--ok); }
+
+  label { display: block; font-weight: 600; font-size: 12.5px; margin-bottom: 6px; color: var(--ink-2); }
+  textarea, input[type="text"], input[type="number"], select {
+    width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid var(--line-2); border-radius: 11px;
+    font: inherit; font-size: 14px; background: #fff; color: var(--ink); min-height: 44px;
+  }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%); background-position: calc(0% + 15px) 50%, calc(0% + 20px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+  textarea { min-height: 168px; resize: vertical; line-height: 1.8; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  button { font: inherit; font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: 11px; border: none; cursor: pointer; min-height: 44px; }
+  .primary { background: var(--accent); color: #fff; }
+  .primary:hover { background: #000; }
+  .primary:disabled { opacity: .45; cursor: default; }
+  .ghost { background: transparent; border: 1px solid var(--line-2); color: var(--ink); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+
+  .msg { font-size: 13px; margin-top: 10px; white-space: pre-wrap; }
+  .msg.ok { color: var(--ok); font-weight: 600; }
+  .msg.bad { color: var(--bad); font-weight: 600; }
+  .note { font-size: 12.5px; color: var(--ink-2); background: var(--chip); border-radius: 11px; padding: 11px 13px; margin-top: 12px; line-height: 1.75; }
+  .warn { font-size: 12.5px; color: #7a3f10; border: 1px solid #e6d3b6; background: #fdf6ec; border-radius: 11px; padding: 11px 13px; margin-top: 10px; }
+  .hidden { display: none !important; }
+
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin-top: 14px; }
+  .shot { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--chip); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot button { position: absolute; top: 5px; inset-inline-start: 5px; width: 24px; height: 24px; min-height: 0; padding: 0; border-radius: 50%; background: rgba(31,28,25,.78); color: #fff; font-size: 13px; line-height: 1; }
+  .empty { border: 1.5px dashed var(--line-2); border-radius: 12px; padding: 18px; text-align: center; color: var(--ink-3); font-size: 12.5px; margin-top: 14px; }
+
+  .group { border-top: 1px solid var(--line); padding: 16px 0 6px; }
+  .group:first-child { border-top: none; padding-top: 4px; }
+  .group .ghead { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .group h3 { font-size: 13.5px; margin: 0; font-weight: 700; }
+  .group .rows { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  .field { display: grid; gap: 6px; }
+  .field .lbl { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+  .field .tag { font-size: 11px; color: var(--ink-3); font-weight: 500; }
+  .field.is-found .tag { color: var(--ok); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); flex: none; }
+  .field.is-found .dot { background: var(--ok); }
+  .field.is-found input, .field.is-found select { border-color: #c3dccd; background: #fbfdfb; }
+
+  .summary { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .summary .facts { font-size: 12.5px; color: var(--ink-2); }
+  .summary .facts b { color: var(--ink); }
+  .saved { margin-top: 14px; border: 1px solid #c3dccd; background: #f2f9f5; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #17573a; }
+  .saved a { color: #17573a; font-weight: 700; }
+
+  @media (max-width: 560px) {
+    .rail { gap: 10px; row-gap: 6px; }
+    .rail .bar { display: none; }
+    .rail .stop { font-size: 11.5px; }
+    .masthead h1 { font-size: 25px; }
+    .card { padding: 16px; border-radius: 16px; }
+  }
+
+  @media (min-width: 760px) {
+    .group .rows { grid-template-columns: 1fr 1fr; }
+    .field { grid-template-columns: 132px 1fr; align-items: center; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <a class="brand" href="/">Deep Roots</a>
+    <span class="spacer"></span>
+    <span class="who hidden" id="whoami"><span class="avatar" id="whoamiInitial">•</span><span>داخل باسم <b id="whoamiName"></b></span></span>
+    <a class="link" href="/">النظام</a>
+  </div>
+
+  <div class="masthead">
+    <h1>إدخال وحدة</h1>
+    <p>الزق إعلان المالك، ضيف صوره، راجع البيانات، واحفظها كمسودة. الصفحة دي جوه النظام وبتستخدم جلستك المفتوحة، ومفيش دخول تاني.</p>
+  </div>
+
+  <div class="rail">
+    <span class="stop on" id="stop1"><b>١</b> الإعلان والصور</span>
+    <span class="bar"></span>
+    <span class="stop" id="stop2"><b>٢</b> مراجعة البيانات</span>
+    <span class="bar"></span>
+    <span class="stop" id="stop3"><b>٣</b> الحفظ كمسودة</span>
+  </div>
+
+  <div class="card" id="noSessionCard" hidden>
+    <div class="head"><h2>الجلسة مش مفتوحة</h2></div>
+    <p class="hint">الصفحة دي بتستخدم جلستك في النظام. افتح النظام وسجّل الدخول مرة واحدة، وبعدها ارجع هنا — مفيش اسم مستخدم ولا كلمة سر في الصفحة دي.</p>
+    <div class="row"><a class="primary" href="/" style="text-decoration:none;display:inline-flex;align-items:center;padding:11px 20px;border-radius:11px">افتح النظام</a></div>
+  </div>
+
+  <div class="card" id="notAllowedCard" hidden>
+    <div class="head"><h2>مش مسموح لك بالإدخال</h2></div>
+    <p class="hint">انت داخل باسم <b id="notAllowedName"></b>، لكن حسابك مش معاه صلاحية إضافة وحدات. الصفحة مش هتقبل بيانات وتفشل في الآخر عند الحفظ — قول لصاحب الحساب لو محتاج الصلاحية دي.</p>
+    <div class="row"><a class="primary" href="/" style="text-decoration:none;display:inline-flex;align-items:center;padding:11px 20px;border-radius:11px">ارجع للنظام</a></div>
+  </div>
+
+  <div class="card" id="intakeCard">
+    <div class="head"><h2>إعلان المالك والصور</h2><span class="pill" id="photoPill">مفيش صور</span></div>
+    <p class="hint">الحقول تحت جاهزة تتكتب على طول. لو معاك إعلان المالك، الزقه هنا وهو هيملا اللي يعرفه — الخانة دي اختيارية.</p>
+    <label for="adText">إعلان المالك</label>
+    <textarea id="adText" placeholder="الزق نص الإعلان هنا كما وصل من المالك"></textarea>
+    <div class="row">
+      <button class="ghost" id="parseBtn" type="button">املا من إعلان (اختياري)</button>
+      <button class="ghost" id="pickBtn" type="button">ضيف صور</button>
+      <input id="files" type="file" accept="image/*" multiple class="hidden" />
+      <span class="msg" id="photoCount"></span>
+    </div>
+    <div class="photos" id="thumbs"></div>
+    <div class="empty" id="photosEmpty">مفيش صور لسه. اضغط «ضيف صور».</div>
+    <div class="msg" id="parseMsg"></div>
+  </div>
+
+  <div class="card hidden" id="reviewCard">
+    <div class="head"><h2>مراجعة البيانات</h2><span class="pill" id="fieldPill"></span></div>
+    <p class="hint">كل حقل ده اقتراح من نص الإعلان. عدّل أي حقل غلط قبل الحفظ، والحقول اللي الإعلان ما ذكرهاش فاضية.</p>
+    <div class="note hidden" id="readerNote"></div>
+    <div class="fields" id="fields">
+      <div class="group" id="groupUnit">
+        <div class="ghead"><h3>الوحدة</h3><span class="pill" id="countUnit"></span></div>
+        <div class="rows"></div>
+      </div>
+      <div class="group" id="groupPlace">
+        <div class="ghead"><h3>المكان</h3><span class="pill" id="countPlace"></span></div>
+        <div class="rows"></div>
+      </div>
+      <div class="group" id="groupPrice">
+        <div class="ghead"><h3>السعر</h3><span class="pill" id="countPrice"></span></div>
+        <div class="rows"></div>
+      </div>
+      <div class="group" id="groupOwner">
+        <div class="ghead"><h3>المالك</h3><span class="pill" id="countOwner"></span></div>
+        <div class="rows"></div>
+      </div>
+    </div>
+    <div class="note hidden" id="notFound"></div>
+    <div class="warn hidden" id="warnings"></div>
+    <div class="summary">
+      <button class="primary" id="saveBtn" type="button">احفظ كمسودة</button>
+      <span class="facts" id="summaryFacts"></span>
+    </div>
+    <div class="msg" id="saveMsg"></div>
+    <div class="saved hidden" id="savedBox"></div>
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+  // The fields the page shows, in the order a reviewer reads them.
+  var FIELDS = [
+    ['propertyType', 'النوع'], ['operationType', 'بيع / إيجار'], ['areaName', 'المنطقة'],
+    ['compoundName', 'الكومباوند'], ['city', 'المدينة'], ['district', 'الحي'],
+    ['area', 'المساحة (م²)'], ['bedrooms', 'غرف النوم'], ['bathrooms', 'الحمامات'],
+    ['floor', 'الدور'], ['finishing', 'التشطيب'], ['furnishing', 'الفرش'], ['view', 'الإطلالة'],
+    ['price', 'السعر'], ['rentalPrice', 'سعر الإيجار'], ['currency', 'العملة'],
+    ['ownerName', 'اسم المالك'], ['ownerPhone', 'تليفون المالك']
+  ];
+
+  // Every list below is the system's own list, copied so the page cannot write a value the
+  // system does not use: PROPERTY_TYPES from components/AddPropertyModal.tsx, finishing from
+  // services/finishing.cjs, furnishing from services/furnishing.cjs, and the two currencies the
+  // unit form itself offers. The label is Arabic; the value sent is the stored code.
+  var OP_OPTIONS = [['', '— اختر —'], ['SALE', 'بيع'], ['RENT', 'إيجار']];
+  var TYPE_OPTIONS = [['', '— اختر —'], ['Standalone Villa', 'فيلا مستقلة'], ['Townhouse', 'تاون هاوس'],
+                      ['Twin House', 'توين هاوس'], ['Duplex', 'دوبلكس'], ['Penthouse', 'بنتهاوس'],
+                      ['Apartment', 'شقة'], ['Chalet', 'شاليه'], ['Studio', 'استوديو'], ['Shop', 'محل'],
+                      ['Office', 'مكتب'], ['Warehouse', 'مخزن'], ['Clinic', 'عيادة'], ['Land', 'أرض'],
+                      ['Building', 'عقار']];
+  var FINISHING_OPTIONS = [['', '— اختر —'], ['Fully Finished', 'تشطيب كامل'], ['Ultra Super Lux', 'ألترا سوبر لوكس'],
+                           ['Semi Finished', 'نصف تشطيب'], ['Core & Shell', 'بدون تشطيب / طوب أحمر']];
+  var FURNISHING_OPTIONS = [['', '— اختر —'], ['Unfurnished', 'غير مفروش'], ['Semi-Furnished', 'نصف مفروش'],
+                            ['Furnished', 'مفروش']];
+  var CURRENCY_OPTIONS = [['EGP', 'EGP'], ['USD', 'USD']];
+  var SELECT_OPTIONS = { propertyType: TYPE_OPTIONS, operationType: OP_OPTIONS, finishing: FINISHING_OPTIONS,
+                         furnishing: FURNISHING_OPTIONS, currency: CURRENCY_OPTIONS };
+  // What an ad usually says, in the system's own spelling. A value not listed here stays
+  // empty rather than becoming a code nobody stores.
+  var VALUE_ALIASES = {
+    propertyType: { 'villa': 'Standalone Villa', 'فيلا': 'Standalone Villa', 'شقة': 'Apartment', 'flat': 'Apartment',
+                    'twinhouse': 'Twin House', 'twin house': 'Twin House', 'عمارة': 'Building', 'building': 'Building' },
+    finishing: { 'finished': 'Fully Finished', 'تشطيب كامل': 'Fully Finished', 'كامل': 'Fully Finished',
+                 'سوبر لوكس': 'Ultra Super Lux', 'super lux': 'Ultra Super Lux', 'الترا سوبر لوكس': 'Ultra Super Lux',
+                 'ألترا سوبر لوكس': 'Ultra Super Lux', 'نصف تشطيب': 'Semi Finished', 'semi finished': 'Semi Finished',
+                 'بدون تشطيب': 'Core & Shell', 'طوب أحمر': 'Core & Shell', 'core & shell': 'Core & Shell' },
+    furnishing: { 'غير مفروش': 'Unfurnished', 'فاضية': 'Unfurnished', 'بدون فرش': 'Unfurnished',
+                  'نصف مفروش': 'Semi-Furnished', 'semi furnished': 'Semi-Furnished', 'semi-furnished': 'Semi-Furnished',
+                  'مفروش': 'Furnished', 'furnished': 'Furnished' },
+    currency: { 'جنيه': 'EGP', 'جنيه مصري': 'EGP', 'egp': 'EGP', 'دولار': 'USD', '$': 'USD', 'usd': 'USD' }
+  };
+  function optionValue(key, raw) {
+    var value = String(raw || '').trim();
+    if (!value) return '';
+    var options = SELECT_OPTIONS[key] || [];
+    var hit = options.filter(function (pair) { return pair[0].toLowerCase() === value.toLowerCase(); })[0];
+    if (hit) return hit[0];
+    var aliases = VALUE_ALIASES[key] || {};
+    return aliases[value.toLowerCase()] || aliases[value] || '';
+  }
+
+  var token = null;
+  var parsed = null;
+  var photos = [];
+  var $ = function (id) { return document.getElementById(id); };
+
+  // The page runs on the system's own origin, so every call is same-origin and carries the
+  // session the app already opened. There is no second sign-in here, and no credential field.
+  function call(path, body, method) {
+    return fetch(path, {
+      method: method || 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}),
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) {
+          var err = new Error(data.error || data.message || ('HTTP ' + res.status));
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function setMsg(el, text, kind) {
+    el.textContent = text || '';
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+
+  var ROLE_AR = { MASTER: 'صاحب الحساب', ADMIN: 'مدير', SALES_SUPERVISOR: 'مشرف مبيعات', SALES_EMPLOYEE: 'مبيعات',
+                  RENTAL_EMPLOYEE: 'إيجار', SECRETARY: 'سكرتارية', READ_ONLY: 'قراءة فقط', TEAM_LEADER: 'قائد فريق', EMPLOYEE: 'موظف' };
+
+  function showNoSession() {
+    hideRail();
+    $('noSessionCard').hidden = false;
+    $('notAllowedCard').hidden = true;
+    $('intakeCard').classList.add('hidden');
+    $('reviewCard').classList.add('hidden');
+  }
+
+  // The same capability the API checks when a unit is created: canCreateProperties, with the
+  // owner account bypassing it. A signed-in employee without it is told here, before typing
+  // anything, instead of filling the form and being refused at save.
+  function canCreateUnits(user) {
+    if (!user) return false;
+    if (String(user.role || '').toUpperCase() === 'MASTER') return true;
+    return Boolean(user.permissions && user.permissions.canCreateProperties);
+  }
+
+  // The step rail describes a flow this account cannot run, so it goes with the form.
+  function hideRail() {
+    var rail = document.querySelector('.rail');
+    if (rail) rail.style.display = 'none';
+  }
+
+  function showNotAllowed(user) {
+    $('notAllowedName').textContent = (user && (user.name || user.username)) || '';
+    hideRail();
+    $('notAllowedCard').hidden = false;
+    $('noSessionCard').hidden = true;
+    $('intakeCard').classList.add('hidden');
+    $('reviewCard').classList.add('hidden');
+  }
+
+  // The session the system page already opened: same origin, same key, same token.
+  function boot() {
+    try { token = localStorage.getItem('deep_roots_session_token') || ''; } catch (err) { token = ''; }
+    if (!token) { showNoSession(); return; }
+    call('/api/auth/me', null, 'GET')
+      .then(function (data) {
+        var user = data.user || (data.data && data.data.user) || {};
+        var name = user.name || user.username || '';
+        $('whoamiName').textContent = name;
+        $('whoamiInitial').textContent = (name || '•').trim().charAt(0);
+        $('whoami').classList.remove('hidden');
+        $('whoami').title = (ROLE_AR[user.role] || user.role || '') + (user.username ? ' · ' + user.username : '');
+        if (!canCreateUnits(user)) { showNotAllowed(user); return; }
+        // The form stands on its own: it opens with the system's fields ready to type into, and
+        // the ad box above it is only a shortcut that fills them (Hazem, 15 Dec).
+        render();
+        $('notAllowedCard').hidden = true;
+        $('intakeCard').classList.remove('hidden');
+      })
+      .catch(function () { token = ''; showNoSession(); });
+  }
+
+  boot();
+
+  $('pickBtn').addEventListener('click', function () { $('files').click(); });
+
+  function paintPhotos() {
+    var thumbs = $('thumbs');
+    thumbs.innerHTML = '';
+    photos.forEach(function (f, index) {
+      var tile = document.createElement('div');
+      tile.className = 'shot';
+      var img = document.createElement('img');
+      img.src = URL.createObjectURL(f);
+      img.alt = f.name;
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'امسح الصورة ' + (index + 1));
+      remove.textContent = '✕';
+      remove.addEventListener('click', function () {
+        photos.splice(index, 1);
+        paintPhotos();
+      });
+      tile.appendChild(img);
+      tile.appendChild(remove);
+      thumbs.appendChild(tile);
+    });
+    $('photosEmpty').classList.toggle('hidden', photos.length > 0);
+    $('photoCount').textContent = photos.length ? photos.length + ' صورة مرفقة' : '';
+    $('photoPill').textContent = photos.length ? photos.length + ' صور' : 'مفيش صور';
+    $('photoPill').className = 'pill' + (photos.length ? ' ok' : '');
+    paintSummary();
+  }
+
+  function paintSummary() {
+    var found = document.querySelectorAll('#fields .field.is-found').length;
+    var total = document.querySelectorAll('#fields .field').length;
+    if (!total) { $('summaryFacts').textContent = ''; return; }
+    $('summaryFacts').innerHTML = '<b>' + photos.length + '</b> صورة · <b>' + found + '</b> من <b>' + total + '</b> حقل مقترح';
+    $('fieldPill').textContent = found + ' من ' + total;
+  }
+
+  $('files').addEventListener('change', function () {
+    var list = Array.prototype.slice.call(this.files || []).filter(function (f) { return f.type.indexOf('image/') === 0; });
+    // Ten photos per unit is the ceiling the system itself works to (Hazem, 15 Dec).
+    var room = Math.max(0, 10 - photos.length);
+    photos = photos.concat(list.slice(0, room));
+    if (list.length > room) setMsg($('photoCount'), 'أقصى عدد للصور 10: اتقبل ' + room + ' من ' + list.length + '.', 'bad');
+    paintPhotos();
+    this.value = '';
+  });
+
+  // Digits an Egyptian ad actually uses: Arabic-Indic and Persian forms become ASCII,
+  // so "١٤٨ متر" reads the same as "148 متر".
+  function normaliseDigits(text) {
+    var map = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
+                '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9' };
+    return String(text || '').replace(/[٠-٩۰-۹]/g, function (c) { return map[c] || c; });
+  }
+
+  /**
+   * The plain rule reader. It reads seven things and says so. Anything it is not
+   * sure of stays empty: a price like "9.300" is either 9,300 or 9.3 million, so
+   * it is reported as unreadable rather than guessed, because the number ends up
+   * in front of a client.
+   */
+  function ruleRead(rawText) {
+    var text = normaliseDigits(rawText);
+    var out = {};
+    var notes = [];
+    var m;
+
+    m = text.match(/(\d{2,4})\s*(?:متر|م٢|م2|م²)\s*(?:مربع)?/);
+    if (m) out.area = Number(m[1]);
+
+    m = text.match(/(\d)\s*(?:غرف[هة]?|غرفة|غرفه)/);
+    if (m) out.bedrooms = Number(m[1]);
+
+    m = text.match(/(\d)\s*(?:حمامات|حمام)/);
+    if (m) out.bathrooms = Number(m[1]);
+
+    m = text.match(/دور\s*(أرض[يى]|ارض[يى]|أول|اول|ثاني|تاني|ثالث|تالت|رابع|خامس|سادس|علوي|علوى)/);
+    if (m) out.floor = 'دور ' + m[1];
+
+    // A compound or group is written "مجموعة (83)" or "مج ١٦".
+    m = text.match(/(?:مجموعة|مجموعه|مج)\s*[\(\[]?\s*(\d{1,3})\s*[\)\]]?/);
+    if (m) out.compoundName = 'مجموعة ' + m[1];
+
+    // Money: only a number with no ambiguity is taken.
+    var priceMatch = text.match(/(?:مطلوب|السعر|سعر|بـ|ب)\s*([0-9][0-9.,\s]{1,18})/);
+    if (priceMatch) {
+      var raw = priceMatch[1].trim().replace(/\s+$/, '');
+      var digitsOnly = raw.replace(/[.,\s]/g, '');
+      var looksLikeThousands = /^\d{1,3}\.\d{3}$/.test(raw);
+      var millions = /(مليون|مليونه|مليون و)/.test(text);
+      if (looksLikeThousands || millions) {
+        notes.push('السعر في الإعلان مكتوب "' + raw + '" — ينفع ' + (looksLikeThousands ? raw.replace('.', '') + ' أو ' + raw.replace('.', '') * 1000 : 'مبلغ بالمليون') + '. سيبه فاضي واكتبه انت.');
+      } else if (digitsOnly) {
+        out.price = Number(digitsOnly);
+      }
+    }
+
+    m = text.match(/(01[0-9]{9})/);
+    if (!m) {
+      m = text.match(/(01[0-9][\s-]?[0-9]{4}[\s-]?[0-9]{4})/);
+      if (m) m = [m[0], m[0].replace(/[\s-]/g, '')];
+    }
+    if (m) out.ownerPhone = m[1];
+
+    // The obvious type words only; anything else is his to pick.
+    if (/شقة|شقه/.test(text)) out.propertyType = 'Apartment';
+    else if (/فيلا|فيله/.test(text)) out.propertyType = 'Villa';
+    else if (/محل/.test(text)) out.propertyType = 'Shop';
+    else if (/مكتب/.test(text)) out.propertyType = 'Office';
+    else if (/أرض|ارض/.test(text)) out.propertyType = 'Land';
+
+    return { fields: out, notes: notes };
+  }
+
+  var RULE_LABELS = { area: 'المساحة', bedrooms: 'غرف النوم', bathrooms: 'الحمامات', floor: 'الدور',
+                      compoundName: 'الكومباوند', price: 'السعر', ownerPhone: 'تليفون المالك', propertyType: 'النوع' };
+
+  $('parseBtn').addEventListener('click', function () {
+    var text = $('adText').value;
+    if (!text.trim()) { setMsg($('parseMsg'), 'الصندوق فاضي: الزق الإعلان الأول.', 'bad'); return; }
+    if (!token) { setMsg($('parseMsg'), 'الجلسة مش مفتوحة: افتح النظام الأول.', 'bad'); return; }
+    var btn = this;
+    btn.disabled = true;
+    setMsg($('parseMsg'), 'بيقرا...');
+    call('/api/ai/parse-property', { text: text })
+      .then(function (data) {
+        parsed = data.parsed || data.data || data.result || data;
+        $('readerNote').classList.add('hidden');
+        render();
+        setMsg($('parseMsg'), '', '');
+      })
+      .catch(function (err) {
+        // No provider key on the server, or the reader failed: read the seven obvious
+        // things by rule and say plainly that this is all that was read.
+        var rule = ruleRead(text);
+        parsed = rule.fields;
+        var read = Object.keys(rule.fields).map(function (k) { return RULE_LABELS[k] || k; });
+        var note = 'قارئ القواعد شغال، مش قارئ ذكي: ' + (err.status === 403 ? 'مفيش مفتاح ذكاء اصطناعي على السيرفر. ' : 'القارئ الذكي ما اشتغلش. ') +
+          'قرأ ' + (read.length ? read.join('، ') : 'مفيش حقل') + ' وبس. الباقي اكتبه انت.';
+        if (rule.notes.length) note += '\n' + rule.notes.join('\n');
+        var nf = $('readerNote');
+        nf.textContent = note;
+        nf.classList.remove('hidden');
+        render();
+        setMsg($('parseMsg'), '', '');
+      })
+      .then(function () { btn.disabled = false; });
+  });
+
+  // Which section a field belongs to. The four groups are the four decisions a reviewer
+  // takes, not one list of eighteen rows (Hazem, 15 Dec: "قسمه").
+  var GROUP_OF = {
+    propertyType: 'groupUnit', operationType: 'groupUnit', area: 'groupUnit', bedrooms: 'groupUnit',
+    bathrooms: 'groupUnit', floor: 'groupUnit', finishing: 'groupUnit', furnishing: 'groupUnit', view: 'groupUnit',
+    areaName: 'groupPlace', compoundName: 'groupPlace', city: 'groupPlace', district: 'groupPlace',
+    price: 'groupPrice', rentalPrice: 'groupPrice', currency: 'groupPrice',
+    ownerName: 'groupOwner', ownerPhone: 'groupOwner'
+  };
+
+  function render() {
+    $('reviewCard').classList.remove('hidden');
+    ['groupUnit', 'groupPlace', 'groupPrice', 'groupOwner'].forEach(function (id) {
+      var rows = $(id).querySelector('.rows');
+      rows.innerHTML = '';
+      rows.dataset.found = '0';
+    });
+    var missing = [];
+    FIELDS.forEach(function (pair) {
+      var key = pair[0], label = pair[1];
+      var raw = parsed ? parsed[key] : '';
+      if (Array.isArray(raw)) raw = raw.join('، ');
+      var value = raw === undefined || raw === null ? '' : String(raw);
+      if (!value.trim()) missing.push(label);
+
+      var row = document.createElement('div');
+      row.className = 'field';
+      var name = document.createElement('span');
+      name.className = 'lbl';
+      name.textContent = label;
+      var input;
+      if (SELECT_OPTIONS[key]) {
+        // The screen shows Arabic; the value sent is the system's own code, because the record
+        // stores the code and the unit form reads that code back. Sale/rent is two values, not
+        // free text (15 Dec): a typed "Sale" produced the code UNDEFINED-2026-001.
+        input = document.createElement('select');
+        SELECT_OPTIONS[key].forEach(function (pair) {
+          var opt = document.createElement('option');
+          opt.value = pair[0];
+          opt.textContent = pair[1];
+          input.appendChild(opt);
+        });
+        input.value = optionValue(key, value);
+        input.style.padding = '9px 10px';
+        input.style.borderRadius = '8px';
+        input.style.border = '1px solid #d8d4cc';
+        input.style.font = 'inherit';
+      } else {
+        input = document.createElement('input');
+        input.type = 'text';
+        input.value = value;
+      }
+      input.setAttribute('aria-label', label);
+      input.dataset.key = key;
+      var held = input.value.trim();
+      var tag = document.createElement('span');
+      tag.className = 'tag' + (held ? ' found' : '');
+      tag.textContent = value.trim() ? 'مقترح' : 'مش موجود';
+      var dot = document.createElement('span');
+      dot.className = 'tag-dot';
+      name.insertBefore(dot, name.firstChild);
+      name.appendChild(tag);
+      row.className = 'field ' + (value.trim() ? 'is-found' : 'is-open');
+      row.appendChild(name); row.appendChild(input);
+      var group = $(GROUP_OF[key] || 'groupUnit');
+      var rowsBox = group.querySelector('.rows');
+      rowsBox.appendChild(row);
+      rowsBox.dataset.found = String(Number(rowsBox.dataset.found || 0) + (value.trim() ? 1 : 0));
+    });
+    // The count says how much of each section the ad actually stated, so an empty
+    // section is obvious without reading every row.
+    ['groupUnit', 'groupPlace', 'groupPrice', 'groupOwner'].forEach(function (id) {
+      var rowsBox = $(id).querySelector('.rows');
+      var total = rowsBox.children.length;
+      var found = Number(rowsBox.dataset.found || 0);
+      var label = $(id).querySelector('.count');
+      if (label) label.textContent = total ? (found + ' من ' + total) : '';
+      $(id).classList.toggle('hidden', total === 0);
+    });
+    $('stop1').className = 'stop done';
+    $('stop2').className = 'stop on';
+    paintSummary();
+
+    var nf = $('notFound');
+    if (!parsed) {
+      nf.textContent = 'املا اللي محتاجه. الحقول اللي الإعلان مش هيقولها هتفضل فاضية.';
+      nf.classList.remove('hidden');
+    } else if (missing.length) {
+      nf.textContent = 'الإعلان ما ذكرش: ' + missing.join('، ') + '. الحفظ مش هيتوقف على دول.';
+      nf.classList.remove('hidden');
+    } else {
+      nf.classList.add('hidden');
+    }
+  }
+
+  $('saveBtn').addEventListener('click', function () {
+    if (!token) { setMsg($('saveMsg'), 'الجلسة مش مفتوحة: افتح النظام الأول.', 'bad'); return; }
+    // No status: a unit created without one stays a draft. 'Available' up front is
+    // refused until the unit has its real photos, and this page publishes nothing.
+    // 'Pending' is the system's own draft state. Without it the create route defaults to
+    // 'Available', which its publish rules refuse until the unit has two real photos.
+    // The ad text is never sent: the system writes the unit's description itself (Hazem, 15 Dec).
+    var payload = { status: 'Pending' };
+    var inputs = $('fields').querySelectorAll('[data-key]');
+    Array.prototype.forEach.call(inputs, function (input) {
+      var key = input.dataset.key;
+      var value = input.value.trim();
+      if (!value) return;
+      if (['area', 'bedrooms', 'bathrooms', 'price', 'rentalPrice'].indexOf(key) >= 0) {
+        var num = Number(value.replace(/[^\d.]/g, ''));
+        payload[key] = isNaN(num) ? value : num;
+      } else {
+        payload[key] = value;
+      }
+    });
+    if (parsed && Array.isArray(parsed.features) && parsed.features.length) payload.features = parsed.features;
+
+    var btn = this;
+    btn.disabled = true;
+    setMsg($('saveMsg'), 'بيتحفظ...');
+    var unitCode = '';
+    call('/api/properties', payload)
+      .then(function (created) {
+        unitCode = String(created.unitCode || (created.property && created.property.unitCode) || '');
+        if (!unitCode) throw new Error('السيرفر ما رجعش كود الوحدة.');
+        if (!photos.length) return { uploaded: 0 };
+        setMsg($('saveMsg'), 'الوحدة اتحفظت (' + unitCode + ')، بيرفع الصور...');
+        return Promise.all(photos.map(toBase64)).then(function (encoded) {
+          return call('/api/drive/upload-images', {
+            unitCode: unitCode,
+            files: encoded.map(function (e) { return { name: e.name, base64: e.base64 }; })
+          });
+        });
+      })
+      .then(function () {
+        setMsg($('saveMsg'), '', '');
+        $('stop2').className = 'stop done';
+        $('stop3').className = 'stop on';
+        var box = $('savedBox');
+        box.innerHTML = '';
+        var line = document.createElement('div');
+        line.textContent = 'اتحفظت كمسودة بالكود ' + unitCode + ' — مش منشورة.';
+        var link = document.createElement('a');
+        link.href = '/properties/' + encodeURIComponent(unitCode);
+        link.textContent = 'افتح الوحدة في النظام';
+        link.style.display = 'inline-block';
+        link.style.marginTop = '6px';
+        box.appendChild(line);
+        box.appendChild(link);
+        box.classList.remove('hidden');
+      })
+      .catch(function (err) {
+        setMsg($('saveMsg'), 'ما اتحفظتش: ' + err.message + (unitCode ? '\nالوحدة اتخلقت بالكود ' + unitCode + ' لكن الصور ما اترفعتش.' : ''), 'bad');
+      })
+      .then(function () { btn.disabled = false; });
+  });
+
+  function toBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var result = String(reader.result || '');
+        resolve({ name: file.name, base64: result.replace(/^data:[^,]*,/, '') });
+      };
+      reader.onerror = function () { reject(new Error('مش قادر يقرا الصورة ' + file.name)); };
+      reader.readAsDataURL(file);
+    });
+  }
+})();
+</script>
+</body>
+</html>
