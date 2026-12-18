@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant orb</title>
+<!--
+  Assistant orb set — five orbs from VoiceOrbs (https://github.com/amunozdev/voiceorbs),
+  MIT License, Copyright (c) 2026 Alexis Munoz. Full licence: LICENSE-voiceorbs.txt.
+  The look is upstream's: shaders, state tables and motion maths are unmodified.
+  This page only drives them: picker, per-employee choice, state, mic level.
+-->
+<link rel="stylesheet" href="orbs.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #050508; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
+  #stage { position: fixed; inset: 0; }
+  /* the orb is laid out at a fixed design size and scaled to ?size=, so blurs and
+     glows keep their proportions and are never clipped by the frame */
+  #mount { position: absolute; left: 50%; top: 50%; margin-left: -160px; margin-top: -160px;
+    transform-origin: 50% 50%; }
+  #mount { display: grid; place-items: center; }
+  #mount > * { grid-area: 1 / 1; }
+  #mount canvas { display: block; }
+  [hidden] { display: none !important; }
+  .orb-pulse, .orb-glass { --orb-size: 269px; } /* design size, scaled to ?size= */
+
+  #dock { position: fixed; left: 0; right: 0; bottom: 34px; display: grid; gap: 14px; justify-items: center; }
+  /* embed mode: no page background, no controls, the orb only */
+  html.embed, html.embed body { background: transparent; }
+  html.embed #dock { display: none; }
+  html.embed #stage { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html.embed, html.embed body { overflow: hidden; }
+  #orbs, #states { display: flex; gap: 26px; }
+  button { appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
+    font: inherit; font-size: 14px; color: #6d6d78; transition: color 160ms ease; }
+  button:hover { color: #a9a9b6; }
+  button[aria-pressed="true"] { color: #ffffff; }
+  #states button { font-size: 13px; }
+  #mic { font-size: 13px; }
+  #mic[aria-pressed="true"] { color: #5fe3ff; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="mount">
+    <canvas id="orbSheet"></canvas>
+    <canvas id="orbWave"></canvas>
+    <canvas id="orbAura"></canvas>
+    <div id="orbPulse" class="orb-pulse" data-state="idle" hidden>
+      <span class="glow"></span>
+      <span class="ringSet ringSetIdle"><span class="ring ring1"></span><span class="ring ring2"></span><span class="ring ring3"></span></span>
+      <span class="ringSet ringSetListen"><span class="ring ring1"></span><span class="ring ring2"></span><span class="ring ring3"></span></span>
+      <span class="ringSet ringSetSpeak"><span class="ring ring1"></span><span class="ring ring2"></span><span class="ring ring3"></span></span>
+      <span class="arc"><span class="arcSpin"><span class="arcTurbo"></span></span></span>
+      <span class="coreShell"><span class="core"></span></span>
+    </div>
+    <div id="orbGlass" class="orb-glass" data-state="idle" hidden>
+      <span class="halo"></span><span class="aura"></span><span class="sphere"></span>
+      <span class="sheen"></span><span class="rim"></span><span class="spec"></span>
+      <span class="orbit"></span><span class="counter"></span><span class="grain"></span>
+    </div>
+  </div>
+</div>
+
+<div id="dock">
+  <div id="states">
+    <button data-state="idle" aria-pressed="true">Idle</button>
+    <button data-state="listening">Listening</button>
+    <button data-state="thinking">Thinking</button>
+    <button data-state="speaking">Speaking</button>
+  </div>
+  <div id="orbs">
+    <button data-orb="siri-sheet" aria-pressed="true">Siri Sheet</button>
+    <button data-orb="wave-line">Wave Line</button>
+    <button data-orb="aura">Aura</button>
+    <button data-orb="pulse">Pulse</button>
+    <button data-orb="glass">Glass</button>
+  </div>
+  <button id="mic" aria-pressed="false">Microphone</button>
+</div>
+
+<script src="orbs.js"></script>
+<script>
+(function () {
+  'use strict';
+  var qs = new URLSearchParams(location.search);
+  var EMBED = qs.get('embed') === '1';
+  if (EMBED) document.documentElement.classList.add('embed');
+  var USER_ID = qs.get('user') || 'default';
+  var STORE_KEY = 'assistant.orb.' + USER_ID;
+  var SIZE = parseInt(qs.get('size') || (EMBED ? '64' : '320'), 10);
+
+  var ORBS = {
+    'siri-sheet': { label: 'Siri Sheet', kind: 'canvas' },
+    'wave-line':  { label: 'Wave Line',  kind: 'canvas' },
+    'aura':       { label: 'Aura',       kind: 'canvas' },
+    'pulse':      { label: 'Pulse',      kind: 'css' },
+    'glass':      { label: 'Glass',      kind: 'css' }
+  };
+
+  var el = {
+    sheet: document.getElementById('orbSheet'),
+    wave: document.getElementById('orbWave'),
+    aura: document.getElementById('orbAura'),
+    pulse: document.getElementById('orbPulse'),
+    glass: document.getElementById('orbGlass'),
+    orbButtons: [].slice.call(document.querySelectorAll('#orbs button')),
+    stateButtons: [].slice.call(document.querySelectorAll('#states button')),
+    mic: document.getElementById('mic'),
+    mount: document.getElementById('mount')
+  };
+
+  var stored = qs.get('orb') || (function () { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } })();
+  var orb = ORBS[stored] ? stored : 'siri-sheet';
+  var state = (['idle', 'listening', 'thinking', 'speaking', 'connecting'].indexOf(qs.get('state')) !== -1) ? qs.get('state') : 'idle';
+  var level = 0;
+  var micLevel = null;
+  var stream = null, analyser = null, micBuf = null;
+
+  var DESIGN = 320;
+  var renderers = {};
+  if (window.OrbKit) {
+    renderers['siri-sheet'] = OrbKit.createSheet(el.sheet, { size: DESIGN });
+    renderers['wave-line'] = OrbKit.createWaveLine(el.wave, { size: DESIGN });
+    renderers['aura'] = OrbKit.createAura(el.aura, { size: DESIGN });
+  }
+  /* if WebGL is missing, a GL orb falls back to a CSS one instead of a blank box */
+  if (!renderers[orb] && ORBS[orb].kind === 'canvas') orb = 'pulse';
+  var mix = OrbKit.createStateMix(state);
+  var clock = { phase: 0, last: null };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  el.mount.style.width = DESIGN + 'px';
+  el.mount.style.height = DESIGN + 'px';
+  el.mount.style.transform = 'scale(' + (SIZE / DESIGN) + ')';
+
+  function applyOrb() {
+    el.sheet.hidden = orb !== 'siri-sheet';
+    el.wave.hidden = orb !== 'wave-line';
+    el.aura.hidden = orb !== 'aura';
+    el.pulse.hidden = orb !== 'pulse';
+    el.glass.hidden = orb !== 'glass';
+    el.orbButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.orb === orb));
+    });
+  }
+
+  function applyState() {
+    el.stateButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.state === state));
+    });
+    el.pulse.dataset.state = state;
+    el.glass.dataset.state = state;
+  }
+
+  function frame(now) {
+    var dt = clock.last === null ? 1 / 60 : Math.min((now - clock.last) / 1000, 0.1);
+    clock.last = now;
+    clock.phase += dt;
+    mix.update(state, dt);
+
+    var target = micLevel !== null ? micLevel : OrbKit.blendEnergy(mix.weights, clock.phase);
+    level = OrbKit.approach(level, target, target > level ? 14 : 4, dt);
+
+    var f = { dt: dt, phase: clock.phase, weights: mix.weights, level: level, state: state, reduced: reduced };
+
+    if (orb === 'pulse') el.pulse.style.setProperty('--orb-level', level.toFixed(3));
+    else if (orb === 'glass') el.glass.style.setProperty('--orb-level', level.toFixed(3));
+    else if (renderers[orb]) renderers[orb].render(f);
+
+    requestAnimationFrame(frame);
+  }
+
+  function readMic() {
+    if (!analyser) return;
+    analyser.getByteTimeDomainData(micBuf);
+    var sum = 0;
+    for (var i = 0; i < micBuf.length; i++) {
+      var v = (micBuf[i] - 128) / 128;
+      sum += v * v;
+    }
+    micLevel = Math.min(1, Math.sqrt(sum / micBuf.length) * 3.2);
+    requestAnimationFrame(readMic);
+  }
+
+  function setMic(on) {
+    if (on && !stream) {
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+        .then(function (s) {
+          stream = s;
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          var ctx = new Ctx();
+          var source = ctx.createMediaStreamSource(s);
+          analyser = ctx.createAnalyser();
+          analyser.fftSize = 1024;
+          micBuf = new Uint8Array(analyser.fftSize);
+          source.connect(analyser);
+          el.mic.setAttribute('aria-pressed', 'true');
+          readMic();
+        })
+        .catch(function () { el.mic.setAttribute('aria-pressed', 'false'); });
+    } else if (!on && stream) {
+      stream.getTracks().forEach(function (tr) { tr.stop(); });
+      stream = null; analyser = null; micLevel = null;
+      el.mic.setAttribute('aria-pressed', 'false');
+    }
+  }
+
+  /* ---------- public API (also callable from a parent frame) ---------- */
+  var api = {
+    userId: USER_ID,
+    get orb() { return orb; },
+    get state() { return state; },
+    orbs: Object.keys(ORBS),
+    setOrb: function (name) {
+      if (!ORBS[name]) return false;
+      orb = name;
+      try { localStorage.setItem(STORE_KEY, name); } catch (e) {}
+      applyOrb();
+      post({ type: 'orb-set-changed', orb: orb, state: state });
+      return true;
+    },
+    setState: function (s) {
+      if (['idle', 'listening', 'thinking', 'speaking', 'connecting'].indexOf(s) === -1) return false;
+      state = s;
+      applyState();
+      post({ type: 'orb-set-changed', orb: orb, state: state });
+      return true;
+    },
+    setLevel: function (v) { micLevel = Math.max(0, Math.min(1, Number(v) || 0)); return true; },
+    startMic: function () { setMic(true); },
+    stopMic: function () { setMic(false); }
+  };
+  window.OrbSet = api;
+
+  function post(msg) {
+    try { if (window.parent && window.parent !== window) window.parent.postMessage(msg, '*'); } catch (e) {}
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'orb-set-orb') api.setOrb(d.value);
+    else if (d.type === 'orb-set-state') api.setState(d.value);
+    else if (d.type === 'orb-set-level') api.setLevel(d.value);
+    else if (d.type === 'orb-set-mic') { d.value ? api.startMic() : api.stopMic(); }
+  });
+
+  /* embed mode: tapping the orb is one event, the parent opens the assistant */
+  document.getElementById('mount').addEventListener('click', function () {
+    if (!EMBED) return;
+    post({ type: 'orb-tap', orb: orb, state: state });
+  });
+
+  el.orbButtons.forEach(function (b) {
+    b.addEventListener('click', function () { api.setOrb(b.dataset.orb); });
+  });
+  el.stateButtons.forEach(function (b) {
+    b.addEventListener('click', function () { api.setState(b.dataset.state); });
+  });
+  el.mic.addEventListener('click', function () {
+    setMic(el.mic.getAttribute('aria-pressed') !== 'true');
+  });
+  window.addEventListener('resize', function () {
+    Object.keys(renderers).forEach(function (k) { if (renderers[k] && renderers[k].resize) renderers[k].resize(SIZE); });
+  });
+
+  applyOrb();
+  applyState();
+  requestAnimationFrame(frame);
+  post({ type: 'orb-set-ready', orb: orb, state: state, orbs: Object.keys(ORBS) });
+})();
+</script>
+</body>
+</html>
