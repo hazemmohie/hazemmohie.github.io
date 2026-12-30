@@ -1,0 +1,49 @@
+# Deep Roots — ديب روتس
+
+> ديب روتس للاستثمار والتسويق العقاري: شركة تسويق عقاري في القاهرة الجديدة، مصر. تعرض شقق وفيلات وشاليهات للبيع والإيجار في مدينتي والقاهرة الجديدة والتجمع الخامس والشيخ زايد و6 أكتوبر والساحل الشمالي، بصور وأسعار موثقة قبل المعاينة.
+> Deep Roots is a real-estate marketing company based in New Cairo, Egypt. It lists apartments, villas and chalets for sale and for rent, with published photos and prices.
+
+Site: https://hazemmohie.github.io/
+Languages: Arabic (primary, RTL) and English.
+Phone: +201558207000
+Units currently listed: 37
+
+## Pages
+- [الوحدات | All units](https://hazemmohie.github.io/): every unit for sale or rent, with its own page.
+- [الكومبوندات | Compounds](https://hazemmohie.github.io/compounds/): 16 compounds we hold units in.
+- [المناطق | Areas](https://hazemmohie.github.io/areas/): 10 areas we work in.
+
+## Compounds (Arabic / English)
+- [كميت / Kemet](https://hazemmohie.github.io/compounds/kemet): 5 unit(s), القاهرة الجديدة / New Cairo.
+- [جايا / Gaia](https://hazemmohie.github.io/compounds/gaia): 3 unit(s), الساحل الشمالي / North Coast.
+- [مراسي / Marassi](https://hazemmohie.github.io/compounds/marassi): 2 unit(s), الساحل الشمالي / North Coast.
+- [بلانكا مراسي / Blanca Marassi](https://hazemmohie.github.io/compounds/blanca-marassi): 1 unit(s), الساحل الشمالي / North Coast.
+- [إيستاون / Eastown](https://hazemmohie.github.io/compounds/eastown): 1 unit(s), القاهرة الجديدة / New Cairo, developer SODIC.
+- [زيد إيست / Zed East](https://hazemmohie.github.io/compounds/zed-east): 1 unit(s), القاهرة الجديدة / New Cairo.
+- [باتيو أورو / Patio Oro](https://hazemmohie.github.io/compounds/patio-oro): 1 unit(s), القاهرة الجديدة / New Cairo.
+- [اللولوة / Al Lulua](https://hazemmohie.github.io/compounds/al-lulua): 1 unit(s), القاهرة الجديدة / New Cairo.
+- [كريست / Crest](https://hazemmohie.github.io/compounds/crest): 1 unit(s), القاهرة الجديدة / New Cairo, developer IL Cazar.
+- [الرابوه هايتس / Rabwa Heights](https://hazemmohie.github.io/compounds/rabwa-heights): 1 unit(s), الشيخ زايد / Sheikh Zayed.
+- [دجلة بالمز / Degla Palms](https://hazemmohie.github.io/compounds/degla-palms): 1 unit(s), 6 أكتوبر / 6th of October.
+- [ماونتن فيو أكتوبر بارك / Mountain View October Park](https://hazemmohie.github.io/compounds/mountain-view-october-park): 1 unit(s), 6 أكتوبر / 6th of October, developer Mountain View.
+- [عمارات المستثمرين الجنوبية / South Investors Buildings](https://hazemmohie.github.io/compounds/south-investors-buildings): 1 unit(s), التجمع الخامس / Fifth Settlement.
+- [بيت الوطن / Beit Al Watan](https://hazemmohie.github.io/compounds/beit-al-watan): 1 unit(s), التجمع الخامس / Fifth Settlement.
+- [بارك ريزدنس / Park Residence](https://hazemmohie.github.io/compounds/park-residence): 1 unit(s), developer Hyde Park.
+- [نور / Noor](https://hazemmohie.github.io/compounds/noor): 1 unit(s).
+
+## Areas (Arabic / English)
+- [مدينتي / Madinaty](https://hazemmohie.github.io/areas/madinaty): 7 unit(s), 0 compound(s).
+- [القاهرة الجديدة / New Cairo](https://hazemmohie.github.io/areas/new-cairo): 13 unit(s), 6 compound(s).
+- [التجمع الخامس / Fifth Settlement](https://hazemmohie.github.io/areas/fifth-settlement): 3 unit(s), 2 compound(s).
+- [الشيخ زايد / Sheikh Zayed](https://hazemmohie.github.io/areas/sheikh-zayed): 1 unit(s), 1 compound(s).
+- [6 أكتوبر / 6th of October](https://hazemmohie.github.io/areas/sixth-of-october): 2 unit(s), 2 compound(s).
+- [الساحل الشمالي / North Coast](https://hazemmohie.github.io/areas/north-coast): 6 unit(s), 3 compound(s).
+- [المعادي / Maadi](https://hazemmohie.github.io/areas/maadi): 2 unit(s), 0 compound(s).
+- [مصر الجديدة / Heliopolis](https://hazemmohie.github.io/areas/heliopolis): 1 unit(s), 0 compound(s).
+- [15 مايو / 15th of May](https://hazemmohie.github.io/areas/15th-of-may): 1 unit(s), 0 compound(s).
+- [الإسكندرية / Alexandria](https://hazemmohie.github.io/areas/alexandria): 1 unit(s), 0 compound(s).
+
+## Notes
+- Prices are in EGP unless a unit says otherwise; a rent is shown per month, or per night when the unit is let by the day.
+- Unit pages carry the facts: type, area in m², rooms, bathrooms, finishing and price.
+- Exact addresses are not published; a unit is described at compound or area level.
