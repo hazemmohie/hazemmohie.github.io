@@ -3080,6 +3080,231 @@ body {
 #modal .modal-body.gl .gl-card { margin-left: 16px; margin-right: 16px; }
 #modal .gl-card .med-line { border-bottom: 0; }
 #modal .gl-card .med-line + .med-line::before { content: ''; position: absolute; left: 16px; right: 0; top: 0; height: .5px; background: #E3E3E8; }
+
+/* ============================================================
+   Direction C — "one patient at a time".
+   Grey ground, one white focus card, quiet lists, tokens not
+   sentences. This layer sits last and owns the clinic phone.
+   ============================================================ */
+
+.doctor-phone .screen,
+.doctor-phone .statusbar,
+.doctor-phone .clinic,
+.doctor-phone .clinic-body { background: #EFEFF1; }
+.doctor-phone .clinic-body { padding-bottom: 8px; }
+
+/* ---------- head: the clinic, then the day ---------- */
+
+.doctor-phone .clinic-head { background: #EFEFF1; padding: 6px 22px 0; }
+.c-top { display: flex; align-items: center; justify-content: space-between; height: 34px; }
+.c-who { font-size: 12.5px; color: #8A8A8E; letter-spacing: -.01em; }
+.c-bell { position: relative; width: 32px; height: 32px; display: grid; place-items: center; background: none; border: 0; padding: 0; color: #1C1C1E; }
+.c-bell .dot { position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: #111; }
+.c-daterow { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 8px 0 14px; }
+.c-daterow b { font-size: 13px; font-weight: 500; color: #6E6E73; letter-spacing: -.01em; }
+.c-daterow button { background: none; border: 0; padding: 0 2px; color: #BEBEC4; font-size: 18px; line-height: 1; font-family: inherit; }
+
+/* ---------- the focus card ---------- */
+
+.c-focus { margin: 0 16px; background: #fff; border-radius: 22px; padding: 14px 18px 16px; }
+.c-focus .top { display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; color: #8A8A8E; }
+.c-focus .top b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.c-focus .nm { font-size: 25px; font-weight: 600; letter-spacing: -.03em; line-height: 1.12; margin: 10px 0 5px; color: #0A0A0B; }
+.c-focus .meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #8A8A8E; }
+.c-focus .rule { height: 1px; background: #F0F0F2; margin: 12px 0 10px; }
+.c-focus .why { font-size: 14px; line-height: 1.35; color: #1C1C1E; letter-spacing: -.01em; }
+.c-focus .go {
+  display: block; width: 100%; height: 46px; margin-top: 14px; border: 0; border-radius: 12px;
+  background: #0A0A0B; color: #fff; font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: -.01em;
+}
+.c-focus .go:active { background: #26262A; }
+.c-focus .none { font-size: 15px; color: #8A8A8E; padding: 6px 0 2px; }
+
+/* ---------- the day as five ticks ---------- */
+
+.c-ticks { display: flex; gap: 7px; margin: 14px 16px 0; }
+.c-tick { flex: 1 1 0; text-align: center; }
+.c-tick .bar { height: 3px; border-radius: 2px; background: #DCDCE0; }
+.c-tick.on .bar { background: #0A0A0B; }
+.c-tick .lbl { margin-top: 6px; font-size: 9.5px; color: #A8A8AE; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c-tick.on .lbl { color: #6E6E73; }
+
+/* ---------- counts and tokens ---------- */
+
+.c-counts { display: flex; align-items: center; gap: 18px; margin: 14px 20px 0; font-size: 12.5px; color: #8A8A8E; }
+.c-counts .r { margin-left: auto; }
+.tok { display: inline-flex; align-items: center; gap: 5px; }
+.tok b { font-weight: 400; }
+.tok .ic { flex: none; opacity: .9; }
+
+/* ---------- the quiet list ---------- */
+
+.c-lbl { margin: 20px 20px 2px; font-size: 12px; color: #8A8A8E; }
+.c-list { padding: 0 16px; margin-top: 4px; }
+.c-list .row {
+  display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 4px;
+  background: none; border: 0; border-top: 1px solid #E5E5E9; font-family: inherit; text-align: left; color: #0A0A0B;
+}
+.c-list .row:first-child { border-top: 0; }
+.c-list .row.flash { animation: cflash 1.1s ease-out; }
+@keyframes cflash { 0% { background: #E2E2E6; } 100% { background: transparent; } }
+.c-list .t { flex: none; width: 66px; font-size: 13px; color: #8A8A8E; font-variant-numeric: tabular-nums; }
+.c-list .n { flex: 1 1 auto; min-width: 0; font-size: 15.5px; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-list .tok { flex: none; color: #A8A8AE; font-size: 12px; gap: 8px; }
+.c-list .chev { flex: none; color: #C6C6CB; }
+.c-list .row .chev .ic { width: 14px; height: 14px; }
+
+/* ---------- one row that opens the rest ---------- */
+
+.c-wait {
+  display: flex; align-items: center; justify-content: space-between; width: calc(100% - 32px);
+  margin: 14px 16px 0; padding: 14px 18px; background: #fff; border: 0; border-radius: 16px;
+  font-family: inherit; color: #0A0A0B; text-align: left;
+}
+.c-wait .l { display: flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: -.015em; }
+.c-wait .l b { font-weight: 600; }
+.c-wait .chev { color: #C6C6CB; display: grid; place-items: center; }
+
+.c-foot { display: flex; align-items: center; gap: 18px; margin: 18px 20px 0; font-size: 11.5px; color: #A0A0A5; }
+
+/* ---------- every other screen: white where it matters ---------- */
+
+.doctor-phone .pane .gl-card { background: transparent; margin: 0 16px; border-radius: 0; overflow: visible; }
+.doctor-phone .pane .gl-card + .gl-card { margin-top: 0; }
+.doctor-phone .pane .gl-row {
+  background: transparent; min-height: 0; padding: 14px 4px; gap: 14px;
+  border-top: 1px solid #E5E5E9; border-radius: 0;
+}
+.doctor-phone .pane .gl-row:first-child,
+.doctor-phone .pane .gl-row:first-of-type { border-top: 0; }
+.doctor-phone .pane .gl-row + .gl-row::before { display: none; }
+.doctor-phone .pane .gl-lbl { padding: 20px 20px 2px; font-size: 12px; color: #8A8A8E; }
+.doctor-phone .pane .gl-lbl:first-child { padding-top: 8px; }
+.doctor-phone .pane .gl-t { font-size: 15.5px; letter-spacing: -.015em; }
+.doctor-phone .pane .gl-s { font-size: 12px; color: #A0A0A5; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.doctor-phone .pane .gl-v { font-size: 12.5px; color: #A0A0A5; }
+.doctor-phone .pane .gl-time { width: 66px; font-size: 13px; color: #8A8A8E; }
+.doctor-phone .pane .gl-chev { color: #C6C6CB; }
+.doctor-phone .pane .gl-act { background: transparent; padding: 0 4px 14px; gap: 22px; }
+.doctor-phone .pane .gl-act button { font-size: 14px; color: #0A0A0B; font-weight: 500; }
+
+/* white cards on the other screens */
+.c-card { margin: 0 16px; background: #fff; border-radius: 20px; overflow: hidden; }
+.c-card .gl-row { background: transparent; }
+.c-card .gl-row + .gl-row::before { content: ''; position: absolute; left: 18px; right: 18px; top: 0; height: .5px; background: #EDEDF0; }
+
+/* screen heads: one word, quiet */
+.doctor-phone .pane h2,
+.doctor-phone .ptx-head h2,
+.doctor-phone .csh-head h2,
+.doctor-phone .pst-head h2,
+.doctor-phone .netx-head h2,
+.doctor-phone .calx-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -.03em; color: #0A0A0B; }
+
+/* ---------- tab bar ---------- */
+
+.doctor-phone .appbar { background: rgba(255,255,255,.94); backdrop-filter: saturate(180%) blur(18px); border-top: .5px solid #E2E2E6; padding: 8px 0 22px; }
+.doctor-phone .abtn { color: #A0A0A5; gap: 3px; }
+.doctor-phone .abtn svg { width: 22px; height: 22px; }
+.doctor-phone .abtn span { font-size: 10px; font-weight: 500; letter-spacing: 0; }
+.doctor-phone .abtn[aria-selected="true"] { color: #0A0A0B; }
+
+/* ---------- black and white on the clinic side ---------- */
+
+.doctor-phone .gl-blue,
+.doctor-phone .gl-act button,
+.doctor-phone .back-link,
+.doctor-phone .netx-back,
+.doctor-phone .netx-more,
+.doctor-phone .mini,
+.doctor-phone .btn-line { color: #0A0A0B; }
+.doctor-phone .mini { border-color: #D8D8DC; }
+.doctor-phone .btn-line { border-color: #D8D8DC; background: #fff; }
+.doctor-phone .gl-card .gl-blue { color: #0A0A0B; }
+
+/* ---------- the file / visit sheet keeps its white cards ---------- */
+
+.doctor-phone #file .gl-card,
+.doctor-phone #patientCard .gl-card { background: #fff; border-radius: 16px; overflow: hidden; }
+.doctor-phone #file .gl-row,
+.doctor-phone #patientCard .gl-row { background: #fff; padding: 14px 16px; border-top: 0; }
+.doctor-phone #file .gl-row + .gl-row::before,
+.doctor-phone #patientCard .gl-row + .gl-row::before { content: ''; position: absolute; left: 16px; right: 0; top: 0; height: .5px; background: #EDEDF0; }
+.doctor-phone #file .gl-s,
+.doctor-phone #patientCard .gl-s { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.doctor-phone #file .gl-s .tok,
+.doctor-phone #patientCard .gl-s .tok { gap: 5px; }
+.doctor-phone #file .gl-row .tok,
+.doctor-phone #patientCard .gl-row .tok { color: #A8A8AE; font-size: 12px; }
+
+/* ---------- the waiting sheet ---------- */
+
+.c-sheet-row { padding: 16px 18px; border-top: 1px solid #EDEDF0; }
+.c-sheet-row:first-child { border-top: 0; }
+.c-sheet-row .q { font-size: 15px; letter-spacing: -.015em; color: #0A0A0B; }
+.c-sheet-row .a { display: flex; gap: 22px; margin-top: 12px; }
+.c-sheet-row .a button { background: none; border: 0; padding: 0; font-family: inherit; font-size: 14px; font-weight: 500; color: #0A0A0B; }
+.c-sheet-row .a button + button { color: #A0A0A5; font-weight: 400; }
+
+/* ---------- bits the screens need ---------- */
+
+.c-daterow .d { background: none; border: 0; padding: 0; font-family: inherit; font-size: 13px; font-weight: 500; color: #6E6E73; letter-spacing: -.01em; }
+.doctor-phone .schedule { display: none; }
+.doctor-phone .more-links { display: none; }
+.doctor-phone #todayTop { padding: 0; }
+.doctor-phone #decisions { display: none; }
+
+.c-money-lbl { font-size: 12px; color: #8A8A8E; }
+.c-money { font-size: 34px; font-weight: 600; letter-spacing: -.045em; line-height: 1.05; margin-top: 8px; color: #0A0A0B; font-variant-numeric: tabular-nums; }
+.c-money i { font-style: normal; font-size: 14px; font-weight: 400; letter-spacing: 0; color: #8A8A8E; margin-left: 4px; }
+
+.doctor-phone .ptx { padding: 0; }
+.doctor-phone .ptx-head { padding: 6px 20px 0; }
+.doctor-phone .ptx-q {
+  display: block; width: calc(100% - 40px); margin: 14px 20px 0; padding: 11px 14px;
+  background: #E4E4E8; border: 0; border-radius: 11px; font-family: inherit; font-size: 15px; color: #0A0A0B;
+  -webkit-appearance: none; appearance: none;
+}
+.doctor-phone .ptx-q::placeholder { color: #8A8A8E; }
+.doctor-phone .ptx-q:focus { outline: 2px solid #C9C9CF; }
+.doctor-phone .ptx-none { padding: 20px; font-size: 13px; color: #8A8A8E; }
+.doctor-phone .back-link { background: none; border: 0; padding: 8px 20px; font-family: inherit; font-size: 14px; color: #0A0A0B; }
+
+/* ---------- one colour: black ---------- */
+
+.doctor-phone,
+#modal { --ios-blue: #0A0A0B; --accent: #0A0A0B; --accent-ink: #0A0A0B; --ios-blue-soft: rgba(0,0,0,.05); }
+.doctor-phone input[type="checkbox"], #modal input[type="checkbox"] { accent-color: #0A0A0B; }
+.doctor-phone .pst-now, #modal .btn-primary { color: #0A0A0B; }
+#modal .btn-primary { background: #0A0A0B; color: #fff; border-color: #0A0A0B; }
+#modal .btn-quiet { color: #6E6E73; }
+#modal .modal-head h2 { font-size: 21px; font-weight: 600; letter-spacing: -.025em; }
+#modal .m-sub { display: flex; align-items: center; gap: 14px; font-size: 12.5px; color: #8A8A8E; }
+#modal .modal-body.gl { background: #EFEFF1; }
+#modal .gl-lbl { padding: 18px 20px 6px; font-size: 12px; color: #8A8A8E; }
+#modal .gl-card { background: #fff; border-radius: 16px; }
+#modal .gl-row { padding: 14px 16px; }
+#modal .gl-f { font-size: 12px; color: #8A8A8E; }
+#modal .gl-t { font-size: 15.5px; letter-spacing: -.015em; }
+#modal .modal-actions { background: #fff; border-top: .5px solid #E2E2E6; }
+
+/* ---------- posts ---------- */
+.doctor-phone .pm { font-style: normal; font-size: 10px; letter-spacing: .04em; color: #A8A8AE; }
+.doctor-phone .pst-when { color: #8A8A8E; }
+.doctor-phone .pst-plat span { font-size: 13px; }
+.doctor-phone .pst-composer textarea { font-size: 15px; }
+.doctor-phone .pst-add { color: #0A0A0B; }
+.doctor-phone .pst-img { color: #0A0A0B; }
+
+/* ---------- calendar ---------- */
+.doctor-phone .calx { padding: 0 0 24px; }
+.doctor-phone .calx-head { padding: 6px 20px 10px; }
+.doctor-phone .calx-grid { padding: 8px 8px 12px; }
+.doctor-phone .calx .gl-card { background: #fff; border-radius: 20px; margin: 0 16px; }
+.doctor-phone .calx-cell.today .n { color: #0A0A0B; font-weight: 600; }
+.doctor-phone .calx-cell.sel .n { background: #0A0A0B; color: #fff; }
+
+.c-counts .c-count { background: none; border: 0; padding: 0; font-family: inherit; font-size: 12.5px; color: #8A8A8E; display: inline-flex; }
 </style>
 </head>
 <body>
@@ -3915,6 +4140,56 @@ body {
   };
 })();
 
+/* ---- c.js ---- */
+/* ============================================================
+   Clinic demo — one icon set for the clinic side.
+   Stroke icons, 24 grid, used as tokens instead of words.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var P = {
+    person: '<circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c.6-3.7 3.6-5.5 7.2-5.5s6.6 1.8 7.2 5.5"/>',
+    people: '<circle cx="9" cy="8.6" r="3.4"/><path d="M3.4 19.8c0-3 2.5-4.9 5.6-4.9s5.6 1.9 5.6 4.9"/><path d="M16.2 7.6a3 3 0 0 1 0 6M17.8 19.8c0-2-.7-3.4-2-4.4"/>',
+    chat: '<path d="M4.2 6.4h15.6v9.4H9.8l-4.2 3.4v-3.4H4.2z"/>',
+    clock: '<circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.4 2.1"/>',
+    calendar: '<rect x="3.6" y="5.4" width="16.8" height="15" rx="3"/><path d="M3.6 10h16.8M8.4 3.4v3.6M15.6 3.4v3.6"/>',
+    cash: '<rect x="3" y="6.6" width="18" height="10.8" rx="2.6"/><circle cx="12" cy="12" r="2.4"/>',
+    pill: '<g transform="rotate(-45 12 12)"><rect x="3.4" y="8.8" width="17.2" height="6.4" rx="3.2"/><path d="M12 8.8v6.4"/></g>',
+    doc: '<path d="M6 3.6h7.6L19 9v11.4H6z"/><path d="M13.4 3.6V9H19"/>',
+    print: '<path d="M7 9V4.4h10V9"/><rect x="4" y="9" width="16" height="6.6" rx="1.8"/><path d="M7 13.6h10v6H7z"/>',
+    phone: '<path d="M8 3.6h8v16.8H8z"/><path d="M10.9 17.4h2.2"/>',
+    plus: '<path d="M12 6v12M6 12h12"/>',
+    check: '<path d="M5.6 12.6 10 17l8.4-9.6"/>',
+    chev: '<path d="M9.6 5.6 16 12l-6.4 6.4"/>',
+    pin: '<path d="M12 20.4s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10Z"/><circle cx="12" cy="10.2" r="2.2"/>',
+    bell: '<path d="M6 9a6 6 0 1 1 12 0c0 4 1.2 5.4 1.8 6H4.2C4.8 14.4 6 13 6 9Z"/><path d="M9.8 19a2.4 2.4 0 0 0 4.4 0"/>',
+    flask: '<path d="M9.4 3.6h5.2v4.2l4 9.4a2 2 0 0 1-1.8 2.8H7.2a2 2 0 0 1-1.8-2.8l4-9.4z"/><path d="M6.6 14.6h10.8"/>',
+    scan: '<rect x="3.6" y="4.4" width="16.8" height="15.2" rx="2.6"/><path d="M7.4 9.6h9.2M7.4 14.4h9.2"/>',
+    cross: '<circle cx="12" cy="12" r="8.2"/><path d="M12 8.4v7.2M8.4 12h7.2"/>',
+    send: '<path d="M4 12 20 4l-6.4 16-2.6-6.4z"/>',
+    photo: '<rect x="3.6" y="5.6" width="16.8" height="12.8" rx="2.6"/><circle cx="8.6" cy="10.2" r="1.6"/><path d="M4.6 17.2 9.8 12l3.4 3.2 2.6-2.2 3.6 4.2"/>',
+    search: '<circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/>',
+    alert: '<path d="M12 4.6 21 19.8H3z"/><path d="M12 9.8v4.4M12 17.2h.01"/>',
+    room: '<path d="M4.4 19.8V6.2L12 3.6l7.6 2.6v13.6"/><path d="M9.4 19.8v-5.4h5.2v5.4"/>',
+    card: '<rect x="3" y="5.6" width="18" height="12.8" rx="2.6"/><path d="M3 10h18"/>'
+  };
+
+  function svg(name, size) {
+    var p = P[name] || P.chev;
+    var s = size || 16;
+    return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  }
+
+  /* icon + a short value: the only way a secondary fact is written */
+  function tok(name, text) {
+    return '<span class="tok">' + svg(name, 14) + (text == null || text === '' ? '' : '<b>' + text + '</b>') + '</span>';
+  }
+
+  window.IC = { svg: svg, tok: tok, names: Object.keys(P) };
+})();
+
 /* ---- visit.js ---- */
 /* ============================================================
    Clinic demo — visits, prescriptions, follow-ups
@@ -4297,11 +4572,12 @@ body {
     var sel = stats(s, viewIso);
     var free = Math.max(0, sel.capacity - sel.booked);
     var meta = sel.open
-      ? (sel.booked ? sel.booked + (sel.booked === 1 ? ' appointment' : ' appointments') + ' · ' + free + ' free' : 'Nothing booked · ' + free + ' free')
-      : 'Closed';
-    html += '<div class="gl-card" style="margin-top:18px"><button class="gl-row" data-day="' + viewIso + '">' +
-      '<span class="gl-main"><span class="gl-t">' + C.esc(C.dateEn(viewIso)) + '</span>' +
-      '<span class="gl-s">' + C.esc(meta) + '</span></span><span class="gl-chev">›</span></button></div>' +
+      ? window.IC.tok('people', String(sel.booked)) + window.IC.tok('clock', String(free))
+      : window.IC.tok('alert', 'Closed');
+    html += '<button class="c-wait" data-day="' + viewIso + '" style="margin-top:16px"><span class="l">' +
+      C.esc(C.dateEn(viewIso)) + '</span>' +
+      '<span class="tok">' + meta + '</span>' +
+      '<span class="chev">' + window.IC.svg('chev', 15) + '</span></button>' +
       '</div>';
 
     pane.innerHTML = html;
@@ -4449,78 +4725,133 @@ body {
 
   /* ---------------- the band ---------------- */
 
+  function dayOf(s, iso) {
+    return s.appointments.filter(function (a) { return a.date === iso && a.status !== 'cancelled'; })
+      .sort(function (a, b) { return (a.time || '99:99') < (b.time || '99:99') ? -1 : 1; });
+  }
+
   function renderBand() {
     var box = $('todayBand');
     if (!box) return;
     var s = api().state;
-    var list = todays(s);
-    var first = firstOfDay(s);
-    var criticals = list.filter(function (a) { return a.flag === 'critical'; });
-    var followToday = list.filter(function (a) { return a.autoFollowUp; });
-    var un = unanswered(s);
-
+    var iso = api().viewDate();
+    var isToday = iso === C.todayISO();
+    var list = dayOf(s, iso);
+    var open = C.slotsForDay(s, iso).length;
+    var un = unanswered(s).length;
     var next = list.filter(function (a) { return a.status === 'booked' || a.status === 'arrived' || a.status === 'in'; })[0] || list[0] || null;
-    var cash = list.reduce(function (n, a) { return n + (a.paid || 0); }, 0);
-    var html = '';
+    var free = C.freeSlots(s, iso);
+    var lastTimed = list.filter(function (a) { return a.time; }).slice(-1)[0] || null;
+    var lastSeen = next ? (s.appointments.filter(function (a) {
+      return a.patientId === next.patientId && a.status === 'completed' && a.date < iso;
+    }).sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0] || {}).date : null;
 
-    html += '<div class="gl">';
+    var html = '<div class="c-focus"' + (next ? ' id="heroFile"' : '') + '>';
     if (next) {
-      html += '<div class="gl-lbl">Next</div>' +
-        '<div class="gl-card">' +
-        '<button class="gl-row" id="heroFile">' +
-        '<span class="gl-time">' + (next.time ? C.esc(C.time12(next.time, 'en')) : '—') + '</span>' +
-        '<span class="gl-main"><span class="gl-t">' + C.esc(next.name) + '</span>' +
-        '<span class="gl-s">' + C.esc(next.type === 'new' ? 'New visit' : 'Follow-up') +
-        (next.flag === 'critical' ? ' · Critical' : '') + '</span></span>' +
-        '<span class="gl-chev">›</span></button>' +
-        '<button class="gl-row" id="heroOpen"><span class="gl-main"><span class="gl-t gl-blue">Start the visit</span></span></button>' +
-        '</div>';
+      html += '<div class="top"><span>' + (isToday ? 'Next' : 'First') + '</span><b>' +
+        (next.time ? C.esc(C.time12(next.time, 'en')) : '—') + '</b></div>' +
+        '<div class="nm">' + C.esc(next.name) + '</div>' +
+        '<div class="meta">' +
+        window.IC.tok('person', next.type === 'new' ? 'New visit' : 'Follow-up') +
+        (next.flag === 'critical' ? window.IC.tok('alert', 'Critical') : '') +
+        (lastSeen ? window.IC.tok('doc', C.esc(C.shortEn(lastSeen))) : '') +
+        '</div>' +
+        (next.complaint ? '<div class="rule"></div><div class="why">' + C.esc(next.complaint) + '</div>' : '') +
+        '<button class="go" id="heroOpen">' + (next.status === 'in' ? 'Back in the room' : 'Start the visit') + '</button>';
+    } else {
+      html += '<div class="top"><span>' + (isToday ? 'Today' : C.esc(C.dateEn(iso))) + '</span></div>' +
+        '<div class="none">' + (open ? 'Nothing booked' : 'Closed') + '</div>';
+    }
+    html += '</div>';
+
+    /* the day as ticks */
+    if (list.length) {
+      var nextId = next ? next.id : null;
+      html += '<div class="c-ticks">' + list.slice(0, 5).map(function (a) {
+        return '<div class="c-tick' + (a.id === nextId ? ' on' : '') + '"><div class="bar"></div>' +
+          '<div class="lbl">' + (a.time ? C.esc(C.time12(a.time, 'en')) : '—') + '</div></div>';
+      }).join('') + '</div>';
     }
 
-    html += '<div class="gl-lbl">Today</div>' +
-      '<div class="gl-card"><div class="gl-row"><span class="gl-main">' +
-      '<span class="gl-t">' + list.length + (list.length === 1 ? ' patient' : ' patients') + '</span>' +
-      '<span class="gl-s">' + (first ? 'first at ' + C.esc(C.time12(first.time, 'en')) : 'no times yet') +
-      (un.length ? ' · ' + un.length + ' unanswered' : '') + '</span></span></div></div>' +
+    /* counts: icon and a number, nothing else */
+    html += '<div class="c-counts">' +
+      window.IC.tok('people', String(list.length)) +
+      (un ? '<button class="c-count" id="inboxBtn">' + window.IC.tok('chat', String(un)) + '</button>' : '') +
       '</div>';
+
+    /* the rest of the day */
+    var rest = list.filter(function (a) { return !next || a.id !== next.id; });
+    if (rest.length) {
+      html += '<div class="c-list">' +
+        rest.map(function (a) {
+          return '<button class="row" data-apt="' + a.id + '">' +
+            '<span class="t">' + (a.time ? C.esc(C.time12(a.time, 'en')) : '—') + '</span>' +
+            '<span class="n">' + C.esc(a.name) + '</span>' +
+            '<span class="tok">' + (a.flag === 'critical' ? window.IC.svg('alert', 15) : '') + '</span>' +
+            '<span class="chev">' + window.IC.svg('chev', 14) + '</span>' +
+            '</button>';
+        }).join('') + '</div>';
+    }
+
+    /* one row that holds the decisions */
+    var dcount = (s.decisions || []).filter(function (d) { return !d.answeredAt; }).length;
+    if (dcount) {
+      html += '<button class="c-wait" id="waitOpen"><span class="l">' +
+        window.IC.svg('alert', 17) + 'Waiting on you <b>' + dcount + '</b></span>' +
+        '<span class="chev">' + window.IC.svg('chev', 15) + '</span></button>';
+    }
 
     box.innerHTML = html;
 
-    if ($('inboxBtn')) $('inboxBtn').addEventListener('click', openInbox);
     var hf = $('heroFile');
     if (hf) hf.addEventListener('click', function () {
       if (next && window.__clinic.selectApt) window.__clinic.selectApt(next.id);
     });
-    $('heroOpen').addEventListener('click', function () {
+    var ho = $('heroOpen');
+    if (ho) ho.addEventListener('click', function (ev) {
+      ev.stopPropagation();
       if (next && window.ClinicVisitUI) { window.ClinicVisitUI.openSheet(next.id); return; }
-      if (window.__clinic.openFileSheet && window.__clinic.isPhone && window.__clinic.isPhone()) { window.__clinic.openFileSheet(); return; }
+      if (next && window.__clinic.selectApt) window.__clinic.selectApt(next.id);
+    });
+    var ib = $('inboxBtn');
+    if (ib) ib.addEventListener('click', openInbox);
+    var wo = $('waitOpen');
+    if (wo) wo.addEventListener('click', openWaiting);
+    box.querySelectorAll('[data-apt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-apt');
+        if (window.__clinic.selectApt) window.__clinic.selectApt(id);
+      });
     });
   }
 
-  /* ---------------- decisions ---------------- */
+  /* ---------------- the decisions, behind one row ---------------- */
 
-  function renderDecisions() {
-    var box = $('decisions');
-    if (!box) return;
+  function openWaiting() {
     var s = api().state;
     var open = (s.decisions || []).filter(function (d) { return !d.answeredAt; });
-    if (!open.length) { box.innerHTML = ''; return; }
+    if (!open.length) return;
 
-    var html = '<div class="gl"><div class="gl-lbl">Waiting on you</div>';
-    open.forEach(function (d) {
-      html += '<div class="gl-card">' +
-        '<div class="gl-row"><span class="gl-main">' +
-        '<span class="gl-t">' + C.esc(d.text) + '</span>' +
-        (d.sub ? '<span class="gl-s">' + C.esc(d.sub) + '</span>' : '') + '</span></div>' +
-        '<div class="gl-act">' + d.options.map(function (o, i) {
-          return '<button data-dec="' + d.id + '" data-opt="' + i + '">' + C.esc(o.label) + '</button>';
-        }).join('') + '</div>' +
-        '</div>';
-    });
-    html += '</div>';
-    box.innerHTML = html;
+    var head = '<div class="modal-head"><div><h2>Waiting on you</h2></div>' +
+      '<button class="btn-quiet" data-close>✕</button></div>';
+    var body = '<div class="modal-body gl" style="padding:8px 0 18px">' +
+      open.map(function (d) {
+        return '<div class="gl-card" style="margin:0 16px 10px"><div class="c-sheet-row">' +
+          '<div class="q">' + C.esc(d.text) + '</div>' +
+          (d.sub ? '<div class="gl-s" style="margin-top:6px">' + C.esc(d.sub) + '</div>' : '') +
+          '<div class="a">' + d.options.map(function (o, i) {
+            return '<button data-dec="' + d.id + '" data-opt="' + i + '">' + C.esc(o.label) + '</button>';
+          }).join('') + '</div></div></div>';
+      }).join('') + '</div>';
 
-    box.querySelectorAll('[data-dec]').forEach(function (b) {
+    window.ClinicVisitUI.closeModal();
+    var back = $('modalBack'), m = $('modal');
+    m.className = 'modal';
+    m.innerHTML = head + body;
+    back.hidden = false;
+    document.body.style.overflow = 'hidden';
+    m.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', window.ClinicVisitUI.closeModal); });
+    m.querySelectorAll('[data-dec]').forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-dec');
         var i = Number(b.getAttribute('data-opt'));
@@ -4529,10 +4860,16 @@ body {
           var d = s2.decisions.filter(function (x) { return x.id === id; })[0];
           if (d && !d.answeredAt) { d.answeredAt = Date.now(); d.answer = d.options[i].label; label = d.options[i].label; }
         });
+        window.ClinicVisitUI.closeModal();
         api().renderAll();
         if (label) api().notify('Answered · ' + label);
       });
     });
+  }
+
+  function renderDecisions() {
+    var box = $('decisions');
+    if (box) box.innerHTML = '';
   }
 
   /* ---------------- running late ---------------- */
@@ -4722,12 +5059,12 @@ body {
       '<div class="gl-lbl">New post</div><div class="gl-card"><div class="pst-composer">' +
       '<textarea id="postText" placeholder="Write one post"></textarea>' +
       '<div class="pst-foot">' +
-      '<label class="pst-plat"><input type="checkbox" id="pFb" checked /><span>Facebook</span></label>' +
-      '<label class="pst-plat"><input type="checkbox" id="pIg" checked /><span>Instagram</span></label>' +
+      '<label class="pst-plat"><input type="checkbox" id="pFb" checked /><span>FB</span></label>' +
+      '<label class="pst-plat"><input type="checkbox" id="pIg" checked /><span>IG</span></label>' +
       '<button class="pst-img" id="postImageBtn" type="button">Photo</button>' +
       '<button class="pst-add" id="postAdd" disabled>Add</button>' +
       '</div>' +
-      '<div class="pst-when" id="nextAt">One post a day · 7:00 PM</div>' +
+      '<div class="pst-when" id="nextAt">' + window.IC.tok('clock', '7:00 PM') + '</div>' +
       '<input type="file" id="postFile" accept="image/*" hidden />' +
       '<div id="postPreview"></div>' +
       '</div></div>';
@@ -4743,11 +5080,11 @@ body {
   }
 
   function postRow(p, published) {
-    var plats = (p.platforms || ['fb', 'ig']).map(function (k) { return PLATFORM[k]; }).join(' + ');
-    var when = published ? 'Posted ' + atLabel(C.isoOf(new Date(p.publishedAt || p.at))) : atLabel(p.at);
+    var marks = (p.platforms || ['fb', 'ig']).map(function (k) { return '<i class="pm">' + (k === 'fb' ? 'FB' : 'IG') + '</i>'; }).join('');
+    var when = published ? C.shortEn(C.isoOf(new Date(p.publishedAt || p.at))) : atLabel(p.at);
     return '<div class="gl-row">' +
       '<span class="gl-main"><span class="gl-t" style="white-space:normal">' + C.esc(p.text) + '</span>' +
-      '<span class="gl-s">' + C.esc(when) + ' · ' + C.esc(plats) + '</span></span>' +
+      '<span class="gl-s">' + window.IC.tok('clock', C.esc(when)) + marks + '</span></span>' +
       (published ? '' : '<button class="pst-now" data-now="' + p.id + '" type="button">Publish</button>') +
       '</div>';
   }
@@ -5047,55 +5384,42 @@ body {
     return state.patients.filter(function (p) { return p.id === apt.patientId; })[0] || null;
   }
 
-  function renderBareHead() {
+  var BELL = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.2 5.4 1.8 6H4.2C4.8 14.4 6 13 6 9Z"/><path d="M9.8 19a2.4 2.4 0 0 0 4.4 0"/></svg>';
+
+  function headTop() {
     var unread = 0;
     try { unread = window.ClinicReferrals.inbox().filter(function (x) { return !x.read; }).length; } catch (e) { unread = 0; }
-    $('clinicHead').innerHTML = '<div class="ios-top">' +
-      '<div class="ios-av"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></div>' +
-      '<button class="ios-bell" id="bellBtn" aria-label="Notifications">' +
-      '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.2 5.4 1.8 6H4.2C4.8 14.4 6 13 6 9Z"/><path d="M9.8 19a2.4 2.4 0 0 0 4.4 0"/></svg>' +
-      (unread ? '<i class="dot"></i>' : '') + '</button>' +
+    return '<div class="c-top">' +
+      '<span class="c-who">' + C.esc(state.clinic.nameEn) + '</span>' +
+      '<button class="c-bell" id="bellBtn" aria-label="Notifications">' + BELL + (unread ? '<i class="dot"></i>' : '') + '</button>' +
       '</div>';
+  }
+
+  function wireBell() {
     var bell = $('bellBtn');
     if (bell) bell.addEventListener('click', function () { setTab('network'); });
+  }
+
+  function renderBareHead() {
+    $('clinicHead').innerHTML = headTop();
+    wireBell();
   }
 
   function renderHead() {
     var iso = viewDate;
     var isToday = iso === C.todayISO();
-    var list = dayList(iso);
-    var open = C.slotsForDay(state, iso);
-    var free = C.freeSlots(state, iso);
-    var live = list.filter(function (a) { return a.status !== 'cancelled'; }).length;
-    var flagged = list.filter(function (a) { return a.flag && a.status !== 'cancelled'; }).length;
-
-    var unread = 0;
-    try { unread = window.ClinicReferrals.inbox().filter(function (x) { return !x.read; }).length; } catch (e) { unread = 0; }
-    var html = '' +
-      '<div class="ios-top">' +
-      '<div class="ios-av"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></div>' +
-      '<button class="ios-bell" id="bellBtn" aria-label="Notifications">' +
-      '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.2 5.4 1.8 6H4.2C4.8 14.4 6 13 6 9Z"/><path d="M9.8 19a2.4 2.4 0 0 0 4.4 0"/></svg>' +
-      (unread ? '<i class="dot"></i>' : '') + '</button>' +
-      '</div>' +
-      '<h1>' + (isToday ? 'Today' : 'Schedule') + '</h1>' +
-      '<div class="ios-datebar">' +
-      '<button class="ios-chev" id="dayPrev" aria-label="Previous day">‹</button>' +
-      '<button class="ios-date" id="dayToday">' + C.esc(C.dateEn(iso)) + '</button>' +
-      '<button class="ios-chev" id="dayNext" aria-label="Next day">›</button>' +
+    $('clinicHead').innerHTML = headTop() +
+      '<div class="c-daterow">' +
+      '<button id="dayPrev" aria-label="Previous day">‹</button>' +
+      '<button class="d" id="dayToday">' + C.esc(C.dateEn(iso)) + '</button>' +
+      '<button id="dayNext" aria-label="Next day">›</button>' +
       '</div>';
-    $('clinicHead').innerHTML = html;
-
+    wireBell();
     $('dayPrev').addEventListener('click', function () { setViewDate(C.addDays(viewDate, -1)); });
     $('dayNext').addEventListener('click', function () { setViewDate(C.addDays(viewDate, 1)); });
     $('dayToday').addEventListener('click', function () { setViewDate(C.todayISO()); });
-    var bell = $('bellBtn');
-    if (bell) bell.addEventListener('click', function () { setTab('network'); });
-
-    var hint;
-    if (!open.length) hint = 'Closed';
-    else hint = live + (live === 1 ? ' appointment' : ' appointments');
-    $('scheduleHint').textContent = hint;
+    var hint = $('scheduleHint');
+    if (hint) hint.textContent = '';
   }
 
   function netCount(phone) {
@@ -5179,7 +5503,8 @@ body {
     html += '<div class="gl">' +
       '<div class="gl-card" style="position:relative">' +
       '<div class="gl-row"><span class="gl-main"><span class="gl-t">' + C.esc(p.name) + '</span>' +
-      '<span class="gl-s">' + C.esc(C.phonePretty(p.phone)) + ' · ' + C.esc(window.ClinicToday.STATE_LABEL[stt]) + '</span></span>' +
+      '<span class="gl-s">' + window.IC.tok('phone', C.esc(C.phonePretty(p.phone))) +
+      window.IC.tok('person', C.esc(window.ClinicToday.STATE_LABEL[stt])) + '</span></span>' +
       '<button class="sheet-x" id="sheetClose" aria-label="Close" style="position:static">✕</button></div>' +
       '</div>';
 
@@ -5199,8 +5524,9 @@ body {
     html += '<div class="gl-lbl">Today</div>' +
       '<div class="gl-card">' +
       '<div class="gl-row"><span class="gl-main">' +
-      '<span class="gl-t">' + C.esc(C.time12(apt.time, 'en')) + ' · ' + (apt.type === 'new' ? 'New visit' : 'Follow-up') + '</span>' +
-      '<span class="gl-s">' + (apt.complaint ? C.esc(apt.complaint) : C.esc(window.ClinicToday.STATE_LABEL[stt])) + '</span></span></div>' +
+      '<span class="gl-t">' + C.esc(C.time12(apt.time, 'en')) + '</span>' +
+      '<span class="gl-s">' + window.IC.tok('person', apt.type === 'new' ? 'New visit' : 'Follow-up') +
+      window.IC.tok('doc', C.esc(window.ClinicToday.STATE_LABEL[stt])) + '</span></span></div>' +
       '<div class="gl-act">' + actions.replace(/class="btn-line[^"]*"/g, '') + '</div></div>';
 
     html += '<div class="gl-lbl">Last visit</div>' +
@@ -5208,9 +5534,9 @@ body {
       (lastDone
         ? '<button class="gl-row" id="lastVisitRow"><span class="gl-main">' +
           '<span class="gl-t">' + C.esc(C.shortEn(lastDone.date)) + '</span>' +
-          '<span class="gl-s">' + C.esc(lastDone.diagnosis || lastDone.complaint || 'No diagnosis written') +
-          (lastRx && lastRx.items.length ? ' · ' + C.esc(lastRx.items[0].name) + (lastRx.items.length > 1 ? ' +' + (lastRx.items.length - 1) : '') : '') +
-          '</span></span><span class="gl-chev">›</span></button>'
+          '<span class="gl-s">' + C.esc(lastDone.diagnosis || lastDone.complaint || '—') + '</span></span>' +
+          '<span class="tok">' + (lastRx ? window.IC.tok('pill', String(lastRx.items.length)) : '') + '</span>' +
+          '<span class="gl-chev">›</span></button>'
         : '<div class="gl-row"><span class="gl-main"><span class="gl-s">First visit to the clinic.</span></span></div>') +
       '</div>';
 
@@ -5435,7 +5761,7 @@ body {
     if (openPatientId) {
       var apt = latestAptFor(openPatientId);
       if (apt) {
-        box.innerHTML = '<button class="back-link" id="ptBack">‹ All patients</button><div id="patientCard"></div>';
+        box.innerHTML = '<button class="back-link" id="ptBack">‹ Patients</button><div id="patientCard"></div>';
         $('ptBack').addEventListener('click', function () { openPatientId = null; renderPatients(); });
         selAptId = apt.id;
         renderFileInto($('patientCard'));
@@ -5451,27 +5777,21 @@ body {
     }).sort(function (a, b) { return (b.last || '') < (a.last || '') ? -1 : 1; });
 
     var html = '<div class="ptx">' +
-      '<div class="ptx-head"><h2>Patients</h2><span class="ptx-cnt">' + state.patients.length + '</span></div>' +
-      '<input class="ptx-q" id="ptFilter" type="search" placeholder="Search by name or phone" />' +
-      '<div class="gl-lbl">All patients</div><div class="gl-card">';
+      '<div class="ptx-head"><h2>Patients</h2></div>' +
+      '<input class="ptx-q" id="ptFilter" type="search" placeholder="Search" />' +
+      '<div class="c-counts">' + window.IC.tok('people', String(state.patients.length)) + '</div>' +
+      '<div class="c-list">';
     rows.forEach(function (r) {
-      var meta;
-      if (r.count) {
-        var lastApt = state.appointments.filter(function (a) { return a.patientId === r.p.id && a.status === 'completed'; })
-          .sort(function (a, b) { return (a.date + a.time) > (b.date + b.time) ? -1 : 1; })[0];
-        meta = C.shortEn(r.last) + ' · ' + ((lastApt && lastApt.diagnosis) || 'No diagnosis written');
-      } else {
-        meta = 'First visit';
-      }
-      html += '<button class="gl-row" data-patient="' + r.p.id + '" data-name="' + C.esc(r.p.name) + '" data-phone="' + C.esc(String(r.p.phone).replace(/\D/g, '')) + '">' +
-        '<span class="gl-main"><span class="gl-t">' + C.esc(r.p.name) + '</span>' +
-        '<span class="gl-s">' + C.esc(meta) + '</span></span>' +
-        '<span class="gl-chev">›</span>' +
+      html += '<button class="row" data-patient="' + r.p.id + '" data-name="' + C.esc(r.p.name) + '" data-phone="' + C.esc(String(r.p.phone).replace(/\D/g, '')) + '">' +
+        '<span class="n">' + C.esc(r.p.name) + '</span>' +
+        '<span class="tok">' +
+        (r.last ? window.IC.tok('clock', C.esc(C.shortEn(r.last))) : '') +
+        '</span>' +
+        '<span class="chev">' + window.IC.svg('chev', 14) + '</span>' +
         '</button>';
     });
     html += '</div>' +
-      '</div><div class="ptx-none" id="ptNone" style="display:none">No patient with that name or number.</div>' +
-      '</div>';
+      '</div><div class="ptx-none" id="ptNone" style="display:none">No patient with that name or number.</div>';
     box.innerHTML = html;
     box.querySelectorAll('[data-patient]').forEach(function (b) {
       b.addEventListener('click', function () { openPatientId = b.getAttribute('data-patient'); renderPatients(); });
@@ -5482,7 +5802,7 @@ body {
         var q = fl.value.trim().toLowerCase();
         var digits = q.replace(/\D/g, '');
         var shown = 0;
-        box.querySelectorAll('.gl-row[data-patient]').forEach(function (row) {
+        box.querySelectorAll('.row[data-patient]').forEach(function (row) {
           var nm = (row.getAttribute('data-name') || '').toLowerCase();
           var ph = row.getAttribute('data-phone') || '';
           var hit = !q || nm.indexOf(q) > -1 || (digits.length >= 3 && ph.indexOf(digits) > -1);
@@ -5499,34 +5819,38 @@ body {
     var box = $('moneyPane');
     if (!box) return;
     var m = window.ClinicVisit.money(state);
-    var today = state.appointments.filter(function (a) {
-      return a.paid && a.paidAt && C.isoOf(new Date(a.paidAt)) === C.todayISO();
-    }).sort(function (a, b) { return b.paidAt - a.paidAt; });
+    var list = dayList(C.todayISO()).filter(function (a) { return a.status !== 'cancelled'; });
+    var expected = list.reduce(function (n, a) { return n + window.ClinicVisit.feeFor(state, a); }, 0);
+    var paid = list.filter(function (a) { return a.paid; });
+
     var html = '<div class="csh">' +
       '<div class="csh-head"><h2>Cash</h2></div>' +
-      '<div class="gl-lbl">Collected</div>' +
-      '<div class="gl-card">' +
-      '<div class="gl-row"><span class="gl-main"><span class="gl-s">Today</span><span class="gl-t">' + m.today.toLocaleString('en-US') + ' EGP</span></span></div>' +
-      '<div class="gl-row"><span class="gl-main"><span class="gl-s">This month</span><span class="gl-t">' + m.month.toLocaleString('en-US') + ' EGP</span></span></div>' +
-      '</div>';
-    html += '<div class="gl-lbl">Collected today</div><div class="gl-card">';
-    if (!today.length) {
-      var expected = dayList(C.todayISO()).filter(function (a) { return a.status !== 'cancelled' && !a.paid; })
-        .reduce(function (n, a) { return n + window.ClinicVisit.feeFor(state, a); }, 0);
-      html += '<div class="gl-row"><span class="gl-main"><span class="gl-t">Nothing collected yet</span>' +
-        '<span class="gl-s">' + expected.toLocaleString('en-US') + ' EGP expected today</span></span></div>';
-    }
-    today.forEach(function (a) {
-      html += '<div class="gl-row"><span class="gl-main"><span class="gl-t">' + C.esc(a.name) + '</span></span><span class="gl-v">' + a.paid + ' EGP</span></div>';
+      '<div class="c-card" style="padding:20px 20px 18px">' +
+      '<div class="c-money-lbl">Expected today</div>' +
+      '<div class="c-money">' + expected.toLocaleString('en-US') + ' <i>EGP</i></div>' +
+      '<div class="c-counts" style="margin:16px 0 0">' +
+      window.IC.tok('check', paid.length + '/' + list.length) +
+      window.IC.tok('cash', m.month.toLocaleString('en-US')) +
+      '</div></div>';
+
+    html += '<div class="c-list">';
+    list.forEach(function (a) {
+      var fee = window.ClinicVisit.feeFor(state, a);
+      html += '<div class="row"><span class="t">' + C.esc(C.time12(a.time, 'en')) + '</span>' +
+        '<span class="n">' + C.esc(a.name) + '</span>' +
+        '<span class="tok">' + (a.paid ? window.IC.svg('check', 15) : '') + '<b>' + fee + '</b></span></div>';
     });
-    html += (m.closed
-      ? '<div class="gl-row"><span class="gl-main"><span class="gl-t">Day closed</span><span class="gl-s">' + m.closed.total.toLocaleString('en-US') + ' EGP collected</span></span></div>'
-      : '<button class="gl-row" id="msClose"><span class="gl-main"><span class="gl-t gl-blue">Close the day</span></span></button>');
+    if (!list.length) html += '<div class="row"><span class="n" style="color:#8A8A8E">Nothing booked</span></div>';
     html += '</div>';
-    html += '</div>';
+
+    html += '<button class="c-wait" id="msClose"><span class="l">' + window.IC.svg(m.closed ? 'check' : 'cash', 17) +
+      (m.closed ? 'Day closed <b>' + m.closed.total.toLocaleString('en-US') + '</b>' : 'Close the day') +
+      '</span><span class="chev">' + window.IC.svg('chev', 15) + '</span></button>';
+
     box.innerHTML = html;
     var btn = $('msClose');
     if (btn) btn.addEventListener('click', function () {
+      if (m.closed) return;
       var total = 0;
       mutate(function (s) { total = window.ClinicVisit.closeDay(s); });
       renderClinic();
@@ -6055,16 +6379,16 @@ body {
     var head = '' +
       '<div class="modal-head">' +
       '<div><h2>' + (rx ? 'الروشتة' : 'The visit') + '</h2>' +
-      '<p><bdi>' + C.esc(C.time12(apt.time, 'en')) + '</bdi> · <bdi>' + C.esc(p.name) + '</bdi> · ' + C.esc(apt.type === 'new' ? 'New visit' : 'Follow-up') + '</p></div>' +
+      '<p class="m-sub">' + window.IC.tok('clock', C.esc(C.time12(apt.time, 'en'))) +
+      window.IC.tok('person', C.esc(apt.type === 'new' ? 'New visit' : 'Follow-up')) + '</p></div>' +
       '<button class="btn-quiet" data-close>✕</button>' +
       '</div>';
 
     var body = '<div class="modal-body gl" style="padding-top:8px">' +
       '<div class="gl-card"><button class="gl-row" id="dictAll" type="button">' +
       '<span class="gl-main"><span class="gl-t gl-blue">Dictate the visit</span></span>' +
-      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' +
       '</button></div>' +
-      '<div class="gl-lbl">Complaint and diagnosis</div>' +
       '<div class="gl-card">' +
       '<div class="gl-row gl-field"><span class="gl-f">Complaint</span>' +
       '<input id="vComplaint" value="' + C.esc(draft ? draft.complaint : '') + '" placeholder="Dizzy since morning, headache" /></div>' +
@@ -6077,9 +6401,9 @@ body {
       '</div>' +
       '<button class="gl-row" id="addMedLine" type="button"><span class="gl-main"><span class="gl-t gl-blue">Add a medicine</span></span></button>' +
       '</div>' +
-      '<div class="gl-lbl">After the visit</div>' +
+      '<div class="gl-lbl">After</div>' +
       '<div class="gl-card">' +
-      '<div class="gl-row gl-field"><span class="gl-f">Advice for the patient</span>' +
+      '<div class="gl-row gl-field"><span class="gl-f">Advice</span>' +
       '<input id="vAdvice" value="' + C.esc(draft ? draft.advice : '') + '" placeholder="Cut down on salt, come back in two weeks" /></div>' +
       '<div class="gl-row gl-field"><span class="gl-f">Follow-up</span><select id="vFollowUp">' +
       [[0, 'None'], [7, 'in 7 days'], [14, 'in 14 days'], [21, 'in 21 days'], [30, 'in 30 days'], [60, 'in 60 days']].map(function (o) {
@@ -6091,7 +6415,7 @@ body {
 
     var actions = '<div class="modal-actions">' +
       '<button class="btn-quiet" data-close>Cancel</button>' +
-      '<button class="btn-primary" id="vSave">Save and send on WhatsApp</button>' +
+      '<button class="btn-primary" id="vSave">Save and send</button>' +
       '</div>';
 
     var m = openModal(head + body + actions, true);
@@ -6141,7 +6465,7 @@ body {
       closeModal();
       if (result) {
         openPaper(result.prescription.id);
-        if (result.followUp) api().notify('Follow-up booked · ' + result.patient.name + ' · ' + C.dateAr(result.followUp.date));
+        if (result.followUp) api().notify('Follow-up booked · ' + C.dateEn(result.followUp.date));
       }
     });
   }
@@ -6949,6 +7273,8 @@ body {
   var netKind = null, netAll = false;
 
 
+  var KIND_ICON = { note: 'doc', referral: 'send', result: 'scan', visit: 'scan' };
+
   function render() {
     var box = $('networkPane');
     if (!box) return;
@@ -6966,7 +7292,7 @@ body {
     ib.forEach(function (it) {
       html += '<button class="gl-row" data-inbox="' + it.id + '">' +
         '<span class="gl-main"><span class="gl-t">' + C.esc(it.fromClinic) + '</span>' +
-        '<span class="gl-s">' + C.esc(KIND_LABEL[it.kind] || '') + ' · ' + C.esc(relTimeEn(it.at)) + '</span></span>' +
+        '<span class="gl-s">' + window.IC.tok(KIND_ICON[it.kind] || 'doc', '') + window.IC.tok('clock', C.esc(relTimeEn(it.at))) + '</span></span>' +
         '<span class="gl-chev">›</span>' +
         '</button>';
     });
@@ -7007,7 +7333,7 @@ body {
       html += '<div class="gl-lbl">On the network</div><div class="gl-card">' +
         ['clinic', 'pharm', 'lab', 'rad', 'nurse'].map(function (k) {
           return '<button class="gl-row" data-kind="' + k + '"><span class="gl-main"><span class="gl-t">' + KIND_HEAD[k] + '</span></span>' +
-            '<span class="gl-v">' + (byKind[k] || []).length + '</span><span class="gl-chev">›</span></button>';
+            '<span class="gl-v">' + (byKind[k] || []).length + '</span><span class="gl-chev">' + window.IC.svg('chev', 14) + '</span></button>';
         }).join('') + '</div>';
     }
 
