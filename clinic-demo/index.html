@@ -2907,6 +2907,21 @@ body {
 
 /* the demo switcher is part of the demo: always visible */
 .segmented { display: flex; }
+
+/* the clinic side reads left to right */
+.doctor-wrap .clinic { direction: ltr; }
+.doctor-wrap .clinic .hero-row, .doctor-wrap .clinic .hero-meta, .doctor-wrap .clinic .day-line { text-align: left; }
+.day-line { display: flex; gap: 14px; flex-wrap: wrap; padding: 14px 20px 2px; font-size: 13px; color: var(--muted); }
+.day-flag { color: #B42318; }
+
+/* the clinic side is left to right, aligned left */
+.doctor-wrap .clinic, .doctor-wrap .clinic * { text-align: left; }
+.doctor-wrap .clinic .ios-top { display: flex; justify-content: space-between; }
+.doctor-wrap .clinic .ios-datebar { justify-content: flex-start; }
+.doctor-wrap .clinic .appbar .abtn { align-items: center; }
+
+.doctor-wrap .clinic button, .doctor-wrap .clinic .abtn { text-align: center; }
+.doctor-wrap .clinic .hero-name { text-align: left; }
 </style>
 </head>
 <body>
@@ -2916,19 +2931,19 @@ body {
     <span class="mark" aria-hidden="true">
       <svg viewBox="0 0 16 16" fill="none"><path d="M8 2.2v11.6M2.2 8h11.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
     </span>
-    <span class="name">العيادة</span>
-    <span class="tag">المواعيد على واتساب</span>
+    <span class="name">Clinic</span>
+    <span class="tag">Appointments over WhatsApp</span>
   </div>
   <div class="spacer"></div>
   <div class="segmented" role="tablist" aria-label="View">
-    <button id="segPatient" role="tab" aria-selected="true">المريض</button>
-    <button id="segClinic" role="tab" aria-selected="false">العيادة</button>
-    <button id="segPharmacy" role="tab" aria-selected="false">الصيدلية</button>
-    <button id="segLab" role="tab" aria-selected="false">المعمل</button>
-    <button id="segRad" role="tab" aria-selected="false">الأشعة</button>
-    <button id="segNurse" role="tab" aria-selected="false">التمريض</button>
+    <button id="segPatient" role="tab" aria-selected="true">Patient</button>
+    <button id="segClinic" role="tab" aria-selected="false">Clinic</button>
+    <button id="segPharmacy" role="tab" aria-selected="false">Pharmacy</button>
+    <button id="segLab" role="tab" aria-selected="false">Lab</button>
+    <button id="segRad" role="tab" aria-selected="false">Radiology</button>
+    <button id="segNurse" role="tab" aria-selected="false">Nursing</button>
   </div>
-  <button class="ghost-btn" id="resetBtn" title="ابدأ من جديد">من جديد</button>
+  <button class="ghost-btn" id="resetBtn" title="Start over">Reset</button>
 </header>
 
 <main class="stage" id="stage" data-view="patient">
@@ -2986,7 +3001,7 @@ body {
             <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="19" height="10" rx="3" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="14" height="7" rx="1.6" fill="currentColor"/><path d="M21.2 4v3a2 2 0 0 0 0-3Z" fill="currentColor" opacity=".45"/></svg>
           </span>
         </div>
-  <section class="clinic" id="clinic" dir="rtl">
+  <section class="clinic" id="clinic" dir="ltr">
     <div class="clinic-head" id="clinicHead"></div>
     <div class="tabs" role="tablist" aria-label="Clinic sections">
       <button class="tab" id="tabToday" role="tab" aria-selected="true">Today</button>
@@ -3048,23 +3063,23 @@ body {
     <nav class="appbar" id="appBar" aria-label="Clinic app">
       <button class="abtn" data-tab="today" aria-selected="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10.5 12 4l8 6.5V20H4z" stroke-linejoin="round"/><path d="M9.5 20v-5.5h5V20"/></svg>
-        <span>النهاردة</span>
+        <span>Today</span>
       </button>
       <button class="abtn" data-tab="calendar" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></svg>
-        <span>التقويم</span>
+        <span>Calendar</span>
       </button>
       <button class="abtn" data-tab="patients" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 19.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke-linecap="round"/><path d="M16.5 7.5a3 3 0 0 1 0 6M18 19.5c0-2-.7-3.5-2-4.5" stroke-linecap="round"/></svg>
-        <span>المرضى</span>
+        <span>Patients</span>
       </button>
       <button class="abtn" data-tab="money" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg>
-        <span>الكاش</span>
+        <span>Cash</span>
       </button>
       <button class="abtn" data-tab="posts" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
-        <span>البوستات</span>
+        <span>Posts</span>
       </button>
     </nav>
   </section>
@@ -3193,8 +3208,8 @@ body {
         { id: 'inbox_2', name: 'نادية حسن', phone: '01112223344', text: 'ممكن أغير ميعادي لبكرة الصبح؟', replied: false, ts: Date.now() - 18 * 6e4 }
       ],
       decisions: [
-        { id: 'dec_1', text: 'منى عبد الرحمن طلبت تأجيل ميعادها لبكرة', sub: 'الخانة النهاردة 5:00 م هتفضل فاضية', options: [{ label: 'وافق', value: 'yes' }, { label: 'خليها زي ما هي', value: 'no' }] },
-        { id: 'dec_2', text: 'الخانة 6:40 م النهاردة لسه فاضية', sub: 'أحمد سمير طالب ميعاد قريب — أعرضها عليه؟', options: [{ label: 'اعرضها عليه', value: 'offer' }, { label: 'سيبها', value: 'skip' }] }
+        { id: 'dec_1', text: 'Mona asked to move to tomorrow', sub: 'Her 5:00 PM slot today would sit empty', options: [{ label: 'Agree', value: 'yes' }, { label: 'Keep it', value: 'no' }] },
+        { id: 'dec_2', text: 'The 6:40 PM slot today is still empty', sub: 'Ahmed Samir asked for a slot nearby — offer it?', options: [{ label: 'Offer it', value: 'offer' }, { label: 'Leave it', value: 'skip' }] }
       ],
       seededDays: [],
       createdAt: Date.now()
@@ -4200,8 +4215,8 @@ body {
   var $ = function (id) { return document.getElementById(id); };
 
   var STATE_LABEL = {
-    booked: 'لسه جاي', arrived: 'وصل', in: 'مع الدكتور',
-    done: 'خلص', followup: 'خلص', cancelled: 'ملغي'
+    booked: 'Waiting', arrived: 'Arrived', in: 'With the doctor',
+    done: 'Done', followup: 'Done', cancelled: 'Cancelled'
   };
   var STATE_AR = STATE_LABEL;
 
@@ -4243,22 +4258,19 @@ body {
     if (next) {
       var meta = C.typeLabelAr(next.type);
       html += '<div class="hero">' +
-        '<div class="hero-top"><span class="hero-k">اللي جاي</span>' +
-        '<span class="hero-time">' + (next.time ? C.esc(C.time12(next.time, 'ar')) : '—') + '</span></div>' +
-        '<div class="hero-row"><span class="hero-name">' + C.esc(next.name) + '</span>' +
-        (next.flag === 'critical' ? '<span class="hero-pill">حرجة</span>' : '') + '</div>' +
-        '<div class="hero-meta">' + C.esc(meta) + '</div>' +
-        '<button class="hero-btn" id="heroOpen">ابدأ الزيارة</button>' +
+        '<div class="hero-top"><span class="hero-k">Next</span>' +
+        '<span class="hero-time">' + (next.time ? C.esc(C.time12(next.time, 'en')) : '—') + '</span></div>' +
+        '<div class="hero-row"><span class="hero-name">' + C.esc(next.name) + '</span></div>' +
+        '<div class="hero-meta">' + C.esc(next.type === 'new' ? 'New visit' : 'Follow-up') +
+        (next.flag === 'critical' ? ' · Critical' : '') + '</div>' +
+        '<button class="hero-btn" id="heroOpen">Start the visit</button>' +
         '</div>';
     }
 
-    html += '<div class="stats-card">' +
-      '<div class="stat"><b>' + list.length + '</b><span>مرضى النهاردة</span></div>' +
-      '<div class="stat"><b>' + (first ? C.esc(C.time12(first.time, 'ar')) : '—') + '</b><span>أول ميعاد</span></div>' +
-      '<div class="stat"><b class="' + (criticals.length ? 'red' : '') + '">' + criticals.length + '</b><span>حالة حرجة</span></div>' +
-      '<div class="stat"><b>' + followToday.length + '</b><span>متابعات مستحقة</span></div>' +
-      '<button class="stat link" id="inboxBtn"><b class="' + (un.length ? 'red' : '') + '">' + un.length + '</b><span>رسائل من غير رد</span></button>' +
-      '<div class="stat"><b>' + cash.toLocaleString('en-US') + '</b><span>كاش النهاردة</span></div>' +
+    html += '<div class="day-line">' +
+      '<span>' + list.length + (list.length === 1 ? ' patient today' : ' patients today') + '</span>' +
+      '<span>' + (first ? 'first at ' + C.esc(C.time12(first.time, 'en')) : 'no times yet') + '</span>' +
+      (un.length ? '<span class="day-flag">' + un.length + ' unanswered</span>' : '') +
       '</div>';
 
     box.innerHTML = html;
@@ -4283,7 +4295,7 @@ body {
     var open = (s.decisions || []).filter(function (d) { return !d.answeredAt; });
     if (!open.length) { box.innerHTML = ''; return; }
 
-    var html = '<div class="dec"><div class="dec-head"><span class="lbl">مستنية ردك</span>' +
+    var html = '<div class="dec"><div class="dec-head"><span class="lbl">Waiting on you</span>' +
       '<span class="cnt">' + open.length + '</span></div>';
     open.forEach(function (d) {
       html += '<div class="dec-row">' +
@@ -4364,16 +4376,16 @@ body {
   function openInbox() {
     var s = api().state;
     var un = unanswered(s);
-    var head = '<div class="modal-head"><div><h2>رسائل من غير رد</h2>' +
-      '<p>ناس كتبوا على رقم العيادة ولسه محدش رد عليهم.</p></div>' +
+    var head = '<div class="modal-head"><div><h2>Unanswered</h2>' +
+      '<p>People who wrote to the clinic number and have not had a reply.</p></div>' +
       '<button class="btn-quiet" data-close>✕</button></div>';
     var body = '<div class="modal-body">' + (un.length ? '<div class="ibx-group">' + un.map(function (m) {
       return '<div class="inbox-row"><div class="ib-top"><b class="ar">' + C.esc(m.name) + '</b>' +
         '<span class="ib-when">' + C.esc(agoAr(m.ts)) + '</span></div>' +
         '<p class="ar">' + C.esc(m.text) + '</p>' +
         '<div class="ib-foot"><bdi class="ph ar">' + C.esc(C.phonePretty(m.phone)) + '</bdi>' +
-        '<button class="mini" data-replied="' + m.id + '">ردّيت</button></div></div>';
-    }).join('') + '</div>' : '<div class="ov-none">مفيش حاجة مستنية. كل رسالة اتجاوبت.</div>') + '</div>';
+        '<button class="mini" data-replied="' + m.id + '">Replied</button></div></div>';
+    }).join('') + '</div>' : '<div class="ov-none">Nothing waiting. Every message has a reply.</div>') + '</div>';
 
     window.ClinicVisitUI.closeModal();
     var back = $('modalBack'), m = $('modal');
@@ -4392,7 +4404,7 @@ body {
         });
         window.ClinicVisitUI.closeModal();
         api().renderAll();
-        api().notify('اتسجل إنك رديت');
+        api().notify('Marked as replied');
       });
     });
   }
@@ -4868,10 +4880,10 @@ body {
       '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.2 5.4 1.8 6H4.2C4.8 14.4 6 13 6 9Z"/><path d="M9.8 19a2.4 2.4 0 0 0 4.4 0"/></svg>' +
       (unread ? '<i class="dot"></i>' : '') + '</button>' +
       '</div>' +
-      '<h1>' + (isToday ? 'النهاردة' : 'الجدول') + '</h1>' +
+      '<h1>' + (isToday ? 'Today' : 'Schedule') + '</h1>' +
       '<div class="ios-datebar">' +
       '<button class="ios-chev" id="dayPrev" aria-label="اليوم السابق">‹</button>' +
-      '<button class="ios-date" id="dayToday">' + C.esc(C.dateAr(iso)) + '</button>' +
+      '<button class="ios-date" id="dayToday">' + C.esc(C.dateEn(iso)) + '</button>' +
       '<button class="ios-chev" id="dayNext" aria-label="اليوم التالي">›</button>' +
       '</div>';
     $('clinicHead').innerHTML = html;
