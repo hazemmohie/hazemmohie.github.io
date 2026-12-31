@@ -2945,6 +2945,103 @@ body {
 #modal .grid2 .field input { border-bottom: .5px solid var(--hair); }
 .visit-mic { display: flex; justify-content: flex-start; padding: 4px 0 14px; }
 .mic-btn { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; padding: 0; font-family: 'Inter', 'Tajawal', sans-serif; font-size: 13.5px; color: var(--ios-blue); }
+
+/* ---------------- calendar, one job: pick a day ---------------- */
+.calx { padding: 4px 20px 26px; }
+.calx-head { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 2px 14px; }
+.calx-head h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.calx-nav { display: flex; gap: 16px; }
+.calx-nav button { background: none; border: 0; padding: 0; font-size: 22px; line-height: 1; color: var(--muted); }
+.calx-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; }
+.calx-dow { text-align: center; font-size: 11px; font-weight: 500; letter-spacing: .04em; color: var(--muted-2); padding-bottom: 8px; }
+.calx-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 44px; background: none; border: 0; padding: 0; }
+.calx-cell .n { font-size: 16px; font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
+.calx-cell.today .n { color: var(--ios-blue); font-weight: 600; }
+.calx-cell.sel .n { background: var(--ios-blue); color: #fff; font-weight: 600; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 15px; }
+.calx-cell.closed .n { color: #C7C7CC; }
+.calx-cell.muted { background: none; }
+.calx-cell .dot { width: 4px; height: 4px; border-radius: 2px; background: #C7C7CC; }
+.calx-cell .dot.crit { background: #111; }
+.calx-cell.sel .dot { background: rgba(255,255,255,.9); }
+.calx-cell.muted .dot { display: none; }
+.calx-day { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; margin-top: 18px; padding: 14px 0 0; background: none; border: 0; border-top: .5px solid var(--hair); text-align: left; }
+.calx-day .d { font-size: 15px; font-weight: 500; color: var(--ink); }
+.calx-day .m { font-size: 12.5px; color: var(--muted); }
+
+/* ---------------- patients, one job: find a person ---------------- */
+.ptx { padding: 4px 20px 26px; }
+.ptx-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 2px 14px; }
+.ptx-head h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.ptx-cnt { font-size: 13px; color: var(--muted-2); }
+.ptx-q { width: 100%; border: 0; border-bottom: .5px solid var(--hair); background: none; padding: 10px 2px; font-size: 15px; font-family: inherit; color: var(--ink); outline: 0; }
+.ptx-q::placeholder { color: #B9B9BE; }
+.ptx-list { margin-top: 6px; }
+.ptx-row { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 13px 2px; background: none; border: 0; border-bottom: .5px solid var(--hair-soft, #EFEFEF); text-align: left; }
+.ptx-row:last-child { border-bottom: 0; }
+.ptx-n { font-size: 16px; font-weight: 500; color: var(--ink); }
+.ptx-m { font-size: 12.5px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptx-none { padding: 18px 2px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* ---------------- cash, one job: what came in ---------------- */
+.csh { padding: 4px 20px 26px; }
+.csh-head { padding: 14px 2px 16px; }
+.csh-head h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.csh-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 20px; border-bottom: .5px solid var(--hair); }
+.csh-num { display: flex; flex-direction: column; gap: 2px; }
+.csh-num .k { font-size: 12px; color: var(--muted-2); }
+.csh-num .v { font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.csh-num .u { font-size: 11px; color: var(--muted-2); letter-spacing: .04em; }
+.csh-list { margin-top: 18px; }
+.csh-lh { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--muted-2); padding-bottom: 8px; }
+.csh-row { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-bottom: .5px solid var(--hair-soft, #EFEFEF); }
+.csh-row .n { font-size: 15px; color: var(--ink); }
+.csh-row .a { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.csh-empty { font-size: 13px; color: var(--muted); padding: 12px 0; }
+.csh-closed { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.csh-close { margin-top: 18px; }
+
+/* ---------------- posts, one job: write one and see the queue ---------------- */
+.pst { padding: 4px 20px 26px; }
+.pst-head { padding: 14px 2px 14px; }
+.pst-head h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.pst-composer textarea { width: 100%; min-height: 74px; border: 0; border-bottom: .5px solid var(--hair); background: none; padding: 8px 2px; font-family: inherit; font-size: 15px; line-height: 1.5; color: var(--ink); resize: none; outline: 0; }
+.pst-composer textarea::placeholder { color: #B9B9BE; }
+.pst-foot { display: flex; align-items: center; gap: 18px; padding: 10px 2px 0; }
+.pst-plat { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.pst-plat input { accent-color: var(--ink); width: 13px; height: 13px; }
+.pst-img { margin-left: auto; background: none; border: 0; padding: 0; font-family: inherit; font-size: 13px; color: var(--ios-blue); }
+.pst-add { background: none; border: 0; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ios-blue); }
+.pst-add:disabled { color: #C7C7CC; }
+.pst-when { font-size: 11.5px; color: var(--muted-2); padding: 8px 2px 0; }
+.pst-list { margin-top: 20px; }
+.pst-row { position: relative; padding: 14px 0 15px; border-top: .5px solid var(--hair); }
+.pst-t { font-size: 14.5px; line-height: 1.45; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pst-row.done .pst-t { color: var(--muted); }
+.pst-m { font-size: 11.5px; color: var(--muted-2); padding-top: 5px; }
+.pst-foot2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 5px; }
+.pst-now { background: none; border: 0; padding: 0; font-family: inherit; font-size: 12px; color: var(--ios-blue); flex: none; }
+.pst-empty { font-size: 13px; color: var(--muted); padding: 14px 0; }
+
+/* ---------------- network, one job: what came in and who to answer ---------------- */
+.netx { padding: 4px 20px 26px; }
+.netx-head { padding: 14px 2px 10px; }
+.netx-head h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.netx-list { margin-top: 4px; }
+.netx-row { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 13px 2px; background: none; border: 0; border-bottom: .5px solid var(--hair-soft, #EFEFEF); text-align: left; }
+.netx-row.plain { cursor: default; }
+.netx-n { font-size: 15px; font-weight: 500; color: var(--ink); }
+.netx-row.unread .netx-n { font-weight: 600; }
+.netx-m { font-size: 12px; color: var(--muted); }
+.netx-t { font-size: 13px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.netx-row.unread .netx-t { color: var(--ink); }
+.netx-sec { display: flex; align-items: baseline; justify-content: space-between; padding: 24px 2px 6px; }
+.netx-sec .lbl { font-size: 12px; color: var(--muted-2); }
+.netx-sec .cnt { font-size: 12px; color: var(--muted-2); }
+.netx-back, .netx-more { background: none; border: 0; padding: 0; font-family: inherit; font-size: 12.5px; color: var(--ios-blue); }
+.netx-kinds { display: flex; flex-direction: column; }
+.netx-kind { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 2px; background: none; border: 0; border-bottom: .5px solid var(--hair-soft, #EFEFEF); font-family: inherit; font-size: 14px; color: var(--ink); }
+.netx-kind b { font-weight: 400; color: var(--muted-2); font-size: 13px; }
+.netx-empty { font-size: 13px; color: var(--muted); padding: 12px 2px; }
 </style>
 </head>
 <body>
@@ -3353,11 +3450,11 @@ body {
     }
     var first = evening(0).getTime() > Date.now() + 36e5 ? 0 : 1;
     var texts = [
-      'الشتا بيزود حساسية الصدر عند الأطفال. لو طفلك بيكح بالليل، الكشف عندنا كل يوم من 5 ل 10.',
-      'سكر الدم مش لازم يبقى رقم مخيف. تحليل بسيط كل 3 شهور بيحميك من مضاعفات كتير.',
-      'الضغط العالي بيجي من غير أعراض. قيسه مرة كل شهر، وخلي المتابعة عادة.',
-      'نصيحة الشهر: قلل الملح تدريجياً، ومش هتحس بالفرق في الطعم.',
-      'العيادة أجازة يوم الجمعة. أي حجز يوم الجمعة بيتأجل لأقرب يوم متاح.'
+      'Winter makes asthma worse in children. If your child coughs at night, we are open every day from 5 to 10.',
+      'A blood sugar reading is not a scary number. One simple test every 3 months protects you from a lot of complications.',
+      'High blood pressure comes with no symptoms. Measure it once a month, and make follow-up a habit.',
+      'This month: cut down on salt slowly. You will not taste the difference.',
+      'The clinic is closed on Fridays. Any Friday booking moves to the next open day.'
     ];
     s.posts = [
       { id: uid('post'), text: texts[3], image: null, platforms: ['fb', 'ig'], at: liso(evening(-2)), status: 'published', publishedAt: evening(-2).getTime(), createdAt: evening(-4).getTime() },
@@ -3456,6 +3553,31 @@ body {
     ahmed.notes = [{ id: uid('n'), text: 'التهاب في المعدة، ممنوع القهوة أسبوعين.', date: back3 }];
     ahmed.meds = [{ id: uid('m'), name: 'Omeprazole 20 mg', dose: '1 capsule before breakfast' }];
     khaled.notes = [{ id: uid('n'), text: 'Monthly blood pressure check, readings are stable.', date: back2 }];
+
+    /* every patient in the demo has one real past visit, so no screen shows an empty history */
+    var PAST = {
+      '01234567890': ['Irregular heartbeat, ECG normal', -18, 'new'],
+      '01112223344': ['Migraine, no aura', -9, 'new'],
+      '01099887766': ['Type 2 diabetes, HbA1c 7.1', -33, 'new'],
+      '01011112222': ['Sore throat, viral', -5, 'new'],
+      '01022223333': ['High cholesterol, started a statin', -22, 'follow'],
+      '01033334444': ['Anemia, iron started', -15, 'new'],
+      '01044445555': ['Acid reflux, cut coffee', -27, 'follow'],
+      '01066667777': ['Thyroid check, TSH normal', -11, 'new'],
+      '01077778888': ['Low back pain, physiotherapy', -19, 'follow']
+    };
+    s.patients.forEach(function (p) {
+      var row = PAST[p.phone];
+      if (!row) return;
+      var has = s.appointments.some(function (a) { return a.patientId === p.id && a.status === 'completed'; });
+      if (has) return;
+      var when = addDays(t, row[1]);
+      s.appointments.push({
+        id: uid('apt'), patientId: p.id, name: p.name, phone: p.phone, date: when, time: '18:20',
+        type: row[2], status: 'completed', state: 'done', paid: row[2] === 'follow' ? 150 : 300,
+        diagnosis: row[0], paidAt: Date.now() + row[1] * 864e5, source: 'clinic', createdAt: Date.now() + row[1] * 864e5
+      });
+    });
   }
 
   /* ---------------- slots ---------------- */
@@ -4103,51 +4225,49 @@ body {
     ensureMonth();
     var s = api().state;
     var first = new Date(calY, calM, 1);
-    var startDow = first.getDay();            /* 0 = Sunday */
-    var offset = (startDow + 1) % 7;           /* week starts Saturday */
+    var offset = (first.getDay() + 1) % 7;            /* week starts Saturday */
     var daysInMonth = new Date(calY, calM + 1, 0).getDate();
     var prevMonthDays = new Date(calY, calM, 0).getDate();
     var todayIso = C.todayISO();
     var viewIso = api().viewDate();
 
     var cells = [];
-    for (var i = 0; i < offset; i++) {
-      cells.push({ day: prevMonthDays - offset + i + 1, muted: true });
-    }
-    for (var d = 1; d <= daysInMonth; d++) {
-      var iso = calY + '-' + C.pad(calM + 1) + '-' + C.pad(d);
-      cells.push({ day: d, iso: iso, muted: false });
-    }
-    while (cells.length % 7 !== 0) cells.push({ day: cells.length - offset - daysInMonth + 1, muted: true });
+    for (var i = 0; i < offset; i++) cells.push({ muted: true });
+    for (var d = 1; d <= daysInMonth; d++) cells.push({ day: d, iso: calY + '-' + C.pad(calM + 1) + '-' + C.pad(d) });
+    while (cells.length % 7 !== 0) cells.push({ muted: true });
 
-    var head = '<div class="cal-head">' +
-      '<h2>' + C.MONTHS_AR[calM] + ' ' + calY + '</h2>' +
-      '<div class="cal-nav">' +
-      '<button class="cal-arrow" id="calPrev" aria-label="السابق">‹</button>' +
-      '<button class="cal-arrow" id="calNext" aria-label="التالي">›</button>' +
-      '</div></div>';
-
-    var grid = '<div class="cal-grid">' +
-      ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'].map(function (n) { return '<div class="cal-dow">' + n + '</div>'; }).join('');
+    var html = '<div class="calx">' +
+      '<div class="calx-head">' +
+      '<h2>' + C.MONTHS_EN[calM] + ' ' + calY + '</h2>' +
+      '<div class="calx-nav"><button id="calPrev" aria-label="Previous month">‹</button>' +
+      '<button id="calNext" aria-label="Next month">›</button></div>' +
+      '</div>' +
+      '<div class="calx-grid">' +
+      ['S', 'S', 'M', 'T', 'W', 'T', 'F'].map(function (n) { return '<div class="calx-dow">' + n + '</div>'; }).join('');
 
     cells.forEach(function (c) {
-      if (c.muted) { grid += '<div class="cal-cell muted"></div>'; return; }
+      if (c.muted) { html += '<div class="calx-cell muted"></div>'; return; }
       var st = stats(s, c.iso);
-      var cls = 'cal-cell' + (st.open ? '' : ' closed') + (c.iso === todayIso ? ' today' : '') + (c.iso === viewIso ? ' sel' : '');
-      grid += '<button class="' + cls + '" data-day="' + c.iso + '">' +
-        '<span class="d">' + c.day + '</span>' +
-        (st.critical ? '<i class="mk crit"></i>' : (st.booked ? '<i class="mk"></i>' : (st.open ? '<i class="mk none"></i>' : '<i class="mk off"></i>'))) +
+      var cls = 'calx-cell' + (c.iso === viewIso ? ' sel' : '') + (c.iso === todayIso ? ' today' : '') + (st.open ? '' : ' closed');
+      html += '<button class="' + cls + '" data-day="' + c.iso + '">' +
+        '<span class="n">' + c.day + '</span>' +
+        (st.booked ? '<i class="dot' + (st.critical ? ' crit' : '') + '"></i>' : '') +
         '</button>';
     });
-    grid += '</div>';
+    html += '</div>';
 
-    var legend = '<div class="cal-legend">' +
-      '<span><i class="sw"></i>فيه مواعيد</span>' +
-      '<span><i class="sw crit"></i>حالة حرجة</span>' +
-      '<span><i class="sw off"></i>مقفول</span>' +
+    var sel = stats(s, viewIso);
+    var free = Math.max(0, sel.capacity - sel.booked);
+    var meta = sel.open
+      ? (sel.booked ? sel.booked + (sel.booked === 1 ? ' appointment' : ' appointments') + ' · ' + free + ' free' : 'Nothing booked · ' + free + ' free')
+      : 'Closed';
+    html += '<button class="calx-day" data-day="' + viewIso + '">' +
+      '<span class="d">' + C.esc(C.dateEn(viewIso)) + '</span>' +
+      '<span class="m">' + C.esc(meta) + '</span>' +
+      '</button>' +
       '</div>';
 
-    pane.innerHTML = head + grid + legend;
+    pane.innerHTML = html;
 
     $('calPrev').addEventListener('click', function () { calM--; if (calM < 0) { calM = 11; calY--; } renderCalendar(); });
     $('calNext').addEventListener('click', function () { calM++; if (calM > 11) { calM = 0; calY++; } renderCalendar(); });
@@ -4501,7 +4621,7 @@ body {
   var $ = function (id) { return document.getElementById(id); };
 
   var HOUR = 19;
-  var PLATFORM = { fb: 'فيسبوك', ig: 'إنستجرام' };
+  var PLATFORM = { fb: 'Facebook', ig: 'Instagram' };
 
   function pad(n) { return String(n).padStart(2, '0'); }
   function localISO(d) {
@@ -4522,8 +4642,8 @@ body {
     var d = new Date(iso);
     var t = C.todayISO();
     var day = C.isoOf(d);
-    var head = day === t ? 'النهاردة' : day === C.addDays(t, 1) ? 'بكرة' : C.shortAr(day);
-    return head + ' · ' + C.time12(pad(d.getHours()) + ':' + pad(d.getMinutes()), 'ar');
+    var head = day === t ? 'Today' : day === C.addDays(t, 1) ? 'Tomorrow' : C.shortEn(day);
+    return head + ' · ' + C.time12(pad(d.getHours()) + ':' + pad(d.getMinutes()), 'en');
   }
   function hasDue(s) {
     var now = Date.now();
@@ -4552,43 +4672,25 @@ body {
     var done = posts.filter(function (p) { return p.status === 'published'; }).sort(function (a, b) { return (b.publishedAt || 0) - (a.publishedAt || 0); });
     var next = queued[0];
 
-    var html = '<div class="posts-head">' +
-      '<div><h2>البوستات</h2>' +
-      '<p>اكتب مرة واحدة، فيسبوك وإنستجرام ينزلوا بوست كل يوم لوحدهم.</p></div>' +
-      '</div>';
-
-    /* composer */
-    html += '<div class="composer">' +
-      '<textarea id="postText" placeholder="اكتب البوست هنا — نصيحة طبية، عرض، أو مواعيد العيادة"></textarea>' +
-      '<div class="composer-foot">' +
-      '<div class="platforms">' +
-      '<label class="plat"><input type="checkbox" id="pFb" checked /><span>فيسبوك</span></label>' +
-      '<label class="plat"><input type="checkbox" id="pIg" checked /><span>إنستجرام</span></label>' +
+    var html = '<div class="pst">' +
+      '<div class="pst-head"><h2>Posts</h2></div>' +
+      '<div class="pst-composer">' +
+      '<textarea id="postText" placeholder="Write one post"></textarea>' +
+      '<div class="pst-foot">' +
+      '<label class="pst-plat"><input type="checkbox" id="pFb" checked /><span>Facebook</span></label>' +
+      '<label class="pst-plat"><input type="checkbox" id="pIg" checked /><span>Instagram</span></label>' +
+      '<button class="pst-img" id="postImageBtn" type="button">Photo</button>' +
+      '<button class="pst-add" id="postAdd" disabled>Add</button>' +
       '</div>' +
-      '<button class="mini" id="postImageBtn">ضيف صورة</button>' +
-      '</div>' +
-      '<div class="composer-actions">' +
-      '<button class="btn-primary" id="postAdd" disabled>ضيف للطابور</button>' +
-      '<span class="next-at" id="nextAt">بوست واحد في اليوم · 7:00 م</span>' +
-      '</div>' +
+      '<div class="pst-when" id="nextAt">One post a day · 7:00 PM</div>' +
       '<input type="file" id="postFile" accept="image/*" hidden />' +
       '<div id="postPreview"></div>' +
       '</div>';
 
-    /* queued */
-    html += '<div class="ov-sec"><div class="sec-head"><span class="lbl">في الانتظار</span><span class="cnt">' + queued.length + ' بوست</span></div>';
-    html += '<div class="post-group">';
-    queued.forEach(function (p) {
-      html += postRow(p, false);
-    });
-    if (!queued.length) html += '<div class="post-empty">مفيش حاجة في الانتظار.</div>';
-    html += '</div></div>';
-
-    /* published */
-    html += '<div class="ov-sec"><div class="sec-head"><span class="lbl">نزل خلاص</span><span class="cnt">' + done.length + '</span></div>';
-    html += '<div class="post-group">';
-    done.slice(0, 8).forEach(function (p) { html += postRow(p, true); });
-    if (!done.length) html += '<div class="post-empty">لسه مفيش بوست نزل.</div>';
+    html += '<div class="pst-list">';
+    queued.forEach(function (p) { html += postRow(p, false); });
+    done.slice(0, 6).forEach(function (p) { html += postRow(p, true); });
+    if (!queued.length && !done.length) html += '<div class="pst-empty">Nothing queued yet.</div>';
     html += '</div></div>';
 
     box.innerHTML = html;
@@ -4597,20 +4699,11 @@ body {
 
   function postRow(p, published) {
     var plats = (p.platforms || ['fb', 'ig']).map(function (k) { return PLATFORM[k]; }).join(' + ');
-    var when = published
-      ? 'نزل ' + atLabel(C.isoOf(new Date(p.publishedAt || p.at))) + (p.autoPublished ? '' : '')
-      : atLabel(p.at);
-    return '<div class="post-row' + (published ? ' done' : '') + '">' +
-      (p.image ? '<div class="thumb"><img src="' + p.image + '" alt="" /></div>' : '<div class="thumb empty"></div>') +
-      '<div class="post-body">' +
-      '<div class="pt">' + C.esc(p.text) + '</div>' +
-      '<div class="pm">' + C.esc(when) + ' · ' + C.esc(plats) + '</div>' +
-      '</div>' +
-      '<div class="post-act">' +
-      (published
-        ? '<span class="sent">نزل</span>'
-        : '<button class="mini" data-now="' + p.id + '">نزّله دلوقتي</button><button class="mini del" data-del="' + p.id + '">شيله</button>') +
-      '</div>' +
+    var when = published ? 'Posted ' + atLabel(C.isoOf(new Date(p.publishedAt || p.at))) : atLabel(p.at);
+    return '<div class="pst-row' + (published ? ' done' : '') + '">' +
+      '<div class="pst-t">' + C.esc(p.text) + '</div>' +
+      '<div class="pst-foot2"><span class="pst-m">' + C.esc(when) + ' · ' + C.esc(plats) + '</span>' +
+      (published ? '' : '<button class="pst-now" data-now="' + p.id + '" type="button">Publish now</button>') + '</div>' +
       '</div>';
   }
 
@@ -4907,6 +5000,19 @@ body {
 
   function patientOf(apt) {
     return state.patients.filter(function (p) { return p.id === apt.patientId; })[0] || null;
+  }
+
+  function renderBareHead() {
+    var unread = 0;
+    try { unread = window.ClinicReferrals.inbox().filter(function (x) { return !x.read; }).length; } catch (e) { unread = 0; }
+    $('clinicHead').innerHTML = '<div class="ios-top">' +
+      '<div class="ios-av"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></div>' +
+      '<button class="ios-bell" id="bellBtn" aria-label="Notifications">' +
+      '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.2 5.4 1.8 6H4.2C4.8 14.4 6 13 6 9Z"/><path d="M9.8 19a2.4 2.4 0 0 0 4.4 0"/></svg>' +
+      (unread ? '<i class="dot"></i>' : '') + '</button>' +
+      '</div>';
+    var bell = $('bellBtn');
+    if (bell) bell.addEventListener('click', function () { setTab('network'); });
   }
 
   function renderHead() {
@@ -5300,22 +5406,27 @@ body {
       return { p: p, count: past.length, last: past[0] ? past[0].date : null };
     }).sort(function (a, b) { return (b.last || '') < (a.last || '') ? -1 : 1; });
 
-    var html = '<div class="pt-title"><h2>المرضى</h2><span>' + state.patients.length + '</span></div>' +
-      '<div class="pt-search"><input id="ptFilter" type="search" placeholder="دور باسم المريض أو رقمه" /></div>' +
-      '<div class="pt-list">';
+    var html = '<div class="ptx">' +
+      '<div class="ptx-head"><h2>Patients</h2><span class="ptx-cnt">' + state.patients.length + '</span></div>' +
+      '<input class="ptx-q" id="ptFilter" type="search" placeholder="Search by name or phone" />' +
+      '<div class="ptx-list">';
     rows.forEach(function (r) {
-      var meta = r.count
-        ? (r.count === 1 ? 'زيارة واحدة' : r.count + ' زيارات') + ' · آخر زيارة ' + C.shortAr(r.last)
-        : 'أول زيارة';
-      html += '<button class="pt-row" data-patient="' + r.p.id + '" data-name="' + C.esc(r.p.name) + '" data-phone="' + C.esc(String(r.p.phone).replace(/\D/g, '')) + '">' +
-        '<span class="pt-av">' + C.esc(initials(r.p.name)) + '</span>' +
-        '<span class="pt-id"><span class="pt-n">' + C.esc(r.p.name) + '</span>' +
-        '<span class="pt-m"><bdi class="ph">' + C.esc(C.phonePretty(r.p.phone)) + '</bdi><span class="sep">·</span>' + C.esc(meta) + '</span></span>' +
-        '<svg class="pt-go" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>' +
+      var meta;
+      if (r.count) {
+        var lastApt = state.appointments.filter(function (a) { return a.patientId === r.p.id && a.status === 'completed'; })
+          .sort(function (a, b) { return (a.date + a.time) > (b.date + b.time) ? -1 : 1; })[0];
+        meta = C.shortEn(r.last) + ' · ' + ((lastApt && lastApt.diagnosis) || 'No diagnosis written');
+      } else {
+        meta = 'First visit';
+      }
+      html += '<button class="ptx-row" data-patient="' + r.p.id + '" data-name="' + C.esc(r.p.name) + '" data-phone="' + C.esc(String(r.p.phone).replace(/\D/g, '')) + '">' +
+        '<span class="ptx-n">' + C.esc(r.p.name) + '</span>' +
+        '<span class="ptx-m">' + C.esc(meta) + '</span>' +
         '</button>';
     });
     html += '</div>' +
-      '<div class="pt-none" id="ptNone" style="display:none">مفيش مريض بالاسم أو الرقم ده عندك. ملف مريض جديد بيفتح من الميعاد أو من تحويل دكتور، مش من البحث بالرقم.</div>';
+      '<div class="ptx-none" id="ptNone" style="display:none">No patient with that name or number. A new file opens from an appointment or a referral, not from a phone search.</div>' +
+      '</div>';
     box.innerHTML = html;
     box.querySelectorAll('[data-patient]').forEach(function (b) {
       b.addEventListener('click', function () { openPatientId = b.getAttribute('data-patient'); renderPatients(); });
@@ -5326,7 +5437,7 @@ body {
         var q = fl.value.trim().toLowerCase();
         var digits = q.replace(/\D/g, '');
         var shown = 0;
-        box.querySelectorAll('.pt-row').forEach(function (row) {
+        box.querySelectorAll('.ptx-row').forEach(function (row) {
           var nm = (row.getAttribute('data-name') || '').toLowerCase();
           var ph = row.getAttribute('data-phone') || '';
           var hit = !q || nm.indexOf(q) > -1 || (digits.length >= 3 && ph.indexOf(digits) > -1);
@@ -5346,27 +5457,33 @@ body {
     var today = state.appointments.filter(function (a) {
       return a.paid && a.paidAt && C.isoOf(new Date(a.paidAt)) === C.todayISO();
     }).sort(function (a, b) { return b.paidAt - a.paidAt; });
-    var html = '<div class="money-head"><h2>الكاش</h2><p>اللي العيادة حصّلته من المواعيد بس.</p></div>' +
-      '<div class="money-card">' +
-      '<div class="mc-row"><span class="k">النهاردة</span><b class="v">' + m.today.toLocaleString('en-US') + ' <i>ج.م</i></b></div>' +
-      '<div class="mc-row"><span class="k">الشهر ده</span><b class="v">' + m.month.toLocaleString('en-US') + ' <i>ج.م</i></b></div>' +
+    var html = '<div class="csh">' +
+      '<div class="csh-head"><h2>Cash</h2></div>' +
+      '<div class="csh-nums">' +
+      '<div class="csh-num"><span class="k">Today</span><b class="v">' + m.today.toLocaleString('en-US') + '</b><span class="u">EGP</span></div>' +
+      '<div class="csh-num"><span class="k">This month</span><b class="v">' + m.month.toLocaleString('en-US') + '</b><span class="u">EGP</span></div>' +
       '</div>';
-    html += '<div class="money-sec"><div class="ms-head"><span>المحصّل النهاردة</span><span class="cnt">' + today.length + '</span></div>';
-    if (!today.length) html += '<div class="ms-empty">لسه مفيش تحصيل النهاردة.</div>';
+    html += '<div class="csh-list"><div class="csh-lh"><span>Collected today</span><span class="cnt">' + today.length + '</span></div>';
+    if (!today.length) {
+      var expected = dayList(C.todayISO()).filter(function (a) { return a.status !== 'cancelled' && !a.paid; })
+        .reduce(function (n, a) { return n + window.ClinicVisit.feeFor(state, a); }, 0);
+      html += '<div class="csh-empty">Nothing collected yet · ' + expected.toLocaleString('en-US') + ' EGP expected today</div>';
+    }
     today.forEach(function (a) {
-      html += '<div class="ms-row"><span class="ms-name">' + C.esc(a.name) + '</span><span class="ms-amt">' + a.paid + ' ج.م</span></div>';
+      html += '<div class="csh-row"><span class="n">' + C.esc(a.name) + '</span><span class="a">' + a.paid + ' EGP</span></div>';
     });
     html += '</div>';
     html += (m.closed
-      ? '<div class="ms-closed">اليوم اتقفل · ' + m.closed.total.toLocaleString('en-US') + ' ج.م</div>'
-      : '<div class="money-close"><button class="btn-line" id="msClose">اقفل اليوم</button></div>');
+      ? '<div class="csh-closed">Day closed · ' + m.closed.total.toLocaleString('en-US') + ' EGP</div>'
+      : '<div class="csh-close"><button class="btn-line" id="msClose">Close the day</button></div>');
+    html += '</div>';
     box.innerHTML = html;
     var btn = $('msClose');
     if (btn) btn.addEventListener('click', function () {
       var total = 0;
       mutate(function (s) { total = window.ClinicVisit.closeDay(s); });
       renderClinic();
-      notifyText('اليوم اتقفل · ' + total + ' ج.م');
+      notifyText('Day closed · ' + total + ' EGP');
     });
   }
 
@@ -5479,7 +5596,19 @@ body {
     'مريم سامي': 'Mariam Samy',
     'عمر خالد': 'Omar Khaled',
     'دينا ماهر': 'Dina Maher',
-    'سلمى مراد': 'Salma Mourad'
+    'سلمى مراد': 'Salma Mourad',
+    'هالة سمير': 'Hala Samir',
+    'مصطفى كامل': 'Mostafa Kamel',
+    'رانيا يوسف': 'Rania Youssef',
+    'طارق عبد العزيز': 'Tarek Abdelaziz',
+    'ياسمين فؤاد': 'Yasmine Fouad',
+    'عمرو حسن': 'Amr Hassan',
+    'هشام عبد الله': 'Hesham Abdullah',
+    'منى عبد الرحمن': 'Mona Abdel Rahman',
+    'سارة فؤاد': 'Sara Fouad',
+    'نادية حسن': 'Nadia Hassan',
+    'خالد منصور': 'Khaled Mansour',
+    'أحمد سمير': 'Ahmed Samir'
   };
   function latinizeClinic() {
     var roots = [document.getElementById('clinic'), document.getElementById('modal')].filter(Boolean);
@@ -5724,6 +5853,7 @@ body {
       b.setAttribute('aria-selected', b.getAttribute('data-tab') === which ? 'true' : 'false');
     });
     if (which === 'today') { renderHead(); renderSchedule(); renderFile(); }
+    else { renderBareHead(); }
   }
 
   function setView(v) {
@@ -6328,29 +6458,28 @@ body {
     if (!s.doctorInbox) {
       var now = Date.now();
       s.doctorInbox = [
-        { id: 'in_1', kind: 'note', from: 'د. سلمى مراد', fromClinic: 'عيادة الجيزة', phone: C.DEMO_PHONE,
+        { id: 'in_1', kind: 'note', from: 'Dr. Salma Mourad', fromClinic: 'Giza Clinic', phone: C.DEMO_PHONE,
           at: now - 2 * 3600 * 1000, read: false,
-          text: 'كتبت ملاحظة على ملف محمود عبد العزيز: الجلد اتحسن، كمّل الكريم أسبوع كمان.' },
-        { id: 'in_2', kind: 'referral', from: 'د. ياسر عبد الله', fromClinic: 'عيادة المعادي', phone: '01234567890',
+          text: 'Wrote a note on Mahmoud Abdelaziz: the skin is better, keep the cream one more week.' },
+        { id: 'in_2', kind: 'referral', from: 'Dr. Yasser Abdullah', fromClinic: 'Maadi Clinic', phone: '01234567890',
           at: now - 26 * 3600 * 1000, read: false,
-          text: 'حوّلك سارة فؤاد، ومحجوزة عندك النهاردة 6:20 م. السجل بتاعها على الشبكة.' },
-        { id: 'in_3', kind: 'result', from: 'د. عمرو زكي', fromClinic: 'مركز القلب · الدقي', phone: C.DEMO_PHONE,
+          text: 'Referred Sara Fouad to you, booked today at 6:20 PM. Her record is on the network.' },
+        { id: 'in_3', kind: 'result', from: 'Dr. Amr Zaki', fromClinic: 'Heart Center · Dokki', phone: C.DEMO_PHONE,
           at: now - 3 * 24 * 3600 * 1000, read: true,
-          text: 'كتب نتيجة زيارة على ملف محمود عبد العزيز: الهولتر سليم، متابعة كل 3 شهور.' }
+          text: 'Wrote the visit result for Mahmoud Abdelaziz: Holter is clean, follow up every 3 months.' }
       ];
     }
     return s.doctorInbox;
   }
 
-  function relTimeAr(ts) {
+  function relTimeEn(ts) {
     var mins = Math.round((Date.now() - ts) / 60000);
-    if (mins < 1) return 'دلوقتي';
-    if (mins < 60) return 'من ' + mins + ' دقيقة';
+    if (mins < 1) return 'now';
+    if (mins < 60) return mins + ' min';
     var h = Math.round(mins / 60);
-    if (h < 24) return 'من ' + (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h + ' ساعات');
+    if (h < 24) return h + (h === 1 ? ' hour' : ' hours');
     var d = Math.round(h / 24);
-    if (d === 1) return 'امبارح';
-    return 'من ' + d + ' أيام';
+    return d + (d === 1 ? ' day' : ' days');
   }
 
   var KIND_ICON = {
@@ -6358,7 +6487,7 @@ body {
     note: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
     referral: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
   };
-  var KIND_LABEL = { result: 'نتيجة زيارة', note: 'ملاحظة على الملف', referral: 'تحويل ليك' };
+  var KIND_LABEL = { result: 'Visit result', note: 'Note on the file', referral: 'Referral to you' };
 
   /* ---------------- availability ---------------- */
 
@@ -6383,7 +6512,7 @@ body {
   }
   function nextFree(d) { return docSlots(d, 1)[0] || null; }
 
-  var STATUS = { booked: 'محجوز', cancelled: 'اتلغى' };
+  var STATUS = { booked: 'Booked', cancelled: 'Cancelled' };
 
   function clockAr(ts) {
     if (!ts) return '';
@@ -6760,7 +6889,7 @@ body {
     { kind: 'rad', name: 'أشعة النيل', area: 'مدينة نصر' },
     { kind: 'nurse', name: 'تمريض المنزل', area: 'القاهرة' }
   ];
-  var KIND_HEAD = { clinic: 'عيادات', pharm: 'صيدليات', lab: 'معامل', rad: 'أشعة', nurse: 'تمريض منزلي' };
+  var KIND_HEAD = { clinic: 'Clinics', pharm: 'Pharmacies', lab: 'Labs', rad: 'Radiology', nurse: 'Home nursing' };
   var netKind = null, netAll = false;
 
 
@@ -6770,20 +6899,39 @@ body {
     var s = api().state;
     var docs = network(s);
     var refs = referrals(s).slice().sort(function (a, b) { return b.createdAt - a.createdAt; });
-    var live = refs.filter(function (r) { return r.status === 'booked'; }).length;
 
-    var html = '<div class="scr-head"><h2>الشبكة</h2>' +
-      '<p>العيادة بتفتح الملف وتبعت الطلب. والباقي بيستقبل ويرد. وأي مكان بيعدّي المريض لأي مكان تاني.</p></div>';
+    var html = '<div class="netx">' +
+      '<div class="netx-head"><h2>Network</h2></div>';
 
-    /* the relation, said once at the top */
-    html += '<div class="sec-head" style="margin-top:34px"><span class="lbl">العلاقة</span></div>' +
-      '<div class="net-role group">' +
-      '<div class="nr-row"><b>العيادة</b><span>بتفتح الملف، وتبعت روشتة أو تحليل أو أشعة أو زيارة</span></div>' +
-      '<div class="nr-row"><b>الصيدلية · المعمل · الأشعة · التمريض</b><span>بتستقبل الطلب، وترد عليه</span></div>' +
-      '<div class="nr-row"><b>أي مكان</b><span>بيعدّي المريض لأي مكان تاني على الشبكة</span></div>' +
-      '</div>';
+    var ib = inbox(s);
+    var unread = ib.filter(function (x) { return !x.read; }).length;
 
-    /* one row per kind of place; the places themselves are one tap away */
+    html += '<div class="netx-list">';
+    ib.forEach(function (it) {
+      html += '<button class="netx-row' + (it.read ? '' : ' unread') + '" data-inbox="' + it.id + '">' +
+        '<span class="netx-n">' + C.esc(it.from) + '</span>' +
+        '<span class="netx-m">' + C.esc(KIND_LABEL[it.kind] || '') + ' · ' + C.esc(it.fromClinic) + ' · ' + C.esc(relTimeEn(it.at)) + '</span>' +
+        '<span class="netx-t">' + C.esc(it.text) + '</span>' +
+        '</button>';
+    });
+    if (!ib.length) html += '<div class="netx-empty">Nothing came in yet.</div>';
+    html += '</div>';
+
+    if (refs.length) {
+      html += '<div class="netx-sec"><span class="lbl">Referrals</span><span class="cnt">' + refs.length + '</span></div>';
+      html += '<div class="netx-list">';
+      refs.forEach(function (r) {
+        html += '<button class="netx-row" data-ref="' + r.id + '">' +
+          '<span class="netx-n">' + C.esc(r.patientName) + '</span>' +
+          '<span class="netx-m">' + C.esc(r.toName) + (r.toClinic ? ' · ' + C.esc(r.toClinic) : '') +
+          (r.status === 'booked' && r.appointment ? ' · ' + C.esc(C.shortEn(r.appointment.date)) + ' ' + C.esc(C.time12(r.appointment.time, 'en')) : '') +
+          ' · ' + C.esc(STATUS[r.status] || '') + '</span>' +
+          '</button>';
+      });
+      html += '</div>';
+    }
+
+    /* the places themselves stay one tap away */
     var byKind = {};
     byKind.clinic = docs.map(function (d) { return { name: d.clinic, sub: d.area }; });
     ['pharm', 'lab', 'rad', 'nurse'].forEach(function (k) {
@@ -6793,53 +6941,24 @@ body {
     if (netKind) {
       var rows = byKind[netKind] || [];
       var shown = netAll ? rows : rows.slice(0, 3);
-      html += '<div class="sec-head" style="margin-top:34px"><span class="lbl">' + KIND_HEAD[netKind] + '</span>' +
-        '<button class="net-back" id="netBack">الشبكة</button></div>' +
-        '<div class="group net-places">' + shown.map(function (r) {
-          return '<div class="np-row"><div class="np-t"><b>' + C.esc(r.name) + '</b>' +
-            '<span>' + C.esc(r.sub) + '</span></div></div>';
+      html += '<div class="netx-sec"><span class="lbl">' + KIND_HEAD[netKind] + '</span>' +
+        '<button class="netx-back" id="netBack">Back</button></div>' +
+        '<div class="netx-list">' + shown.map(function (r) {
+          return '<div class="netx-row plain"><span class="netx-n">' + C.esc(r.name) + '</span>' +
+            '<span class="netx-m">' + C.esc(r.sub) + '</span></div>';
         }).join('') + '</div>' +
-        (!netAll && rows.length > 3 ? '<button class="net-more" id="netMore">شوف الكل</button>' : '');
+        (!netAll && rows.length > 3 ? '<button class="netx-more" id="netMore">Show all</button>' : '');
     } else {
-      html += '<div class="sec-head" style="margin-top:34px"><span class="lbl">اللي على الشبكة</span></div>' +
-        '<div class="group net-kinds">' + ['clinic', 'pharm', 'lab', 'rad', 'nurse'].map(function (k) {
-          return '<button class="nk-row" data-kind="' + k + '"><span class="nk-n">' + KIND_HEAD[k] + '</span>' +
-            '<span class="nk-c">' + (byKind[k] || []).length + '</span></button>';
+      var total = ['clinic', 'pharm', 'lab', 'rad', 'nurse'].reduce(function (n, k) { return n + (byKind[k] || []).length; }, 0);
+      html += '<div class="netx-sec"><span class="lbl">On the network</span><span class="cnt">' + total + '</span></div>' +
+        '<div class="netx-kinds">' + ['clinic', 'pharm', 'lab', 'rad', 'nurse'].map(function (k) {
+          return '<button class="netx-kind" data-kind="' + k + '"><span>' + KIND_HEAD[k] + '</span><b>' + (byKind[k] || []).length + '</b></button>';
         }).join('') + '</div>';
     }
 
-    var ib = netKind ? [] : inbox(s);
-    var unread = ib.filter(function (x) { return !x.read; }).length;
-    if (!netKind) html += '<div class="sec-head" style="margin-top:34px"><span class="lbl">رسايل وطلبات من بره</span>' +
-      '<span class="cnt">' + (unread ? unread + ' جديد' : ib.length) + '</span></div>';
-    html += '<div class="inbox">';
-    ib.forEach(function (it) {
-      html += '<button class="ib-row' + (it.read ? '' : ' unread') + '" data-inbox="' + it.id + '">' +
-        '<span class="ib-ic ' + it.kind + '">' + KIND_ICON[it.kind] + '</span>' +
-        '<span class="ib-body"><span class="ib-top"><span class="ib-from ar">' + C.esc(it.from) + '</span>' +
-        '<span class="ib-when ar">' + C.esc(relTimeAr(it.at)) + '</span></span>' +
-        '<span class="ib-kind">' + C.esc(KIND_LABEL[it.kind]) + ' · ' + C.esc(it.fromClinic) + '</span>' +
-        '<span class="ib-text ar">' + C.esc(it.text) + '</span></span>' +
-        (it.read ? '' : '<span class="ib-dot"></span>') +
-        '</button>';
-    });
     html += '</div>';
-
-    if (!netKind) html += '<div class="sec-head" style="margin-top:34px"><span class="lbl">التحويلات</span><span class="cnt">' + refs.length + '</span></div>';
-    if (!refs.length) {
-      html += '<div class="ov-none">مفيش تحويلات لسه. افتح مريض واستخدم تحويل.</div>';
-    } else {
-      refs.forEach(function (r) {
-        html += '<button class="ref-row" data-ref="' + r.id + '">' +
-          '<div class="rr-who"><b class="rn ar">' + C.esc(r.patientName) + '</b>' +
-          '<span class="rm">' + C.esc(r.toName) + ' · ' + C.esc(r.toClinic) + '</span>' +
-          (r.status === 'booked' ? '<span class="rr-ap">' + C.esc(C.relDayAr(r.appointment.date)) + ' · ' + C.esc(C.time12(r.appointment.time, 'ar')) + '</span>' : '') +
-          '</div>' +
-          '<span class="rr-st ' + r.status + '">' + C.esc(STATUS[r.status] || '') + '</span>' +
-          '</button>';
-      });
-    }
     box.innerHTML = html;
+
     box.querySelectorAll('[data-kind]').forEach(function (b) {
       b.addEventListener('click', function () { netKind = b.getAttribute('data-kind'); netAll = false; render(); });
     });
@@ -6866,7 +6985,7 @@ body {
     var b = document.querySelector('[data-go="network"]');
     if (!b) return;
     var n = inbox(api().state).filter(function (x) { return !x.read; }).length;
-    b.innerHTML = 'الشبكة' + (n ? ' <span class="mini-badge">' + n + '</span>' : '');
+    b.innerHTML = 'Network' + (n ? ' <span class="mini-badge">' + n + '</span>' : '');
   }
 
   window.ClinicReferrals = {
