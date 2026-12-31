@@ -2922,6 +2922,16 @@ body {
 
 .doctor-wrap .clinic button, .doctor-wrap .clinic .abtn { text-align: center; }
 .doctor-wrap .clinic .hero-name { text-align: left; }
+
+/* the demo switcher: all six fit, no hunting */
+.segmented button { padding: 6px 9px; font-size: 12px; }
+@media (max-width: 720px) {
+  .segmented { max-width: none; flex-wrap: wrap; justify-content: center; overflow: visible; }
+  .segmented button { padding: 6px 9px; font-size: 12px; }
+}
+
+#fileMore[hidden] { display: none !important; }
+#fileMore { padding-top: 4px; }
 </style>
 </head>
 <body>
@@ -3231,30 +3241,30 @@ body {
       { id: uid('ord'), rxId: 'rx_seed_1', patientId: null, patientName: 'هالة محمود', phone: '01277554433',
         pharmId: 'ph_1', status: 'sent', area: 'مدينة نصر', sentAt: now - 6 * 60000, expiresAt: now + 14 * 60000,
         items: [
-          { name: 'أوجمنتين 1 جم', dose: 'قرص كل 12 ساعة · 7 أيام', state: 'pending' },
-          { name: 'بانتولوك 40 مجم', dose: 'قرص قبل الفطار · 14 يوم', state: 'pending' },
-          { name: 'كلاريتين', dose: 'قرص مرة واحدة · 10 أيام', state: 'pending' }
+          { name: 'Augmentin 1 g', dose: '1 tablet every 12 hours · 7 days', state: 'pending' },
+          { name: 'Pantoloc 40 mg', dose: '1 tablet before breakfast · 14 days', state: 'pending' },
+          { name: 'Claritine', dose: '1 tablet once a day · 10 days', state: 'pending' }
         ] },
       { id: uid('ord'), rxId: 'rx_seed_2', patientId: null, patientName: 'كريم الشريف', phone: '01066778899',
         pharmId: 'ph_1', status: 'sent', area: 'مصر الجديدة', sentAt: now - 13 * 60000, expiresAt: now + 7 * 60000,
         items: [
-          { name: 'كونجستال', dose: 'قرص كل 8 ساعات · 5 أيام', state: 'pending' },
-          { name: 'فيتامين د 50000', dose: 'كبسولة كل أسبوع · 8 أسابيع', state: 'pending' }
+          { name: 'Congestal', dose: '1 tablet every 8 hours · 5 days', state: 'pending' },
+          { name: 'Vitamin D 50000', dose: '1 capsule weekly · 8 weeks', state: 'pending' }
         ] },
       { id: uid('ord'), rxId: 'rx_seed_4', patientId: null, patientName: 'سارة فؤاد', phone: '01100223344',
         pharmId: 'rad_1', kind: 'rad', placeName: 'مركز الأشعة · المهندسين', status: 'sent', area: 'المهندسين',
         sentAt: now - 9 * 60000, expiresAt: now + 45 * 60000,
-        items: [{ name: 'أشعة مقطعية على المخ', dose: 'ممنوع أكل 6 ساعات' }] },
+        items: [{ name: 'CT scan, brain', dose: 'Nothing to eat for 6 hours' }] },
       { id: uid('ord'), rxId: 'rx_seed_5', patientId: null, patientName: 'محمود عبد العزيز', phone: '01033445566',
         pharmId: 'nurse_1', kind: 'nurse', placeName: 'تمريض المنزل · القاهرة', status: 'sent', area: 'المعادي',
         sentAt: now - 21 * 60000, expiresAt: now + 60 * 60000,
-        items: [{ name: 'تغيير غيار', dose: 'كل يومين · أسبوع' }] },
+        items: [{ name: 'Change a dressing', dose: 'Every other day · one week' }] },
       { id: uid('ord'), rxId: 'rx_seed_3', patientId: null, patientName: 'منى عبد الرحمن', phone: '01012345678',
         pharmId: 'lab_1', kind: 'lab', placeName: 'معمل البرج · مدينة نصر', status: 'sent', area: 'مدينة نصر',
         sentAt: now - 3 * 60000, expiresAt: now + 40 * 60000,
         items: [
-          { name: 'صورة دم كاملة', dose: 'ممنوع أكل 8 ساعات' },
-          { name: 'وظائف كبد وكلى', dose: 'ممنوع أكل 8 ساعات' }
+          { name: 'Full blood count', dose: 'Nothing to eat for 8 hours' },
+          { name: 'Liver and kidney function', dose: 'Nothing to eat for 8 hours' }
         ] }
     ];
   }
@@ -3395,16 +3405,16 @@ body {
       { id: uid('apt'), patientId: khaled.id, name: khaled.name, phone: khaled.phone, date: back2, time: '19:00', type: 'follow', status: 'completed', state: 'done', paid: 150, paidAt: Date.now() - 40 * 864e5, source: 'clinic', createdAt: Date.now() - 40 * 864e5 }
     );
     mona.notes = [
-      { id: uid('n'), text: 'بتشتكي من دوخة الصبح والضغط متقلب. التحاليل كويسة.', date: back2 },
-      { id: uid('n'), text: 'استمر على نفس الدوا، ومتابعة بعد شهر.', date: back1 }
+      { id: uid('n'), text: 'Dizzy in the morning, blood pressure swinging. Bloods are fine.', date: back2 },
+      { id: uid('n'), text: 'Keep the same medicine, follow-up in a month.', date: back1 }
     ];
     mona.meds = [
-      { id: uid('m'), name: 'كونكور 5 مجم', dose: 'قرص صباحاً' },
-      { id: uid('m'), name: 'أسبوسيد 75 مجم', dose: 'قرص بعد الغدا' }
+      { id: uid('m'), name: 'Concor 5 mg', dose: '1 tablet in the morning' },
+      { id: uid('m'), name: 'Aspocid 75 mg', dose: '1 tablet after lunch' }
     ];
     ahmed.notes = [{ id: uid('n'), text: 'التهاب في المعدة، ممنوع القهوة أسبوعين.', date: back3 }];
-    ahmed.meds = [{ id: uid('m'), name: 'أوميبرازول 20 مجم', dose: 'كبسولة قبل الفطار' }];
-    khaled.notes = [{ id: uid('n'), text: 'متابعة ضغط كل شهر، القياس مستقر.', date: back2 }];
+    ahmed.meds = [{ id: uid('m'), name: 'Omeprazole 20 mg', dose: '1 capsule before breakfast' }];
+    khaled.notes = [{ id: uid('n'), text: 'Monthly blood pressure check, readings are stable.', date: back2 }];
   }
 
   /* ---------------- slots ---------------- */
@@ -4875,7 +4885,7 @@ body {
     try { unread = window.ClinicReferrals.inbox().filter(function (x) { return !x.read; }).length; } catch (e) { unread = 0; }
     var html = '' +
       '<div class="ios-top">' +
-      '<div class="ios-av">' + C.esc((state.clinic.doctor || '').replace('د. ', '').charAt(0)) + '</div>' +
+      '<div class="ios-av"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></div>' +
       '<button class="ios-bell" id="bellBtn" aria-label="الإشعارات">' +
       '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.2 5.4 1.8 6H4.2C4.8 14.4 6 13 6 9Z"/><path d="M9.8 19a2.4 2.4 0 0 0 4.4 0"/></svg>' +
       (unread ? '<i class="dot"></i>' : '') + '</button>' +
@@ -4932,7 +4942,7 @@ body {
       var st = window.ClinicToday.STATE_LABEL[stKey];
       var fee = window.ClinicVisit.feeFor(state, a);
       html += '<button class="' + cls + '" data-apt="' + a.id + '">' +
-        '<span class="time' + (a.time ? '' : ' nohour') + '">' + (a.time ? C.esc(C.time12(a.time, 'ar')) : '—') + '</span>' +
+        '<span class="time' + (a.time ? '' : ' nohour') + '">' + (a.time ? C.esc(C.time12(a.time, 'en')) : '—') + '</span>' +
         '<span class="who"><span class="n">' + C.esc(a.name) + '</span>' +
         '<span class="m">' + C.esc(C.typeLabelAr(a.type)) + ' · ' + fee + ' ج.م' +
         (netCount(a.phone) ? ' · <span class="netline">' + netCount(a.phone) + ' على الشبكة</span>' : '') + '</span>' +
@@ -4979,111 +4989,136 @@ body {
     var hasRx = scripts.some(function (r) { return r.aptId === apt.id; });
 
     var html = '<div class="pc">';
+    var extra = '';
 
     html += '<div class="pc-head">' +
-      '<div class="pc-av">' + C.esc(initials(p.name)) + '</div>' +
+      '<div class="pc-av"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></div>' +
       '<div class="pc-who"><div class="pc-name">' + C.esc(p.name) + '</div>' +
       '<div class="pc-phone">' + C.esc(C.phonePretty(p.phone)) + '</div>' +
       '<div class="pc-st">' + C.esc(window.ClinicToday.STATE_LABEL[stt]) + '</div></div>' +
-      '<button class="sheet-x" id="sheetClose" aria-label="قفل">✕</button>' +
+      '<button class="sheet-x" id="sheetClose" aria-label="Close">✕</button>' +
       '</div>';
 
-    var sentence = C.time12(apt.time, 'ar') + ' · ' + C.typeLabelAr(apt.type) + '. ' +
-      (past.length ? 'زيارة رقم ' + (past.length + 1) + '، آخر زيارة ' + C.shortAr(past[0].date) + '.' : 'أول زيارة للعيادة.');
+    var ACTIONS = {
+      booked: ['<button class="btn-line" id="markArrived">Arrived</button><button class="btn-line danger" id="cancelApt">Cancel</button>'],
+      arrived: ['<button class="btn-line" id="markIn">In the room</button><button class="btn-line danger" id="cancelApt">Cancel</button>'],
+      in: ['<button class="btn-line" id="completeVisit">Finish the visit</button>'],
+      cancelled: ['<button class="btn-line" id="restoreApt">Restore</button>'],
+      done: ['<button class="btn-line" id="writeRx">' + (hasRx ? 'Prescription' : 'Write prescription') + '</button>'],
+      followup: ['<button class="btn-line" id="writeRx">' + (hasRx ? 'Prescription' : 'Write prescription') + '</button>']
+    };
+    var actions = (ACTIONS[stt] || ACTIONS.done).join('');
 
-    var actions = '';
-    if (stt === 'booked') actions = '<button class="btn-line" id="markArrived">وصل</button><button class="btn-line danger" id="cancelApt">إلغاء</button>';
-    else if (stt === 'arrived') actions = '<button class="btn-line" id="markIn">مع الدكتور</button><button class="btn-line danger" id="cancelApt">إلغاء</button>';
-    else if (stt === 'in') actions = '<button class="btn-line" id="completeVisit">خلّص الزيارة</button>';
-    else if (stt === 'cancelled') actions = '<button class="btn-line" id="restoreApt">رجّع الميعاد</button>';
-    else actions = '<button class="btn-line" id="writeRx">' + (hasRx ? 'الروشتة' : 'اكتب روشتة') + '</button>';
+    var lastDone = past[0] || null;
+    var lastRx = lastDone ? (scripts.filter(function (r) { return r.aptId === lastDone.id; })[0] || null) : null;
 
+    html += '<div class="pc-block today"><div class="pc-h">Here today</div>' +
+      '<p class="pc-sentence">' + C.esc(C.time12(apt.time, 'en')) + ' · ' +
+      (apt.type === 'new' ? 'New visit' : 'Follow-up') +
+      (apt.complaint ? ' · ' + C.esc(apt.complaint) : '') + '</p>' +
+      (apt.source === 'pharmacy' && apt.sourcePharm
+        ? '<p class="pc-phsrc">Booked by ' + C.esc(apt.sourcePharm.name + ' ' + apt.sourcePharm.branch) +
+          (apt.prepaid ? ' · prepaid' : ' · pays at the clinic') + '</p>' : '') +
+      '<div class="pc-actions">' + actions + '</div></div>';
+
+    html += '<div class="pc-block"><div class="pc-h">Last visit</div>' +
+      (lastDone
+        ? '<p class="pc-sentence">' + C.esc(C.shortEn(lastDone.date)) + ' · ' + C.esc(lastDone.diagnosis || lastDone.complaint || 'No diagnosis written') + '</p>' +
+          (lastRx && lastRx.items.length ? '<p class="pc-phsrc">' + C.esc(lastRx.items[0].name) + (lastRx.items.length > 1 ? ' +' + (lastRx.items.length - 1) : '') + '</p>' : '')
+        : '<p class="pc-sentence">First visit to the clinic.</p>') +
+      '</div>';
+
+    html += '<button class="btn-line" id="fileMoreBtn">Everything else</button>';
+    html += '<div id="fileMore" hidden>';
+
+    /* ---- everything below is behind the one line ---- */
     var netHist = netCount(p.phone) ? window.ClinicReferrals.historyFor(p.phone) : [];
     if (netHist.length) {
-      html += '<div class="pc-block net-hist"><div class="pc-h">من الشبكة <span>' + netHist.length + '</span></div>' +
+      extra += '<div class="pc-block net-hist"><div class="pc-h">From the network <span>' + netHist.length + '</span></div>' +
         netHist.slice(0, 3).map(function (e) {
           if (e.private) {
-            return '<div class="nh-row locked"><div class="nh-t">' + C.esc(C.shortAr(e.date)) + '</div>' +
-              '<div class="nh-s ar">زيارة خاصة</div></div>';
+            return '<div class="nh-row locked"><div class="nh-t">' + C.esc(C.shortEn(e.date)) + '</div>' +
+              '<div class="nh-s">Private visit</div></div>';
           }
-          return '<div class="nh-row"><div class="nh-t">' + C.esc(C.shortAr(e.date)) + '</div>' +
-            '<div class="nh-s ar">' + C.esc(e.diagnosis || e.complaint || '') + '</div></div>';
+          return '<div class="nh-row"><div class="nh-t">' + C.esc(C.shortEn(e.date)) + '</div>' +
+            '<div class="nh-s">' + C.esc(e.diagnosis || e.complaint || '') + '</div></div>';
         }).join('') +
-        (netHist.length > 3 ? '<div class="nh-more">+ ' + (netHist.length - 3) + ' زيارة</div>' : '') +
-        '<button class="btn-line" id="netHistOpen">افتح السجل كامل</button></div>';
+        (netHist.length > 3 ? '<div class="nh-more">+ ' + (netHist.length - 3) + ' more</div>' : '') +
+        '<button class="btn-line" id="netHistOpen">Open the whole record</button></div>';
     }
 
     var opens = window.ClinicReferrals && window.ClinicReferrals.opensFor ? window.ClinicReferrals.opensFor(state, p.phone) : [];
     if (opens.length) {
-      html += '<div class="pc-block access-log"><div class="pc-h">مين فتح الملف <span>' + opens.length + '</span></div>' +
+      extra += '<div class="pc-block access-log"><div class="pc-h">Who opened it <span>' + opens.length + '</span></div>' +
         opens.slice(0, 4).map(function (o) {
           var d = new Date(o.at);
           return '<div class="al-row"><span class="al-who">' + C.esc(o.doctor) + '</span>' +
-            '<span class="al-when">' + C.esc(C.time12(C.pad(d.getHours()) + ':' + C.pad(d.getMinutes()), 'ar')) + ' · ' +
-            (o.via === 'referral' ? 'تحويل' : 'ميعاد') + '</span></div>';
+            '<span class="al-when">' + C.esc(C.time12(C.pad(d.getHours()) + ':' + C.pad(d.getMinutes()), 'en')) + ' · ' +
+            (o.via === 'referral' ? 'referral' : 'appointment') + '</span></div>';
         }).join('') + '</div>';
     }
 
-    html += '<div class="pc-block today"><div class="pc-h">النهاردة</div>' +
-      '<p class="pc-sentence">' + C.esc(sentence) + '</p>' +
-      (apt.source === 'pharmacy' && apt.sourcePharm
-        ? '<p class="pc-phsrc">الحجز من ' + C.esc(apt.sourcePharm.name + ' ' + apt.sourcePharm.branch) +
-          (apt.prepaid ? ' · مدفوع مقدماً' : ' · الدفع في العيادة') + '</p>' : '') +
-      '<div class="pc-actions">' + actions +
-      '<button class="btn-line" id="referBtn">تحويل</button></div></div>';
-
-    html += '<div class="pc-block"><div class="pc-h">الحالة</div>' +
+    extra += '<div class="pc-block"><div class="pc-h">Status</div>' +
       '<div class="pc-case">' +
       '<select id="prioSel" class="flagsel ' + (apt.flag || '') + '">' +
-      [['', 'بدون علامة'], ['critical', 'حرجة'], ['important', 'مهمة'], ['delay', 'ممنوع التأخير']].map(function (o) {
+      [['', 'No flag'], ['critical', 'Critical'], ['important', 'Important'], ['delay', 'No delay']].map(function (o) {
         return '<option value="' + o[0] + '"' + ((apt.flag || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
       }).join('') + '</select>' +
       (apt.paid
-        ? '<span class="pc-cash"><b>' + apt.paid + ' ج.م</b><span class="pc-ok">اتحصل</span></span>'
-        : '<span class="pc-cash"><b>' + window.ClinicVisit.feeFor(state, apt) + ' ج.م</b><button class="mini" id="collectBtn">تحصيل</button></span>') +
+        ? '<span class="pc-cash"><b>' + apt.paid + ' EGP</b><span class="pc-ok">collected</span></span>'
+        : '<span class="pc-cash"><b>' + window.ClinicVisit.feeFor(state, apt) + ' EGP</b><button class="mini" id="collectBtn">Collect</button></span>') +
       '</div></div>';
 
-    html += '<div class="pc-block"><div class="pc-h">الزيارات <span>' + visits.length + '</span></div>';
+    extra += '<div class="pc-block"><div class="pc-h">Visits <span>' + visits.length + '</span></div>';
     visits.forEach(function (a) {
-      var w = a.status === 'completed' ? 'تمت' : a.status === 'cancelled' ? 'ملغية' : 'جاية';
-      html += '<div class="pc-visit"><div class="pc-vt">' + C.esc(C.shortAr(a.date)) + ' · ' + C.esc(C.time12(a.time, 'ar')) + '</div>' +
-        '<div class="pc-vs">' + C.esc(C.typeLabelAr(a.type)) + ' · ' + w + '</div></div>';
+      var w = a.status === 'completed' ? 'Done' : a.status === 'cancelled' ? 'Cancelled' : 'Coming';
+      extra += '<div class="pc-visit"><div class="pc-vt">' + C.esc(C.shortEn(a.date)) + ' · ' + C.esc(C.time12(a.time, 'en')) + '</div>' +
+        '<div class="pc-vs">' + C.esc(a.type === 'new' ? 'New visit' : 'Follow-up') + ' · ' + w + '</div></div>';
     });
-    html += '</div>';
+    extra += '</div>';
 
-    html += '<div class="pc-block"><div class="pc-h">ملاحظات <span>' + p.notes.length + '</span></div>';
-    if (!p.notes.length) html += '<div class="pc-empty">مفيش ملاحظات.</div>';
+    extra += '<div class="pc-block"><div class="pc-h">Notes <span>' + p.notes.length + '</span></div>';
+    if (!p.notes.length) extra += '<div class="pc-empty">No notes.</div>';
     p.notes.slice().reverse().forEach(function (n) {
-      html += '<div class="pc-note"><div class="pc-nd">' + C.esc(C.shortAr(n.date)) + '</div><div class="pc-nt">' + C.esc(n.text) + '</div></div>';
+      extra += '<div class="pc-note"><div class="pc-nd">' + C.esc(C.shortEn(n.date)) + '</div><div class="pc-nt">' + C.esc(n.text) + '</div></div>';
     });
-    html += '<div class="add-row"><input id="noteInput" type="text" placeholder="ضيف ملاحظة من الزيارة" /><button class="btn-sm" id="noteAdd" disabled>ضيف</button></div>';
-    html += '</div>';
+    extra += '<div class="add-row"><input id="noteInput" type="text" placeholder="Add a note" /><button class="btn-sm" id="noteAdd" disabled>Add</button></div>';
+    extra += '</div>';
 
-    html += '<div class="pc-block"><div class="pc-h">الأدوية <span>' + p.meds.length + '</span></div>';
-    if (!p.meds.length) html += '<div class="pc-empty">مفيش أدوية مسجلة.</div>';
+    extra += '<div class="pc-block"><div class="pc-h">Medicines <span>' + p.meds.length + '</span></div>';
+    if (!p.meds.length) extra += '<div class="pc-empty">No medicines recorded.</div>';
     p.meds.forEach(function (m) {
-      html += '<div class="pc-med"><div><div class="pc-mn">' + C.esc(m.name) + '</div>' +
+      extra += '<div class="pc-med"><div><div class="pc-mn">' + C.esc(m.name) + '</div>' +
         (m.dose ? '<div class="pc-md">' + C.esc(m.dose) + '</div>' : '') + '</div>' +
         '<button class="x" data-med="' + m.id + '" title="Remove">✕</button></div>';
     });
-    html += '<div class="med-row"><input id="medName" type="text" placeholder="الدواء" /><input id="medDose" class="dose" type="text" placeholder="الجرعة" /><button class="btn-sm" id="medAdd" disabled>ضيف</button></div>';
-    html += '</div>';
+    extra += '<div class="med-row"><input id="medName" type="text" placeholder="Medicine" /><input id="medDose" class="dose" type="text" placeholder="Dose" /><button class="btn-sm" id="medAdd" disabled>Add</button></div>';
+    extra += '</div>';
 
     if (scripts.length) {
-      html += '<div class="pc-block"><div class="pc-h">الروشتات <span>' + scripts.length + '</span></div>';
+      extra += '<div class="pc-block"><div class="pc-h">Prescriptions <span>' + scripts.length + '</span></div>';
       scripts.forEach(function (rx) {
-        html += '<div class="pc-visit"><div class="pc-vt">' + C.esc(C.shortAr(rx.date)) + ' · ' + rx.items.length + (rx.items.length === 1 ? ' دواء' : ' أدوية') + '</div>' +
+        extra += '<div class="pc-visit"><div class="pc-vt">' + C.esc(C.shortEn(rx.date)) + ' · ' + rx.items.length + (rx.items.length === 1 ? ' medicine' : ' medicines') + '</div>' +
           '<div class="pc-vs">' + C.esc(rx.items.length ? rx.items[0].name : '—') + (rx.items.length > 1 ? ' +' + (rx.items.length - 1) : '') + '</div>' +
-          '<div class="rx-acts"><button class="mini" data-rx="' + rx.id + '">شوف واطبع</button>' +
-          (rx.sent ? '<span class="sent">اتبعتت واتساب</span>' : '') +
+          '<div class="rx-acts"><button class="mini" data-rx="' + rx.id + '">View and print</button>' +
+          (rx.sent ? '<span class="sent">Sent on WhatsApp</span>' : '') +
           (window.ClinicPharmacy && window.ClinicPharmacy.statusFor(rx.id)
-            ? '<span class="rx-pharm ar">' + C.esc(window.ClinicPharmacy.statusFor(rx.id)) + '</span>' : '') + '</div></div>';
+            ? '<span class="rx-pharm">' + C.esc(window.ClinicPharmacy.statusFor(rx.id)) + '</span>' : '') + '</div></div>';
       });
-      html += '</div>';
+      extra += '</div>';
     }
 
+    html += extra + '</div>';
     html += '</div>';
+
     box.innerHTML = html;
+    var mb = box.querySelector('#fileMoreBtn');
+    if (mb) mb.addEventListener('click', function () {
+      var m = box.querySelector('#fileMore');
+      if (!m) return;
+      m.hidden = !m.hidden;
+      mb.textContent = m.hidden ? 'Everything else' : 'Hide the rest';
+    });
     var x = box.querySelector('#sheetClose');
     if (x) x.addEventListener('click', closeFileSheet);
 
