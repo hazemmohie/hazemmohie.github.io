@@ -5513,14 +5513,14 @@ body {
     if (!today.length) {
       var expected = dayList(C.todayISO()).filter(function (a) { return a.status !== 'cancelled' && !a.paid; })
         .reduce(function (n, a) { return n + window.ClinicVisit.feeFor(state, a); }, 0);
-      html += '<div class="gl-row"><span class="gl-main"><span class="gl-s">Nothing collected yet · ' + expected.toLocaleString('en-US') + ' EGP expected today</span></span></div>';
+      html += '<div class="gl-row"><span class="gl-main"><span class="gl-t">Nothing collected yet</span>' +
+        '<span class="gl-s">' + expected.toLocaleString('en-US') + ' EGP expected today</span></span></div>';
     }
     today.forEach(function (a) {
       html += '<div class="gl-row"><span class="gl-main"><span class="gl-t">' + C.esc(a.name) + '</span></span><span class="gl-v">' + a.paid + ' EGP</span></div>';
     });
-    html += '</div>';
     html += (m.closed
-      ? '<div class="gl-row"><span class="gl-main"><span class="gl-s">Day closed · ' + m.closed.total.toLocaleString('en-US') + ' EGP</span></span></div>'
+      ? '<div class="gl-row"><span class="gl-main"><span class="gl-t">Day closed</span><span class="gl-s">' + m.closed.total.toLocaleString('en-US') + ' EGP collected</span></span></div>'
       : '<button class="gl-row" id="msClose"><span class="gl-main"><span class="gl-t gl-blue">Close the day</span></span></button>');
     html += '</div>';
     html += '</div>';
