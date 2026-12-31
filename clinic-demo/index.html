@@ -919,11 +919,8 @@ svg { display: block; }
 .pp-name { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
 .pp-sub { font-size: 11.5px; color: #6B7480; margin-top: 4px; }
 .pp-mark {
-  width: 34px; height: 34px; border-radius: 9px;
-  border: 1.5px solid #111;
-  display: grid; place-items: center;
-  font-size: 17px; font-weight: 700; line-height: 1;
-  flex: none;
+  font-size: 21px; font-weight: 600; line-height: 1; color: #111;
+  flex: none; padding-top: 2px;
 }
 .pp-rule { height: 2px; background: #111; margin-top: 14px; }
 .pp-meta { display: flex; gap: 34px; padding: 13px 0; border-bottom: 1px solid #E9ECEF; flex-wrap: wrap; }
@@ -2934,12 +2931,16 @@ body {
 #fileMore { padding-top: 4px; }
 
 /* the visit: one medicine per line, no boxes around every field */
-#modal .med-line { position: relative; padding: 10px 0; border-bottom: .5px solid var(--hair); }
+#modal .med-line { display: block; position: relative; padding: 10px 0; margin-bottom: 0; border-bottom: .5px solid var(--hair); }
 #modal .med-line input { border: 0; background: none; padding: 0; font-family: 'Inter', 'Tajawal', sans-serif; }
-#modal .med-line .mn { font-size: 16px; font-weight: 600; color: var(--ink); width: 100%; }
-#modal .med-line .m2 { display: flex; gap: 10px; margin-top: 2px; }
-#modal .med-line .m2 input { font-size: 13px; color: var(--muted); flex: 1 1 auto; min-width: 0; }
-#modal .med-line .rm { position: absolute; left: 0; top: 12px; }
+#modal .med-line .mn { font-size: 16px; font-weight: 600; color: var(--ink); width: calc(100% - 26px); }
+#modal .med-line .m2 { display: flex; gap: 12px; margin-top: 2px; padding-right: 26px; }
+#modal .med-line .m2 input { font-size: 13px; color: var(--muted); min-width: 0; }
+#modal .med-line .m2 input[data-f="dose"] { flex: 0 0 84px; }
+#modal .med-line .m2 input[data-f="freq"] { flex: 1 1 auto; }
+#modal .med-line .m2 input[data-f="days"] { flex: 0 0 52px; text-align: right; }
+#modal .med-line .rm { position: absolute; right: 0; top: 11px; background: none; border: 0; padding: 0; font-size: 11px; line-height: 1; color: #c9c9ce; }
+#modal .med-line:hover .rm { color: var(--danger); }
 #modal .field input, #modal .field select { border: 0; border-bottom: .5px solid var(--hair); border-radius: 0; background: none; padding: 8px 0; font-size: 16px; }
 #modal .grid2 .field input { border-bottom: .5px solid var(--hair); }
 .visit-mic { display: flex; justify-content: flex-start; padding: 4px 0 14px; }
@@ -3212,8 +3213,10 @@ body {
         nameAr: 'عيادة د. كريم الشاذلي',
         nameEn: 'Dr. Karim El-Shazly Clinic',
         doctor: 'د. كريم الشاذلي',
+        doctorEn: 'Dr. Karim El-Shazly',
         specialty: 'Internal medicine',
         addressAr: '27 شارع مصطفى النحاس، مدينة نصر، القاهرة',
+        addressEn: '27 Mostafa El Nahas St, Nasr City, Cairo',
         phone: '0224781234',
         priceNew: 300,
         priceFollow: 150,
@@ -3410,9 +3413,11 @@ body {
     var khaled = s.patients.filter(function (p) { return p.phone === '01055512345'; })[0];
     var t = todayISO();
     var back1 = addDays(t, -12), back2 = addDays(t, -40), back3 = addDays(t, -26);
+    var monaVisit1 = { id: uid('apt'), patientId: mona.id, name: mona.name, phone: mona.phone, date: back1, time: '18:00', type: 'follow', status: 'completed', state: 'followup', paid: 150, diagnosis: 'Blood pressure controlled, keep the same dose', paidAt: Date.now() - 12 * 864e5, source: 'clinic', createdAt: Date.now() - 12 * 864e5 };
+    var monaVisit2 = { id: uid('apt'), patientId: mona.id, name: mona.name, phone: mona.phone, date: back2, time: '17:20', type: 'new', status: 'completed', state: 'done', paid: 300, diagnosis: 'Dizziness, blood pressure swinging', paidAt: Date.now() - 40 * 864e5, source: 'clinic', createdAt: Date.now() - 40 * 864e5 };
     s.appointments.push(
-      { id: uid('apt'), patientId: mona.id, name: mona.name, phone: mona.phone, date: back1, time: '18:00', type: 'follow', status: 'completed', state: 'followup', paid: 150, diagnosis: 'Blood pressure controlled, keep the same dose', paidAt: Date.now() - 12 * 864e5, source: 'clinic', createdAt: Date.now() - 12 * 864e5 },
-      { id: uid('apt'), patientId: mona.id, name: mona.name, phone: mona.phone, date: back2, time: '17:20', type: 'new', status: 'completed', state: 'done', paid: 300, diagnosis: 'Dizziness, blood pressure swinging', paidAt: Date.now() - 40 * 864e5, source: 'clinic', createdAt: Date.now() - 40 * 864e5 },
+      monaVisit1,
+      monaVisit2,
       { id: uid('apt'), patientId: ahmed.id, name: ahmed.name, phone: ahmed.phone, date: back3, time: '11:00', type: 'new', status: 'completed', state: 'done', paid: 300, diagnosis: 'Chest tightness on effort, ECG normal', paidAt: Date.now() - 26 * 864e5, source: 'clinic', createdAt: Date.now() - 26 * 864e5 },
       { id: uid('apt'), patientId: khaled.id, name: khaled.name, phone: khaled.phone, date: back2, time: '19:00', type: 'follow', status: 'completed', state: 'done', paid: 150, diagnosis: 'Knee strain healing well, stop the painkiller', paidAt: Date.now() - 40 * 864e5, source: 'clinic', createdAt: Date.now() - 40 * 864e5 }
     );
@@ -3423,6 +3428,30 @@ body {
     mona.meds = [
       { id: uid('m'), name: 'Concor 5 mg', dose: '1 tablet in the morning' },
       { id: uid('m'), name: 'Aspocid 75 mg', dose: '1 tablet after lunch' }
+    ];
+    mona.prescriptions = [
+      {
+        id: uid('rx'), aptId: monaVisit1.id, date: back1, createdAt: Date.now() - 12 * 864e5,
+        complaint: 'Dizzy in the morning, blood pressure swinging',
+        diagnosis: 'Blood pressure controlled, keep the same dose',
+        advice: 'Cut down on salt, walk 20 minutes a day',
+        items: [
+          { name: 'Concor 5 mg', dose: '1 tablet', freq: 'once a day, morning', days: '30' },
+          { name: 'Aspocid 75 mg', dose: '1 tablet', freq: 'once a day, after lunch', days: '30' }
+        ],
+        doctor: s.clinic.doctor, sent: true, sentAt: Date.now() - 12 * 864e5
+      },
+      {
+        id: uid('rx'), aptId: monaVisit2.id, date: back2, createdAt: Date.now() - 40 * 864e5,
+        complaint: 'Dizziness and headache for three days',
+        diagnosis: 'Blood pressure swinging',
+        advice: 'Measure the pressure every morning for two weeks',
+        items: [
+          { name: 'Concor 5 mg', dose: '1 tablet', freq: 'once a day, morning', days: '30' },
+          { name: 'Aldomet 250 mg', dose: '1 tablet', freq: 'twice a day', days: '14' }
+        ],
+        doctor: s.clinic.doctor, sent: true, sentAt: Date.now() - 40 * 864e5
+      }
     ];
     ahmed.notes = [{ id: uid('n'), text: 'التهاب في المعدة، ممنوع القهوة أسبوعين.', date: back3 }];
     ahmed.meds = [{ id: uid('m'), name: 'Omeprazole 20 mg', dose: '1 capsule before breakfast' }];
@@ -5829,6 +5858,23 @@ body {
     var p = s.patients.filter(function (x) { return x.id === apt.patientId; })[0] || { name: apt.name };
     var rx = V.prescriptionsOf(p).filter(function (r) { return r.aptId === apt.id; })[0];
 
+    /* the visit the demo opens first is already written up, so it reads real */
+    var firstToday = s.appointments.filter(function (a) {
+      return a.date === C.todayISO() && a.status !== 'completed' && a.status !== 'cancelled';
+    }).sort(function (a, b) { return (a.time || '99:99') < (b.time || '99:99') ? -1 : 1; })[0];
+    var draft = rx;
+    if (!rx && firstToday && firstToday.id === apt.id) {
+      draft = {
+        complaint: 'Dizzy since morning, headache',
+        diagnosis: 'High blood pressure, not controlled',
+        advice: 'Cut down on salt, measure the pressure every morning',
+        items: [
+          { name: 'Concor 5 mg', dose: '1 tablet', freq: 'once a day, morning', days: '30' },
+          { name: 'Aldomet 250 mg', dose: '1 tablet', freq: 'twice a day', days: '14' }
+        ]
+      };
+    }
+
     var head = '' +
       '<div class="modal-head">' +
       '<div><h2>' + (rx ? 'الروشتة' : 'The visit') + '</h2>' +
@@ -5841,23 +5887,20 @@ body {
       '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' +
       '<span>Dictate the visit</span></button></div>' +
       '<div class="grid2">' +
-      '<div class="field"><label>Complaint</label><input id="vComplaint" value="' + C.esc(rx ? rx.complaint : '') + '" placeholder="Dizzy since morning, headache" /></div>' +
-      '<div class="field"><label>Diagnosis</label><input id="vDiagnosis" value="' + C.esc(rx ? rx.diagnosis : '') + '" placeholder="High blood pressure" /></div>' +
+      '<div class="field"><label>Complaint</label><input id="vComplaint" value="' + C.esc(draft ? draft.complaint : '') + '" placeholder="Dizzy since morning, headache" /></div>' +
+      '<div class="field"><label>Diagnosis</label><input id="vDiagnosis" value="' + C.esc(draft ? draft.diagnosis : '') + '" placeholder="High blood pressure" /></div>' +
       '</div>' +
       '<div class="field"><label>Medicines</label><div id="medLines">' +
-      (rx && rx.items.length ? rx.items.map(rxLine).join('') : '') +
+      (draft && draft.items.length ? draft.items.map(rxLine).join('') : '') +
       '</div>' +
       '<button class="mini" id="addMedLine" type="button">+ Add a medicine</button>' +
       '</div>' +
-      '<div class="field"><label>Advice for the patient</label><input id="vAdvice" value="' + C.esc(rx ? rx.advice : '') + '" placeholder="Cut down on salt, come back in two weeks" /></div>' +
-      '<div class="grid2">' +
+      '<div class="field"><label>Advice for the patient</label><input id="vAdvice" value="' + C.esc(draft ? draft.advice : '') + '" placeholder="Cut down on salt, come back in two weeks" /></div>' +
       '<div class="field"><label>Follow-up</label><select id="vFollowUp">' +
       [[0, 'None'], [7, 'in 7 days'], [14, 'in 14 days'], [21, 'in 21 days'], [30, 'in 30 days'], [60, 'in 60 days']].map(function (o) {
         return '<option value="' + o[0] + '"' + (o[0] === 14 ? ' selected' : '') + '>' + o[1] + '</option>';
       }).join('') +
       '</select></div>' +
-      '<div class="field"><label>&nbsp;</label><div class="hintline">A follow-up is booked by the day only. The hour is set later and reception is told.</div></div>' +
-      '</div>' +
       '</div>';
 
     var actions = '<div class="modal-actions">' +
@@ -5924,28 +5967,28 @@ body {
     var rows = rx.items.length ? rx.items.map(function (i, n) {
       return '<div class="pp-med"><span class="idx">' + (n + 1) + '</span><div>' +
         '<div class="mn">' + C.esc(i.name) + '</div>' +
-        '<div class="md">' + C.esc([i.dose, i.freq, i.days ? 'لمدة ' + i.days + ' يوم' : ''].filter(Boolean).join(' · ')) + '</div>' +
+        '<div class="md">' + C.esc([i.dose, i.freq, i.days ? 'for ' + i.days + ' days' : ''].filter(Boolean).join(' · ')) + '</div>' +
         '</div></div>';
     }).join('') : '<div class="pp-med"><div class="md">No medicines written for this visit.</div></div>';
 
     return '' +
-      '<div class="paper" id="paper" dir="rtl">' +
+      '<div class="paper" id="paper" dir="ltr">' +
       '<div class="pp-head">' +
-      '<div><div class="pp-name">' + C.esc(s.clinic.nameAr) + '</div>' +
-      '<div class="pp-sub">' + C.esc(s.clinic.doctor) + ' · Internal medicine</div></div>' +
+      '<div><div class="pp-name">' + C.esc(s.clinic.nameEn || s.clinic.nameAr) + '</div>' +
+      '<div class="pp-sub">' + C.esc(s.clinic.doctorEn || s.clinic.doctor) + ' · ' + C.esc(s.clinic.specialty || 'Internal medicine') + '</div></div>' +
       '<div class="pp-mark">+</div>' +
       '</div>' +
       '<div class="pp-rule"></div>' +
       '<div class="pp-meta">' +
       '<div><span>Patient</span><b>' + C.esc(p.name) + '</b></div>' +
-      '<div><span>Date</span><b>' + C.esc(C.dateAr(rx.date)) + '</b></div>' +
+      '<div><span>Date</span><b>' + C.esc(C.dateEn(rx.date)) + '</b></div>' +
       '<div><span>Phone</span><b><bdi dir="ltr">' + C.esc(C.phonePretty(p.phone)) + '</bdi></b></div>' +
       '</div>' +
       (rx.diagnosis ? '<div class="pp-diag"><span>Diagnosis</span><b>' + C.esc(rx.diagnosis) + '</b></div>' : '') +
       '<div class="pp-meds">' + rows + '</div>' +
       (rx.advice ? '<div class="pp-advice"><span>Instructions</span><p>' + C.esc(rx.advice) + '</p></div>' : '') +
       '<div class="pp-foot">' +
-      '<div class="pp-contact">' + C.esc(s.clinic.addressAr) + '<br /><bdi dir="ltr">' + C.esc(C.phonePretty(s.clinic.phone)) + '</bdi></div>' +
+      '<div class="pp-contact">' + C.esc(s.clinic.addressEn || s.clinic.addressAr) + '<br /><bdi dir="ltr">' + C.esc(C.phonePretty(s.clinic.phone)) + '</bdi></div>' +
       '<div class="pp-sign"><div class="line"></div><span>Doctor signature</span></div>' +
       '</div>' +
       '</div>';
@@ -5960,12 +6003,11 @@ body {
     if (!found) return;
 
     var head = '<div class="modal-head">' +
-      '<div><h2>Prescription</h2><p><bdi class="ar">' + C.esc(patient.name) + '</bdi> · <bdi class="ar">' + C.esc(C.dateAr(found.date)) + '</bdi> · ' + (found.sent ? 'Sent on WhatsApp' : 'لسه ما اتبعتتش') + '</p></div>' +
+      '<div><h2>Prescription</h2><p>' + C.esc(patient.name) + ' · ' + C.esc(C.dateEn(found.date)) + ' · ' + (found.sent ? 'Sent on WhatsApp' : 'Not sent yet') + '</p></div>' +
       '<button class="btn-quiet" data-close>✕</button>' +
       '</div>';
 
-    var pharm = window.ClinicPharmacy ? window.ClinicPharmacy.panelHTML(rxId) : '';
-    var body = '<div class="modal-body paper-wrap">' + paperHTML(found, patient) + pharm + '</div>';
+    var body = '<div class="modal-body paper-wrap">' + paperHTML(found, patient) + '</div>';
     var actions = '<div class="modal-actions">' +
       '<button class="btn-quiet" data-close>Close</button>' +
       '<button class="btn-primary" id="printRx">Print</button>' +
