@@ -3399,10 +3399,10 @@ body {
     var t = todayISO();
     var back1 = addDays(t, -12), back2 = addDays(t, -40), back3 = addDays(t, -26);
     s.appointments.push(
-      { id: uid('apt'), patientId: mona.id, name: mona.name, phone: mona.phone, date: back1, time: '18:00', type: 'follow', status: 'completed', state: 'followup', paid: 150, paidAt: Date.now() - 12 * 864e5, source: 'clinic', createdAt: Date.now() - 12 * 864e5 },
-      { id: uid('apt'), patientId: mona.id, name: mona.name, phone: mona.phone, date: back2, time: '17:20', type: 'new', status: 'completed', state: 'done', paid: 300, paidAt: Date.now() - 40 * 864e5, source: 'clinic', createdAt: Date.now() - 40 * 864e5 },
-      { id: uid('apt'), patientId: ahmed.id, name: ahmed.name, phone: ahmed.phone, date: back3, time: '11:00', type: 'new', status: 'completed', state: 'done', paid: 300, paidAt: Date.now() - 26 * 864e5, source: 'clinic', createdAt: Date.now() - 26 * 864e5 },
-      { id: uid('apt'), patientId: khaled.id, name: khaled.name, phone: khaled.phone, date: back2, time: '19:00', type: 'follow', status: 'completed', state: 'done', paid: 150, paidAt: Date.now() - 40 * 864e5, source: 'clinic', createdAt: Date.now() - 40 * 864e5 }
+      { id: uid('apt'), patientId: mona.id, name: mona.name, phone: mona.phone, date: back1, time: '18:00', type: 'follow', status: 'completed', state: 'followup', paid: 150, diagnosis: 'Blood pressure controlled, keep the same dose', paidAt: Date.now() - 12 * 864e5, source: 'clinic', createdAt: Date.now() - 12 * 864e5 },
+      { id: uid('apt'), patientId: mona.id, name: mona.name, phone: mona.phone, date: back2, time: '17:20', type: 'new', status: 'completed', state: 'done', paid: 300, diagnosis: 'Dizziness, blood pressure swinging', paidAt: Date.now() - 40 * 864e5, source: 'clinic', createdAt: Date.now() - 40 * 864e5 },
+      { id: uid('apt'), patientId: ahmed.id, name: ahmed.name, phone: ahmed.phone, date: back3, time: '11:00', type: 'new', status: 'completed', state: 'done', paid: 300, diagnosis: 'Chest tightness on effort, ECG normal', paidAt: Date.now() - 26 * 864e5, source: 'clinic', createdAt: Date.now() - 26 * 864e5 },
+      { id: uid('apt'), patientId: khaled.id, name: khaled.name, phone: khaled.phone, date: back2, time: '19:00', type: 'follow', status: 'completed', state: 'done', paid: 150, diagnosis: 'Knee strain healing well, stop the painkiller', paidAt: Date.now() - 40 * 864e5, source: 'clinic', createdAt: Date.now() - 40 * 864e5 }
     );
     mona.notes = [
       { id: uid('n'), text: 'Dizzy in the morning, blood pressure swinging. Bloods are fine.', date: back2 },
