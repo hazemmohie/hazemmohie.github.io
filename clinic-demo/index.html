@@ -3042,15 +3042,15 @@ body {
           <div id="decisions"></div>
           <div class="schedule">
             <div class="schedule-head">
-              <span class="lbl">المواعيد</span>
+              <span class="lbl">Appointments</span>
               <span class="hint" id="scheduleHint"></span>
             </div>
             <div class="rows" id="rows"></div>
             <div class="more-links">
-              <button class="mini" data-go="hours">مواعيد العمل</button>
-              <button class="mini" data-go="alerts">تنبيهات المتابعة</button>
-              <button class="mini" data-go="network">الشبكة</button>
-              <button class="mini" data-go="overview">نظرة عامة</button>
+              <button class="mini" data-go="hours">Working hours</button>
+              <button class="mini" data-go="alerts">Follow-up alerts</button>
+              <button class="mini" data-go="network">Network</button>
+              <button class="mini" data-go="overview">Overview</button>
             </div>
           </div>
         </div>
@@ -4299,12 +4299,8 @@ body {
 
     if ($('inboxBtn')) $('inboxBtn').addEventListener('click', openInbox);
     $('heroOpen').addEventListener('click', function () {
+      if (next && window.ClinicVisitUI) { window.ClinicVisitUI.openSheet(next.id); return; }
       if (window.__clinic.openFileSheet && window.__clinic.isPhone && window.__clinic.isPhone()) { window.__clinic.openFileSheet(); return; }
-      var body = $('clinicBody'), file = $('file');
-      if (body && file) {
-        var top = file.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
-        body.scrollTo({ top: top - 6, behavior: 'smooth' });
-      }
     });
   }
 
@@ -4898,15 +4894,15 @@ body {
     var html = '' +
       '<div class="ios-top">' +
       '<div class="ios-av"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></div>' +
-      '<button class="ios-bell" id="bellBtn" aria-label="الإشعارات">' +
+      '<button class="ios-bell" id="bellBtn" aria-label="Notifications">' +
       '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.2 5.4 1.8 6H4.2C4.8 14.4 6 13 6 9Z"/><path d="M9.8 19a2.4 2.4 0 0 0 4.4 0"/></svg>' +
       (unread ? '<i class="dot"></i>' : '') + '</button>' +
       '</div>' +
       '<h1>' + (isToday ? 'Today' : 'Schedule') + '</h1>' +
       '<div class="ios-datebar">' +
-      '<button class="ios-chev" id="dayPrev" aria-label="اليوم السابق">‹</button>' +
+      '<button class="ios-chev" id="dayPrev" aria-label="Previous day">‹</button>' +
       '<button class="ios-date" id="dayToday">' + C.esc(C.dateEn(iso)) + '</button>' +
-      '<button class="ios-chev" id="dayNext" aria-label="اليوم التالي">›</button>' +
+      '<button class="ios-chev" id="dayNext" aria-label="Next day">›</button>' +
       '</div>';
     $('clinicHead').innerHTML = html;
 
@@ -4917,8 +4913,8 @@ body {
     if (bell) bell.addEventListener('click', function () { setTab('network'); });
 
     var hint;
-    if (!open.length) hint = 'مقفول';
-    else hint = live + (live === 1 ? ' ميعاد' : ' مواعيد');
+    if (!open.length) hint = 'Closed';
+    else hint = live + (live === 1 ? ' appointment' : ' appointments');
     $('scheduleHint').textContent = hint;
   }
 
@@ -4956,12 +4952,12 @@ body {
       html += '<button class="' + cls + '" data-apt="' + a.id + '">' +
         '<span class="time' + (a.time ? '' : ' nohour') + '">' + (a.time ? C.esc(C.time12(a.time, 'en')) : '—') + '</span>' +
         '<span class="who"><span class="n">' + C.esc(a.name) + '</span>' +
-        '<span class="m">' + C.esc(C.typeLabelAr(a.type)) + ' · ' + fee + ' ج.م' +
-        (netCount(a.phone) ? ' · <span class="netline">' + netCount(a.phone) + ' على الشبكة</span>' : '') + '</span>' +
-        (a.source === 'pharmacy' && a.sourcePharm ? '<span class="m phsrc">من ' + C.esc(a.sourcePharm.name + ' ' + a.sourcePharm.branch) + '</span>' : '') +
+        '<span class="m">' + C.esc(C.typeLabelEn(a.type)) + ' · ' + fee + ' EGP' +
+        (netCount(a.phone) ? ' · <span class="netline">' + netCount(a.phone) + ' on the network</span>' : '') + '</span>' +
+        (a.source === 'pharmacy' && a.sourcePharm ? '<span class="m phsrc">From ' + C.esc(a.sourcePharm.name + ' ' + a.sourcePharm.branch) + '</span>' : '') +
         '</span>' +
         '<span class="st ' + stKey + (a.flag === 'critical' ? ' crit' : '') + '">' +
-        (a.flag === 'critical' ? 'حرجة' : C.esc(st)) + '</span>' +
+        (a.flag === 'critical' ? 'Critical' : C.esc(st)) + '</span>' +
         '</button>';
     });
     box.innerHTML = html;
