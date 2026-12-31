@@ -2932,6 +2932,18 @@ body {
 
 #fileMore[hidden] { display: none !important; }
 #fileMore { padding-top: 4px; }
+
+/* the visit: one medicine per line, no boxes around every field */
+#modal .med-line { position: relative; padding: 10px 0; border-bottom: .5px solid var(--hair); }
+#modal .med-line input { border: 0; background: none; padding: 0; font-family: 'Inter', 'Tajawal', sans-serif; }
+#modal .med-line .mn { font-size: 16px; font-weight: 600; color: var(--ink); width: 100%; }
+#modal .med-line .m2 { display: flex; gap: 10px; margin-top: 2px; }
+#modal .med-line .m2 input { font-size: 13px; color: var(--muted); flex: 1 1 auto; min-width: 0; }
+#modal .med-line .rm { position: absolute; left: 0; top: 12px; }
+#modal .field input, #modal .field select { border: 0; border-bottom: .5px solid var(--hair); border-radius: 0; background: none; padding: 8px 0; font-size: 16px; }
+#modal .grid2 .field input { border-bottom: .5px solid var(--hair); }
+.visit-mic { display: flex; justify-content: flex-start; padding: 4px 0 14px; }
+.mic-btn { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; padding: 0; font-family: 'Inter', 'Tajawal', sans-serif; font-size: 13.5px; color: var(--ios-blue); }
 </style>
 </head>
 <body>
@@ -5776,20 +5788,16 @@ body {
 
   function medLine() {
     return '<div class="med-line">' +
-      '<input data-f="name" placeholder="Medicine" />' +
-      '<input data-f="dose" placeholder="Dose" />' +
-      '<input data-f="freq" placeholder="e.g. every 12 hours" />' +
-      '<input data-f="days" placeholder="Days" />' +
+      '<input class="mn" data-f="name" placeholder="Medicine" />' +
+      '<div class="m2"><input data-f="dose" placeholder="Dose" /><input data-f="freq" placeholder="every 12 hours" /><input data-f="days" placeholder="days" /></div>' +
       '<button class="rm" type="button" title="Remove">✕</button>' +
       '</div>';
   }
 
   function rxLine(i) {
     return '<div class="med-line">' +
-      '<input data-f="name" placeholder="Medicine" value="' + C.esc(i.name) + '" />' +
-      '<input data-f="dose" placeholder="Dose" value="' + C.esc(i.dose) + '" />' +
-      '<input data-f="freq" placeholder="e.g. every 12 hours" value="' + C.esc(i.freq) + '" />' +
-      '<input data-f="days" placeholder="Days" value="' + C.esc(i.days) + '" />' +
+      '<input class="mn" data-f="name" placeholder="Medicine" value="' + C.esc(i.name) + '" />' +
+      '<div class="m2"><input data-f="dose" placeholder="Dose" value="' + C.esc(i.dose) + '" /><input data-f="freq" placeholder="every 12 hours" value="' + C.esc(i.freq) + '" /><input data-f="days" placeholder="days" value="' + C.esc(i.days) + '" /></div>' +
       '<button class="rm" type="button" title="Remove">✕</button>' +
       '</div>';
   }
@@ -5833,16 +5841,19 @@ body {
       '</div>';
 
     var body = '<div class="modal-body">' +
+      '<div class="visit-mic"><button class="mic-btn" id="dictAll" type="button" aria-label="Dictate the visit">' +
+      '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' +
+      '<span>Dictate the visit</span></button></div>' +
       '<div class="grid2">' +
-      '<div class="field"><div class="lbl-row"><label>Complaint</label><button type="button" class="dictate" data-dict="vComplaint">Dictate</button></div><input id="vComplaint" value="' + C.esc(rx ? rx.complaint : '') + '" placeholder="Dizzy since morning, headache" /></div>' +
+      '<div class="field"><label>Complaint</label><input id="vComplaint" value="' + C.esc(rx ? rx.complaint : '') + '" placeholder="Dizzy since morning, headache" /></div>' +
       '<div class="field"><label>Diagnosis</label><input id="vDiagnosis" value="' + C.esc(rx ? rx.diagnosis : '') + '" placeholder="High blood pressure" /></div>' +
       '</div>' +
-      '<div class="field"><div class="lbl-row"><label>Medicines</label><button type="button" class="dictate" data-dict="med">Dictate</button></div><div id="medLines">' +
-      (rx && rx.items.length ? rx.items.map(rxLine).join('') : medLine() + medLine()) +
+      '<div class="field"><label>Medicines</label><div id="medLines">' +
+      (rx && rx.items.length ? rx.items.map(rxLine).join('') : '') +
       '</div>' +
       '<button class="mini" id="addMedLine" type="button">+ Add a medicine</button>' +
       '</div>' +
-      '<div class="field"><div class="lbl-row"><label>Advice for the patient</label><button type="button" class="dictate" data-dict="vAdvice">Dictate</button></div><input id="vAdvice" value="' + C.esc(rx ? rx.advice : '') + '" placeholder="Cut down on salt, come back in two weeks" /></div>' +
+      '<div class="field"><label>Advice for the patient</label><input id="vAdvice" value="' + C.esc(rx ? rx.advice : '') + '" placeholder="Cut down on salt, come back in two weeks" /></div>' +
       '<div class="grid2">' +
       '<div class="field"><label>Follow-up</label><select id="vFollowUp">' +
       [[0, 'None'], [7, 'in 7 days'], [14, 'in 14 days'], [21, 'in 21 days'], [30, 'in 30 days'], [60, 'in 60 days']].map(function (o) {
