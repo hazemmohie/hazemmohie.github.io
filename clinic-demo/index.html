@@ -5445,11 +5445,14 @@ body {
     'سلمى مراد': 'Salma Mourad'
   };
   function latinizeClinic() {
-    var root = document.getElementById('clinic');
-    if (!root) return;
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    var node, nodes = [];
-    while ((node = walker.nextNode())) nodes.push(node);
+    var roots = [document.getElementById('clinic'), document.getElementById('modal')].filter(Boolean);
+    if (!roots.length) return;
+    var nodes = [];
+    roots.forEach(function (root) {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) nodes.push(node);
+    });
     nodes.forEach(function (t) {
       var v = t.nodeValue, changed = false;
       Object.keys(NAME_EN).forEach(function (k) {
@@ -5464,7 +5467,10 @@ body {
     var root = document.getElementById('clinic');
     if (!root || root.__watched) return;
     root.__watched = true;
-    new MutationObserver(function () { latinizeClinic(); }).observe(root, { childList: true, subtree: true, characterData: true });
+    var obs = new MutationObserver(function () { latinizeClinic(); });
+    obs.observe(root, { childList: true, subtree: true, characterData: true });
+    var mb = document.getElementById('modalBack');
+    if (mb) obs.observe(mb, { childList: true, subtree: true, characterData: true });
   }
 
   function renderClinic() {
@@ -5770,20 +5776,20 @@ body {
 
   function medLine() {
     return '<div class="med-line">' +
-      '<input data-f="name" placeholder="اسم الدوا" />' +
-      '<input data-f="dose" placeholder="الجرعة" />' +
-      '<input data-f="freq" placeholder="مثلاً: كل 12 ساعة" />' +
-      '<input data-f="days" placeholder="أيام" />' +
+      '<input data-f="name" placeholder="Medicine" />' +
+      '<input data-f="dose" placeholder="Dose" />' +
+      '<input data-f="freq" placeholder="e.g. every 12 hours" />' +
+      '<input data-f="days" placeholder="Days" />' +
       '<button class="rm" type="button" title="Remove">✕</button>' +
       '</div>';
   }
 
   function rxLine(i) {
     return '<div class="med-line">' +
-      '<input data-f="name" placeholder="اسم الدوا" value="' + C.esc(i.name) + '" />' +
-      '<input data-f="dose" placeholder="الجرعة" value="' + C.esc(i.dose) + '" />' +
-      '<input data-f="freq" placeholder="مثلاً: كل 12 ساعة" value="' + C.esc(i.freq) + '" />' +
-      '<input data-f="days" placeholder="أيام" value="' + C.esc(i.days) + '" />' +
+      '<input data-f="name" placeholder="Medicine" value="' + C.esc(i.name) + '" />' +
+      '<input data-f="dose" placeholder="Dose" value="' + C.esc(i.dose) + '" />' +
+      '<input data-f="freq" placeholder="e.g. every 12 hours" value="' + C.esc(i.freq) + '" />' +
+      '<input data-f="days" placeholder="Days" value="' + C.esc(i.days) + '" />' +
       '<button class="rm" type="button" title="Remove">✕</button>' +
       '</div>';
   }
@@ -5821,35 +5827,35 @@ body {
 
     var head = '' +
       '<div class="modal-head">' +
-      '<div><h2>' + (rx ? 'الروشتة' : 'خلّص الزيارة') + '</h2>' +
-      '<p><bdi>' + C.esc(C.time12(apt.time, 'ar')) + '</bdi> · <bdi class="ar">' + C.esc(p.name) + '</bdi> · ' + C.esc(C.typeLabelAr(apt.type)) + '</p></div>' +
+      '<div><h2>' + (rx ? 'الروشتة' : 'The visit') + '</h2>' +
+      '<p><bdi>' + C.esc(C.time12(apt.time, 'en')) + '</bdi> · <bdi>' + C.esc(p.name) + '</bdi> · ' + C.esc(apt.type === 'new' ? 'New visit' : 'Follow-up') + '</p></div>' +
       '<button class="btn-quiet" data-close>✕</button>' +
       '</div>';
 
     var body = '<div class="modal-body">' +
       '<div class="grid2">' +
-      '<div class="field"><div class="lbl-row"><label>الشكوى</label><button type="button" class="dictate" data-dict="vComplaint">اتكلم</button></div><input id="vComplaint" value="' + C.esc(rx ? rx.complaint : '') + '" placeholder="دوخة من الصبح وصداع" /></div>' +
-      '<div class="field"><label>التشخيص</label><input id="vDiagnosis" value="' + C.esc(rx ? rx.diagnosis : '') + '" placeholder="ضغط مرتفع" /></div>' +
+      '<div class="field"><div class="lbl-row"><label>Complaint</label><button type="button" class="dictate" data-dict="vComplaint">Dictate</button></div><input id="vComplaint" value="' + C.esc(rx ? rx.complaint : '') + '" placeholder="Dizzy since morning, headache" /></div>' +
+      '<div class="field"><label>Diagnosis</label><input id="vDiagnosis" value="' + C.esc(rx ? rx.diagnosis : '') + '" placeholder="High blood pressure" /></div>' +
       '</div>' +
-      '<div class="field"><div class="lbl-row"><label>الأدوية</label><button type="button" class="dictate" data-dict="med">اتكلم</button></div><div id="medLines">' +
+      '<div class="field"><div class="lbl-row"><label>Medicines</label><button type="button" class="dictate" data-dict="med">Dictate</button></div><div id="medLines">' +
       (rx && rx.items.length ? rx.items.map(rxLine).join('') : medLine() + medLine()) +
       '</div>' +
-      '<button class="mini" id="addMedLine" type="button">+ ضيف دوا</button>' +
+      '<button class="mini" id="addMedLine" type="button">+ Add a medicine</button>' +
       '</div>' +
-      '<div class="field"><div class="lbl-row"><label>نصيحة للمريض</label><button type="button" class="dictate" data-dict="vAdvice">اتكلم</button></div><input id="vAdvice" value="' + C.esc(rx ? rx.advice : '') + '" placeholder="قلل الملح، ومتابعة بعد أسبوعين" /></div>' +
+      '<div class="field"><div class="lbl-row"><label>Advice for the patient</label><button type="button" class="dictate" data-dict="vAdvice">Dictate</button></div><input id="vAdvice" value="' + C.esc(rx ? rx.advice : '') + '" placeholder="Cut down on salt, come back in two weeks" /></div>' +
       '<div class="grid2">' +
-      '<div class="field"><label>متابعة</label><select id="vFollowUp">' +
-      [[0, 'بدون'], [7, 'بعد 7 أيام'], [14, 'بعد 14 يوم'], [21, 'بعد 21 يوم'], [30, 'بعد 30 يوم'], [60, 'بعد 60 يوم']].map(function (o) {
+      '<div class="field"><label>Follow-up</label><select id="vFollowUp">' +
+      [[0, 'None'], [7, 'in 7 days'], [14, 'in 14 days'], [21, 'in 21 days'], [30, 'in 30 days'], [60, 'in 60 days']].map(function (o) {
         return '<option value="' + o[0] + '"' + (o[0] === 14 ? ' selected' : '') + '>' + o[1] + '</option>';
       }).join('') +
       '</select></div>' +
-      '<div class="field"><label>&nbsp;</label><div class="hintline">المتابعة بتتحجز باليوم بس. الساعة بتتظبط بعدين، والاستقبال بيوصله تنبيه قبلها.</div></div>' +
+      '<div class="field"><label>&nbsp;</label><div class="hintline">A follow-up is booked by the day only. The hour is set later and reception is told.</div></div>' +
       '</div>' +
       '</div>';
 
     var actions = '<div class="modal-actions">' +
-      '<button class="btn-quiet" data-close>إلغاء</button>' +
-      '<button class="btn-primary" id="vSave">احفظ وابعت على واتساب</button>' +
+      '<button class="btn-quiet" data-close>Cancel</button>' +
+      '<button class="btn-primary" id="vSave">Save and send on WhatsApp</button>' +
       '</div>';
 
     var m = openModal(head + body + actions, true);
@@ -5899,7 +5905,7 @@ body {
       closeModal();
       if (result) {
         openPaper(result.prescription.id);
-        if (result.followUp) api().notify('اتحجزت متابعة · ' + result.patient.name + ' · ' + C.dateAr(result.followUp.date));
+        if (result.followUp) api().notify('Follow-up booked · ' + result.patient.name + ' · ' + C.dateAr(result.followUp.date));
       }
     });
   }
@@ -5913,27 +5919,27 @@ body {
         '<div class="mn">' + C.esc(i.name) + '</div>' +
         '<div class="md">' + C.esc([i.dose, i.freq, i.days ? 'لمدة ' + i.days + ' يوم' : ''].filter(Boolean).join(' · ')) + '</div>' +
         '</div></div>';
-    }).join('') : '<div class="pp-med"><div class="md">لا توجد أدوية مكتوبة في هذا الكشف.</div></div>';
+    }).join('') : '<div class="pp-med"><div class="md">No medicines written for this visit.</div></div>';
 
     return '' +
       '<div class="paper" id="paper" dir="rtl">' +
       '<div class="pp-head">' +
       '<div><div class="pp-name">' + C.esc(s.clinic.nameAr) + '</div>' +
-      '<div class="pp-sub">' + C.esc(s.clinic.doctor) + ' · أخصائي باطنة عامة</div></div>' +
+      '<div class="pp-sub">' + C.esc(s.clinic.doctor) + ' · Internal medicine</div></div>' +
       '<div class="pp-mark">+</div>' +
       '</div>' +
       '<div class="pp-rule"></div>' +
       '<div class="pp-meta">' +
-      '<div><span>المريض</span><b>' + C.esc(p.name) + '</b></div>' +
-      '<div><span>التاريخ</span><b>' + C.esc(C.dateAr(rx.date)) + '</b></div>' +
-      '<div><span>التليفون</span><b><bdi dir="ltr">' + C.esc(C.phonePretty(p.phone)) + '</bdi></b></div>' +
+      '<div><span>Patient</span><b>' + C.esc(p.name) + '</b></div>' +
+      '<div><span>Date</span><b>' + C.esc(C.dateAr(rx.date)) + '</b></div>' +
+      '<div><span>Phone</span><b><bdi dir="ltr">' + C.esc(C.phonePretty(p.phone)) + '</bdi></b></div>' +
       '</div>' +
-      (rx.diagnosis ? '<div class="pp-diag"><span>التشخيص</span><b>' + C.esc(rx.diagnosis) + '</b></div>' : '') +
+      (rx.diagnosis ? '<div class="pp-diag"><span>Diagnosis</span><b>' + C.esc(rx.diagnosis) + '</b></div>' : '') +
       '<div class="pp-meds">' + rows + '</div>' +
-      (rx.advice ? '<div class="pp-advice"><span>تعليمات</span><p>' + C.esc(rx.advice) + '</p></div>' : '') +
+      (rx.advice ? '<div class="pp-advice"><span>Instructions</span><p>' + C.esc(rx.advice) + '</p></div>' : '') +
       '<div class="pp-foot">' +
       '<div class="pp-contact">' + C.esc(s.clinic.addressAr) + '<br /><bdi dir="ltr">' + C.esc(C.phonePretty(s.clinic.phone)) + '</bdi></div>' +
-      '<div class="pp-sign"><div class="line"></div><span>توقيع الطبيب</span></div>' +
+      '<div class="pp-sign"><div class="line"></div><span>Doctor signature</span></div>' +
       '</div>' +
       '</div>';
   }
@@ -5947,15 +5953,15 @@ body {
     if (!found) return;
 
     var head = '<div class="modal-head">' +
-      '<div><h2>الروشتة</h2><p><bdi class="ar">' + C.esc(patient.name) + '</bdi> · <bdi class="ar">' + C.esc(C.dateAr(found.date)) + '</bdi> · ' + (found.sent ? 'اتبعتت على واتساب' : 'لسه ما اتبعتتش') + '</p></div>' +
+      '<div><h2>Prescription</h2><p><bdi class="ar">' + C.esc(patient.name) + '</bdi> · <bdi class="ar">' + C.esc(C.dateAr(found.date)) + '</bdi> · ' + (found.sent ? 'Sent on WhatsApp' : 'لسه ما اتبعتتش') + '</p></div>' +
       '<button class="btn-quiet" data-close>✕</button>' +
       '</div>';
 
     var pharm = window.ClinicPharmacy ? window.ClinicPharmacy.panelHTML(rxId) : '';
     var body = '<div class="modal-body paper-wrap">' + paperHTML(found, patient) + pharm + '</div>';
     var actions = '<div class="modal-actions">' +
-      '<button class="btn-quiet" data-close>اقفل</button>' +
-      '<button class="btn-primary" id="printRx">اطبع</button>' +
+      '<button class="btn-quiet" data-close>Close</button>' +
+      '<button class="btn-primary" id="printRx">Print</button>' +
       '</div>';
 
     openModal(head + body + actions, true);
