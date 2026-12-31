@@ -3305,6 +3305,58 @@ body {
 .doctor-phone .calx-cell.sel .n { background: #0A0A0B; color: #fff; }
 
 .c-counts .c-count { background: none; border: 0; padding: 0; font-family: inherit; font-size: 12.5px; color: #8A8A8E; display: inline-flex; }
+
+/* ---------- nothing empty above the tab bar ---------- */
+.stage[data-view="clinic"] .doctor-phone .pharmacy,
+.stage[data-view="clinic"] .doctor-phone #file:not(.open) { display: none !important; }
+@media (max-width: 720px) {
+  .doctor-phone #file:not(.open) { display: none !important; }
+}
+
+/* ---------- the visit sheet wraps ---------- */
+#modal .gl-row.gl-field textarea {
+  width: 100%; border: 0; background: none; padding: 0; margin: 2px 0 0;
+  font-family: inherit; font-size: 15.5px; line-height: 1.35; color: #0A0A0B;
+  resize: none; outline: 0; overflow: hidden;
+}
+#modal .gl-row.gl-field input { text-overflow: ellipsis; }
+
+/* ---------- posts: the marks do the talking ---------- */
+.doctor-phone .pst-plat input { position: absolute; opacity: 0; width: 0; height: 0; }
+.doctor-phone .pst-plat .mk { display: inline-flex; color: #0A0A0B; }
+.doctor-phone .pst-plat input:not(:checked) + .mk { color: #D2D2D6; }
+.doctor-phone .pst-plat { gap: 0; }
+.doctor-phone .pst-composer textarea { min-height: 42px; height: 42px; padding: 4px 2px 6px; }
+.doctor-phone .pst-add { font-weight: 400; color: #0A0A0B; }
+.doctor-phone .pst-add:disabled { color: #C7C7CC; }
+.doctor-phone .pm { display: inline-flex; color: #B0B0B6; margin-left: 8px; }
+
+/* ---------- the visit sheet: keep the last field in view ---------- */
+#modal .modal-head { padding: 14px 20px 10px; }
+#modal .modal-body.gl { padding-bottom: 22px; }
+#modal .gl-row { padding: 12px 16px; }
+#modal .gl-card + .gl-card { margin-top: 8px; }
+#modal .gl-lbl { padding: 14px 20px 6px; }
+
+
+/* ---------- calendar: the chosen day, listed under the month ---------- */
+.calx-list { margin-top: 16px; padding: 0; overflow: hidden; }
+.calx-list .gl-row {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 13px 16px; background: none; border: 0; text-align: left;
+  font: inherit; color: inherit;
+}
+.calx-list .gl-row + .gl-row { border-top: 0.5px solid rgba(60,60,67,0.12); }
+.calx-list .gl-row .hr {
+  flex: 0 0 62px; font-size: 13px; color: #8e8e93;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+}
+.calx-list .gl-row .nm {
+  flex: 1 1 auto; font-size: 16px; letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.calx-list .gl-row .flag { color: #000; opacity: 0.55; display: flex; }
+.calx-list .gl-row .st { font-size: 12px; color: #8e8e93; }
 </style>
 </head>
 <body>
@@ -4172,7 +4224,9 @@ body {
     search: '<circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/>',
     alert: '<path d="M12 4.6 21 19.8H3z"/><path d="M12 9.8v4.4M12 17.2h.01"/>',
     room: '<path d="M4.4 19.8V6.2L12 3.6l7.6 2.6v13.6"/><path d="M9.4 19.8v-5.4h5.2v5.4"/>',
-    card: '<rect x="3" y="5.6" width="18" height="12.8" rx="2.6"/><path d="M3 10h18"/>'
+    card: '<rect x="3" y="5.6" width="18" height="12.8" rx="2.6"/><path d="M3 10h18"/>',
+    fb: '<path fill="currentColor" stroke="none" d="M13.6 21v-7.3h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.4-1.4h1.5V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H7.9v2.9h2.5V21z"/>',
+    ig: '<rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/>'
   };
 
   function svg(name, size) {
@@ -4577,8 +4631,25 @@ body {
     html += '<button class="c-wait" data-day="' + viewIso + '" style="margin-top:16px"><span class="l">' +
       C.esc(C.dateEn(viewIso)) + '</span>' +
       '<span class="tok">' + meta + '</span>' +
-      '<span class="chev">' + window.IC.svg('chev', 15) + '</span></button>' +
-      '</div>';
+      '<span class="chev">' + window.IC.svg('chev', 15) + '</span></button>';
+
+    /* the chosen day, in full, so the screen is never half empty */
+    var dayList = s.appointments
+      .filter(function (a) { return a.date === viewIso && a.status !== 'cancelled'; })
+      .sort(function (a, b) { return (a.time || '99:99') < (b.time || '99:99') ? -1 : 1; });
+    if (dayList.length) {
+      html += '<div class="gl-card calx-list">' + dayList.map(function (a) {
+        var st2 = a.status;
+        var mark = st2 === 'completed' ? 'done' : (st2 === 'in' ? 'in' : (st2 === 'arrived' ? 'here' : ''));
+        return '<button class="gl-row" data-apt="' + a.id + '">' +
+          '<span class="hr">' + (a.time ? C.esc(C.time12(a.time, 'en')) : '—') + '</span>' +
+          '<span class="nm">' + C.esc(a.name) + '</span>' +
+          (a.flag === 'critical' ? '<span class="flag">' + window.IC.svg('alert', 13) + '</span>' : '') +
+          (mark ? '<span class="st">' + mark + '</span>' : '') +
+          '</button>';
+      }).join('') + '</div>';
+    }
+    html += '</div>';
 
     pane.innerHTML = html;
 
@@ -5059,8 +5130,8 @@ body {
       '<div class="gl-lbl">New post</div><div class="gl-card"><div class="pst-composer">' +
       '<textarea id="postText" placeholder="Write one post"></textarea>' +
       '<div class="pst-foot">' +
-      '<label class="pst-plat"><input type="checkbox" id="pFb" checked /><span>FB</span></label>' +
-      '<label class="pst-plat"><input type="checkbox" id="pIg" checked /><span>IG</span></label>' +
+      '<label class="pst-plat" title="Facebook"><input type="checkbox" id="pFb" checked aria-label="Facebook" /><span class="mk">' + window.IC.svg('fb', 18) + '</span></label>' +
+      '<label class="pst-plat" title="Instagram"><input type="checkbox" id="pIg" checked aria-label="Instagram" /><span class="mk">' + window.IC.svg('ig', 18) + '</span></label>' +
       '<button class="pst-img" id="postImageBtn" type="button">Photo</button>' +
       '<button class="pst-add" id="postAdd" disabled>Add</button>' +
       '</div>' +
@@ -5080,7 +5151,7 @@ body {
   }
 
   function postRow(p, published) {
-    var marks = (p.platforms || ['fb', 'ig']).map(function (k) { return '<i class="pm">' + (k === 'fb' ? 'FB' : 'IG') + '</i>'; }).join('');
+    var marks = (p.platforms || ['fb', 'ig']).map(function (k) { return '<i class="pm">' + window.IC.svg(k === 'fb' ? 'fb' : 'ig', 13) + '</i>'; }).join('');
     var when = published ? C.shortEn(C.isoOf(new Date(p.publishedAt || p.at))) : atLabel(p.at);
     return '<div class="gl-row">' +
       '<span class="gl-main"><span class="gl-t" style="white-space:normal">' + C.esc(p.text) + '</span>' +
@@ -6404,7 +6475,7 @@ body {
       '<div class="gl-lbl">After</div>' +
       '<div class="gl-card">' +
       '<div class="gl-row gl-field"><span class="gl-f">Advice</span>' +
-      '<input id="vAdvice" value="' + C.esc(draft ? draft.advice : '') + '" placeholder="Cut down on salt, come back in two weeks" /></div>' +
+      '<textarea id="vAdvice" rows="2" placeholder="Cut down on salt, come back in two weeks">' + C.esc(draft ? draft.advice : '') + '</textarea></div>' +
       '<div class="gl-row gl-field"><span class="gl-f">Follow-up</span><select id="vFollowUp">' +
       [[0, 'None'], [7, 'in 7 days'], [14, 'in 14 days'], [21, 'in 21 days'], [30, 'in 30 days'], [60, 'in 60 days']].map(function (o) {
         return '<option value="' + o[0] + '"' + (o[0] === 14 ? ' selected' : '') + '>' + o[1] + '</option>';
