@@ -4350,7 +4350,7 @@ body {
         html += '<button class="flagrow" data-day="' + f.iso + '">' +
           '<span class="dot' + (f.flags.critical ? ' crit' : '') + '"></span>' +
           '<span class="who"><b>' + C.esc(C.dateEn(f.iso)) + '</b><span>' + C.esc(bits.join(' · ')) + ' — ' +
-          C.esc(f.names.slice(0, 3).map(function (n) { return n.name; }).join('، ')) + (f.names.length > 3 ? ' +' + (f.names.length - 3) : '') + '</span></span>' +
+          C.esc(f.names.slice(0, 3).map(function (n) { return n.name; }).join(', ')) + (f.names.length > 3 ? ' +' + (f.names.length - 3) : '') + '</span></span>' +
           '<span class="go">Open</span>' +
           '</button>';
       });
@@ -6909,8 +6909,8 @@ body {
     html += '<div class="netx-list">';
     ib.forEach(function (it) {
       html += '<button class="netx-row' + (it.read ? '' : ' unread') + '" data-inbox="' + it.id + '">' +
-        '<span class="netx-n">' + C.esc(it.from) + '</span>' +
-        '<span class="netx-m">' + C.esc(KIND_LABEL[it.kind] || '') + ' · ' + C.esc(it.fromClinic) + ' · ' + C.esc(relTimeEn(it.at)) + '</span>' +
+        '<span class="netx-n">' + C.esc(it.fromClinic) + '</span>' +
+        '<span class="netx-m">' + C.esc(KIND_LABEL[it.kind] || '') + ' · ' + C.esc(relTimeEn(it.at)) + '</span>' +
         '<span class="netx-t">' + C.esc(it.text) + '</span>' +
         '</button>';
     });
@@ -6922,8 +6922,8 @@ body {
       html += '<div class="netx-list">';
       refs.forEach(function (r) {
         html += '<button class="netx-row" data-ref="' + r.id + '">' +
-          '<span class="netx-n">' + C.esc(r.patientName) + '</span>' +
-          '<span class="netx-m">' + C.esc(r.toName) + (r.toClinic ? ' · ' + C.esc(r.toClinic) : '') +
+          '<span class="netx-n">' + C.esc(r.toClinic || r.toName) + '</span>' +
+          '<span class="netx-m">' + C.esc(r.patientName) +
           (r.status === 'booked' && r.appointment ? ' · ' + C.esc(C.shortEn(r.appointment.date)) + ' ' + C.esc(C.time12(r.appointment.time, 'en')) : '') +
           ' · ' + C.esc(STATUS[r.status] || '') + '</span>' +
           '</button>';
@@ -6949,8 +6949,7 @@ body {
         }).join('') + '</div>' +
         (!netAll && rows.length > 3 ? '<button class="netx-more" id="netMore">Show all</button>' : '');
     } else {
-      var total = ['clinic', 'pharm', 'lab', 'rad', 'nurse'].reduce(function (n, k) { return n + (byKind[k] || []).length; }, 0);
-      html += '<div class="netx-sec"><span class="lbl">On the network</span><span class="cnt">' + total + '</span></div>' +
+      html += '<div class="netx-sec"><span class="lbl">On the network</span></div>' +
         '<div class="netx-kinds">' + ['clinic', 'pharm', 'lab', 'rad', 'nurse'].map(function (k) {
           return '<button class="netx-kind" data-kind="' + k + '"><span>' + KIND_HEAD[k] + '</span><b>' + (byKind[k] || []).length + '</b></button>';
         }).join('') + '</div>';
