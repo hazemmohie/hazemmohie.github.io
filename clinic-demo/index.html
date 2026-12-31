@@ -3049,7 +3049,7 @@ body {
 .gl-lbl:first-child { padding-top: 10px; }
 .gl-card { margin: 0 16px; background: #fff; border-radius: 12px; overflow: hidden; }
 .gl-card + .gl-card { margin-top: 10px; }
-.gl-row { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 12px 16px; background: #fff; border: 0; font-family: inherit; text-align: left; color: var(--ink); }
+.gl-row { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 12px 16px; background: #fff; border: 0; font-family: inherit; text-align: left; color: var(--ink); }
 .gl-row + .gl-row::before { content: ''; position: absolute; left: 16px; right: 0; top: 0; height: .5px; background: #E3E3E8; }
 .gl-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .gl-t { font-size: 15.5px; line-height: 1.3; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -3066,6 +3066,20 @@ body {
 .schedule-head { padding: 20px 32px 7px; }
 .schedule-head .lbl { font-size: 12px; color: #8A8A8E; }
 .schedule-head .hint { display: none; }
+
+/* grouped form rows inside a sheet */
+.gl-field { flex-direction: column; align-items: stretch; gap: 3px; }
+.gl-f { font-size: 12px; color: #8A8A8E; }
+.gl-row.gl-field input, .gl-row.gl-field select { width: 100%; border: 0; background: none; padding: 0; font-family: inherit; font-size: 15.5px; color: var(--ink); outline: 0; }
+.gl-row.gl-field select { -webkit-appearance: none; appearance: none; }
+#modal .gl-card .med-line { padding: 12px 16px; border-bottom: .5px solid #E3E3E8; margin-bottom: 0; }
+#modal .gl-card .med-line:last-child { border-bottom: 0; }
+#modal .modal-body.gl { padding: 8px 0 18px; background: #F2F2F7; }
+#modal .modal-body.gl .gl-card { box-shadow: none; }
+
+#modal .modal-body.gl .gl-card { margin-left: 16px; margin-right: 16px; }
+#modal .gl-card .med-line { border-bottom: 0; }
+#modal .gl-card .med-line + .med-line::before { content: ''; position: absolute; left: 16px; right: 0; top: 0; height: .5px; background: #E3E3E8; }
 </style>
 </head>
 <body>
@@ -4266,7 +4280,7 @@ body {
       '<div class="calx-nav"><button id="calPrev" aria-label="Previous month">‹</button>' +
       '<button id="calNext" aria-label="Next month">›</button></div>' +
       '</div>' +
-      '<div class="calx-grid">' +
+      '<div class="gl-card"><div class="calx-grid">' +
       ['S', 'S', 'M', 'T', 'W', 'T', 'F'].map(function (n) { return '<div class="calx-dow">' + n + '</div>'; }).join('');
 
     cells.forEach(function (c) {
@@ -4278,17 +4292,16 @@ body {
         (st.booked ? '<i class="dot' + (st.critical ? ' crit' : '') + '"></i>' : '') +
         '</button>';
     });
-    html += '</div>';
+    html += '</div></div>';
 
     var sel = stats(s, viewIso);
     var free = Math.max(0, sel.capacity - sel.booked);
     var meta = sel.open
       ? (sel.booked ? sel.booked + (sel.booked === 1 ? ' appointment' : ' appointments') + ' · ' + free + ' free' : 'Nothing booked · ' + free + ' free')
       : 'Closed';
-    html += '<button class="calx-day" data-day="' + viewIso + '">' +
-      '<span class="d">' + C.esc(C.dateEn(viewIso)) + '</span>' +
-      '<span class="m">' + C.esc(meta) + '</span>' +
-      '</button>' +
+    html += '<div class="gl-card" style="margin-top:18px"><button class="gl-row" data-day="' + viewIso + '">' +
+      '<span class="gl-main"><span class="gl-t">' + C.esc(C.dateEn(viewIso)) + '</span>' +
+      '<span class="gl-s">' + C.esc(meta) + '</span></span><span class="gl-chev">›</span></button></div>' +
       '</div>';
 
     pane.innerHTML = html;
@@ -4706,7 +4719,7 @@ body {
 
     var html = '<div class="pst">' +
       '<div class="pst-head"><h2>Posts</h2></div>' +
-      '<div class="pst-composer">' +
+      '<div class="gl-lbl">New post</div><div class="gl-card"><div class="pst-composer">' +
       '<textarea id="postText" placeholder="Write one post"></textarea>' +
       '<div class="pst-foot">' +
       '<label class="pst-plat"><input type="checkbox" id="pFb" checked /><span>Facebook</span></label>' +
@@ -4717,12 +4730,12 @@ body {
       '<div class="pst-when" id="nextAt">One post a day · 7:00 PM</div>' +
       '<input type="file" id="postFile" accept="image/*" hidden />' +
       '<div id="postPreview"></div>' +
-      '</div>';
+      '</div></div>';
 
-    html += '<div class="pst-list">';
+    html += '<div class="gl-lbl">Queue</div><div class="gl-card">';
     queued.forEach(function (p) { html += postRow(p, false); });
     done.slice(0, 6).forEach(function (p) { html += postRow(p, true); });
-    if (!queued.length && !done.length) html += '<div class="pst-empty">Nothing queued yet.</div>';
+    if (!queued.length && !done.length) html += '<div class="gl-row"><span class="gl-main"><span class="gl-s">Nothing queued yet.</span></span></div>';
     html += '</div></div>';
 
     box.innerHTML = html;
@@ -4732,10 +4745,10 @@ body {
   function postRow(p, published) {
     var plats = (p.platforms || ['fb', 'ig']).map(function (k) { return PLATFORM[k]; }).join(' + ');
     var when = published ? 'Posted ' + atLabel(C.isoOf(new Date(p.publishedAt || p.at))) : atLabel(p.at);
-    return '<div class="pst-row' + (published ? ' done' : '') + '">' +
-      '<div class="pst-t">' + C.esc(p.text) + '</div>' +
-      '<div class="pst-foot2"><span class="pst-m">' + C.esc(when) + ' · ' + C.esc(plats) + '</span>' +
-      (published ? '' : '<button class="pst-now" data-now="' + p.id + '" type="button">Publish now</button>') + '</div>' +
+    return '<div class="gl-row">' +
+      '<span class="gl-main"><span class="gl-t" style="white-space:normal">' + C.esc(p.text) + '</span>' +
+      '<span class="gl-s">' + C.esc(when) + ' · ' + C.esc(plats) + '</span></span>' +
+      (published ? '' : '<button class="pst-now" data-now="' + p.id + '" type="button">Publish</button>') +
       '</div>';
   }
 
@@ -5440,7 +5453,7 @@ body {
     var html = '<div class="ptx">' +
       '<div class="ptx-head"><h2>Patients</h2><span class="ptx-cnt">' + state.patients.length + '</span></div>' +
       '<input class="ptx-q" id="ptFilter" type="search" placeholder="Search by name or phone" />' +
-      '<div class="ptx-list">';
+      '<div class="gl-lbl">All patients</div><div class="gl-card">';
     rows.forEach(function (r) {
       var meta;
       if (r.count) {
@@ -5450,13 +5463,14 @@ body {
       } else {
         meta = 'First visit';
       }
-      html += '<button class="ptx-row" data-patient="' + r.p.id + '" data-name="' + C.esc(r.p.name) + '" data-phone="' + C.esc(String(r.p.phone).replace(/\D/g, '')) + '">' +
-        '<span class="ptx-n">' + C.esc(r.p.name) + '</span>' +
-        '<span class="ptx-m">' + C.esc(meta) + '</span>' +
+      html += '<button class="gl-row" data-patient="' + r.p.id + '" data-name="' + C.esc(r.p.name) + '" data-phone="' + C.esc(String(r.p.phone).replace(/\D/g, '')) + '">' +
+        '<span class="gl-main"><span class="gl-t">' + C.esc(r.p.name) + '</span>' +
+        '<span class="gl-s">' + C.esc(meta) + '</span></span>' +
+        '<span class="gl-chev">›</span>' +
         '</button>';
     });
     html += '</div>' +
-      '<div class="ptx-none" id="ptNone" style="display:none">No patient with that name or number. A new file opens from an appointment or a referral, not from a phone search.</div>' +
+      '</div><div class="ptx-none" id="ptNone" style="display:none">No patient with that name or number.</div>' +
       '</div>';
     box.innerHTML = html;
     box.querySelectorAll('[data-patient]').forEach(function (b) {
@@ -5468,7 +5482,7 @@ body {
         var q = fl.value.trim().toLowerCase();
         var digits = q.replace(/\D/g, '');
         var shown = 0;
-        box.querySelectorAll('.ptx-row').forEach(function (row) {
+        box.querySelectorAll('.gl-row[data-patient]').forEach(function (row) {
           var nm = (row.getAttribute('data-name') || '').toLowerCase();
           var ph = row.getAttribute('data-phone') || '';
           var hit = !q || nm.indexOf(q) > -1 || (digits.length >= 3 && ph.indexOf(digits) > -1);
@@ -5490,23 +5504,25 @@ body {
     }).sort(function (a, b) { return b.paidAt - a.paidAt; });
     var html = '<div class="csh">' +
       '<div class="csh-head"><h2>Cash</h2></div>' +
-      '<div class="csh-nums">' +
-      '<div class="csh-num"><span class="k">Today</span><b class="v">' + m.today.toLocaleString('en-US') + '</b><span class="u">EGP</span></div>' +
-      '<div class="csh-num"><span class="k">This month</span><b class="v">' + m.month.toLocaleString('en-US') + '</b><span class="u">EGP</span></div>' +
+      '<div class="gl-lbl">Collected</div>' +
+      '<div class="gl-card">' +
+      '<div class="gl-row"><span class="gl-main"><span class="gl-s">Today</span><span class="gl-t">' + m.today.toLocaleString('en-US') + ' EGP</span></span></div>' +
+      '<div class="gl-row"><span class="gl-main"><span class="gl-s">This month</span><span class="gl-t">' + m.month.toLocaleString('en-US') + ' EGP</span></span></div>' +
       '</div>';
-    html += '<div class="csh-list"><div class="csh-lh"><span>Collected today</span><span class="cnt">' + today.length + '</span></div>';
+    html += '<div class="gl-lbl">Collected today</div><div class="gl-card">';
     if (!today.length) {
       var expected = dayList(C.todayISO()).filter(function (a) { return a.status !== 'cancelled' && !a.paid; })
         .reduce(function (n, a) { return n + window.ClinicVisit.feeFor(state, a); }, 0);
-      html += '<div class="csh-empty">Nothing collected yet · ' + expected.toLocaleString('en-US') + ' EGP expected today</div>';
+      html += '<div class="gl-row"><span class="gl-main"><span class="gl-s">Nothing collected yet · ' + expected.toLocaleString('en-US') + ' EGP expected today</span></span></div>';
     }
     today.forEach(function (a) {
-      html += '<div class="csh-row"><span class="n">' + C.esc(a.name) + '</span><span class="a">' + a.paid + ' EGP</span></div>';
+      html += '<div class="gl-row"><span class="gl-main"><span class="gl-t">' + C.esc(a.name) + '</span></span><span class="gl-v">' + a.paid + ' EGP</span></div>';
     });
     html += '</div>';
     html += (m.closed
-      ? '<div class="csh-closed">Day closed · ' + m.closed.total.toLocaleString('en-US') + ' EGP</div>'
-      : '<div class="csh-close"><button class="btn-line" id="msClose">Close the day</button></div>');
+      ? '<div class="gl-row"><span class="gl-main"><span class="gl-s">Day closed · ' + m.closed.total.toLocaleString('en-US') + ' EGP</span></span></div>'
+      : '<button class="gl-row" id="msClose"><span class="gl-main"><span class="gl-t gl-blue">Close the day</span></span></button>');
+    html += '</div>';
     html += '</div>';
     box.innerHTML = html;
     var btn = $('msClose');
@@ -6043,25 +6059,34 @@ body {
       '<button class="btn-quiet" data-close>✕</button>' +
       '</div>';
 
-    var body = '<div class="modal-body">' +
-      '<div class="visit-mic"><button class="mic-btn" id="dictAll" type="button" aria-label="Dictate the visit">' +
-      '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' +
-      '<span>Dictate the visit</span></button></div>' +
-      '<div class="grid2">' +
-      '<div class="field"><label>Complaint</label><input id="vComplaint" value="' + C.esc(draft ? draft.complaint : '') + '" placeholder="Dizzy since morning, headache" /></div>' +
-      '<div class="field"><label>Diagnosis</label><input id="vDiagnosis" value="' + C.esc(draft ? draft.diagnosis : '') + '" placeholder="High blood pressure" /></div>' +
+    var body = '<div class="modal-body gl" style="padding-top:8px">' +
+      '<div class="gl-card"><button class="gl-row" id="dictAll" type="button">' +
+      '<span class="gl-main"><span class="gl-t gl-blue">Dictate the visit</span></span>' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' +
+      '</button></div>' +
+      '<div class="gl-lbl">Complaint and diagnosis</div>' +
+      '<div class="gl-card">' +
+      '<div class="gl-row gl-field"><span class="gl-f">Complaint</span>' +
+      '<input id="vComplaint" value="' + C.esc(draft ? draft.complaint : '') + '" placeholder="Dizzy since morning, headache" /></div>' +
+      '<div class="gl-row gl-field"><span class="gl-f">Diagnosis</span>' +
+      '<input id="vDiagnosis" value="' + C.esc(draft ? draft.diagnosis : '') + '" placeholder="High blood pressure" /></div>' +
       '</div>' +
-      '<div class="field"><label>Medicines</label><div id="medLines">' +
+      '<div class="gl-lbl">Medicines</div>' +
+      '<div class="gl-card"><div id="medLines">' +
       (draft && draft.items.length ? draft.items.map(rxLine).join('') : '') +
       '</div>' +
-      '<button class="mini" id="addMedLine" type="button">+ Add a medicine</button>' +
+      '<button class="gl-row" id="addMedLine" type="button"><span class="gl-main"><span class="gl-t gl-blue">Add a medicine</span></span></button>' +
       '</div>' +
-      '<div class="field"><label>Advice for the patient</label><input id="vAdvice" value="' + C.esc(draft ? draft.advice : '') + '" placeholder="Cut down on salt, come back in two weeks" /></div>' +
-      '<div class="field"><label>Follow-up</label><select id="vFollowUp">' +
+      '<div class="gl-lbl">After the visit</div>' +
+      '<div class="gl-card">' +
+      '<div class="gl-row gl-field"><span class="gl-f">Advice for the patient</span>' +
+      '<input id="vAdvice" value="' + C.esc(draft ? draft.advice : '') + '" placeholder="Cut down on salt, come back in two weeks" /></div>' +
+      '<div class="gl-row gl-field"><span class="gl-f">Follow-up</span><select id="vFollowUp">' +
       [[0, 'None'], [7, 'in 7 days'], [14, 'in 14 days'], [21, 'in 21 days'], [30, 'in 30 days'], [60, 'in 60 days']].map(function (o) {
         return '<option value="' + o[0] + '"' + (o[0] === 14 ? ' selected' : '') + '>' + o[1] + '</option>';
       }).join('') +
       '</select></div>' +
+      '</div>' +
       '</div>';
 
     var actions = '<div class="modal-actions">' +
@@ -6937,27 +6962,26 @@ body {
     var ib = inbox(s);
     var unread = ib.filter(function (x) { return !x.read; }).length;
 
-    html += '<div class="netx-list">';
+    html += '<div class="gl-lbl">Came in</div><div class="gl-card">';
     ib.forEach(function (it) {
-      html += '<button class="netx-row' + (it.read ? '' : ' unread') + '" data-inbox="' + it.id + '">' +
-        '<span class="netx-n">' + C.esc(it.fromClinic) + '</span>' +
-        '<span class="netx-m">' + C.esc(KIND_LABEL[it.kind] || '') + ' · ' + C.esc(relTimeEn(it.at)) + '</span>' +
-        '<span class="netx-t">' + C.esc(it.text) + '</span>' +
+      html += '<button class="gl-row" data-inbox="' + it.id + '">' +
+        '<span class="gl-main"><span class="gl-t">' + C.esc(it.fromClinic) + '</span>' +
+        '<span class="gl-s">' + C.esc(KIND_LABEL[it.kind] || '') + ' · ' + C.esc(relTimeEn(it.at)) + '</span></span>' +
+        '<span class="gl-chev">›</span>' +
         '</button>';
     });
-    if (!ib.length) html += '<div class="netx-empty">Nothing came in yet.</div>';
+    if (!ib.length) html += '<div class="gl-row"><span class="gl-main"><span class="gl-s">Nothing came in yet.</span></span></div>';
     html += '</div>';
 
     if (refs.length) {
-      html += '<div class="netx-sec"><span class="lbl">Referrals</span><span class="cnt">' + refs.length + '</span></div>';
-      html += '<div class="netx-list">';
+      html += '<div class="gl-lbl">Referrals</div><div class="gl-card">';
       refs.forEach(function (r) {
-        html += '<button class="netx-row" data-ref="' + r.id + '">' +
-          '<span class="netx-n">' + C.esc(r.toClinic || r.toName) + '</span>' +
-          '<span class="netx-m">' + C.esc(r.patientName) +
+        html += '<button class="gl-row" data-ref="' + r.id + '">' +
+          '<span class="gl-main"><span class="gl-t">' + C.esc(r.toClinic || r.toName) + '</span>' +
+          '<span class="gl-s">' + C.esc(r.patientName) +
           (r.status === 'booked' && r.appointment ? ' · ' + C.esc(C.shortEn(r.appointment.date)) + ' ' + C.esc(C.time12(r.appointment.time, 'en')) : '') +
-          ' · ' + C.esc(STATUS[r.status] || '') + '</span>' +
-          '</button>';
+          ' · ' + C.esc(STATUS[r.status] || '') + '</span></span>' +
+          '<span class="gl-chev">›</span></button>';
       });
       html += '</div>';
     }
@@ -6980,9 +7004,10 @@ body {
         }).join('') + '</div>' +
         (!netAll && rows.length > 3 ? '<button class="netx-more" id="netMore">Show all</button>' : '');
     } else {
-      html += '<div class="netx-sec"><span class="lbl">On the network</span></div>' +
-        '<div class="netx-kinds">' + ['clinic', 'pharm', 'lab', 'rad', 'nurse'].map(function (k) {
-          return '<button class="netx-kind" data-kind="' + k + '"><span>' + KIND_HEAD[k] + '</span><b>' + (byKind[k] || []).length + '</b></button>';
+      html += '<div class="gl-lbl">On the network</div><div class="gl-card">' +
+        ['clinic', 'pharm', 'lab', 'rad', 'nurse'].map(function (k) {
+          return '<button class="gl-row" data-kind="' + k + '"><span class="gl-main"><span class="gl-t">' + KIND_HEAD[k] + '</span></span>' +
+            '<span class="gl-v">' + (byKind[k] || []).length + '</span><span class="gl-chev">›</span></button>';
         }).join('') + '</div>';
     }
 
